@@ -209,7 +209,6 @@ export const onboarding = {
 	'onboarding.s7.rule.neutral': 'Neutral expression',
 	'onboarding.s7.rule.visible': 'Whole face visible',
 	'onboarding.s7.rule.cover': 'No glasses, hats or masks',
-	'onboarding.s7.shot_count': 'Photo {n} of {total}',
 	'onboarding.s7.skip': 'Skip this photo',
 	'onboarding.s7.title': 'Face photos',
 	'onboarding.s7.subtitle': 'Front and side are required. Good light makes the analysis much more accurate.',

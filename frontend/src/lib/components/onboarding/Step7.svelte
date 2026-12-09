@@ -101,9 +101,6 @@
 			{error}
 			onBack={phase > 0 || !resuming ? back : undefined}
 		>
-			<p class="-mt-3 text-[13px] font-medium text-muted">
-				{t('onboarding.s7.shot_count', { n: phase + 1, total: shots.length })} · {shot.optional ? t('common.optional') : t('onboarding.s7.required')}
-			</p>
 			<PhotoCapture
 				bind:this={capture}
 				bind:busy
