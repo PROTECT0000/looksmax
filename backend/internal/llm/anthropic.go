@@ -24,9 +24,10 @@ import (
 //     with their exact JSON and replayed unchanged on later turns (history is append-only);
 //   - server-side refusal fallbacks ("fallbacks": "default" on the beta endpoint) only on the official API.
 type anthropicClient struct {
-	cfg       config.LLMConfig
-	client    anthropic.Client
-	fallbacks bool
+	cfg          config.LLMConfig
+	client       anthropic.Client
+	fallbacks    bool
+	dropMismatch bool
 }
 
 const opaqueAnthropic = ProviderAnthropic
@@ -46,6 +47,10 @@ func newAnthropic(cfg config.LLMConfig) (Client, error) {
 		cfg:       cfg,
 		client:    anthropic.NewClient(opts...),
 		fallbacks: cfg.AnthropicFallback && isOfficialAnthropic(cfg.BaseURL),
+		// Preserved thinking: blocks are bound to the system prompt + tools they were produced with. The coach's
+		// system prompt legitimately changes between turns (Instant/Standard, safety mode, prompt versions), so
+		// ask the API to drop mismatched thinking blocks instead of failing the request with a 400.
+		dropMismatch: isOfficialAnthropic(cfg.BaseURL),
 	}, nil
 }
 
@@ -53,15 +58,41 @@ func (a *anthropicClient) Provider() string { return ProviderAnthropic }
 
 // callOpts switches to the beta messages endpoint with server-side fallbacks when enabled.
 // The beta endpoint is POST /v1/messages?beta=true with the beta header; the response shape is the same.
-func (a *anthropicClient) callOpts() []option.RequestOption {
-	if !a.fallbacks {
-		return nil
+func (a *anthropicClient) callOpts(model string) []option.RequestOption {
+	var opts []option.RequestOption
+	var betas []string
+	if a.fallbacks {
+		betas = append(betas, string(anthropic.AnthropicBetaServerSideFallback2026_07_01))
+		opts = append(opts,
+			option.WithQuery("beta", "true"),
+			option.WithJSONSet("fallbacks", anthropic.BetaFallbacksParamOfDefault()),
+		)
 	}
-	return []option.RequestOption{
-		option.WithQuery("beta", "true"),
-		option.WithHeaderAdd("anthropic-beta", string(anthropic.AnthropicBetaServerSideFallback2026_07_01)),
-		option.WithJSONSet("fallbacks", anthropic.BetaFallbacksParamOfDefault()),
+	if a.dropMismatch && supportsBlockBinding(model) {
+		betas = append(betas, thinkingBindingBeta)
+		opts = append(opts, option.WithJSONSet("thinking", map[string]any{
+			"type":          "adaptive",
+			"block_binding": map[string]any{"prefix_mismatch_behavior": "drop_block"},
+		}))
 	}
+	if len(betas) > 0 {
+		opts = append(opts, option.WithHeader("anthropic-beta", strings.Join(betas, ",")))
+	}
+	return opts
+}
+
+const thinkingBindingBeta = "thinking-binding-controls-2026-08-01"
+
+// supportsBlockBinding reports whether a model accepts thinking {type: adaptive, block_binding: ...}:
+// the Claude 5 generation (Opus/Sonnet/Haiku 5.x, Fable, Mythos) and Opus 4.7/4.8.
+func supportsBlockBinding(model string) bool {
+	m := strings.ToLower(model)
+	for _, p := range []string{"claude-opus-5", "claude-sonnet-5", "claude-haiku-5", "claude-fable", "claude-mythos", "claude-opus-4-7", "claude-opus-4-8"} {
+		if strings.HasPrefix(m, p) {
+			return true
+		}
+	}
+	return false
 }
 
 func (a *anthropicClient) Generate(ctx context.Context, req Request) (*Response, error) {
@@ -69,7 +100,7 @@ func (a *anthropicClient) Generate(ctx context.Context, req Request) (*Response,
 	if err != nil {
 		return nil, err
 	}
-	msg, err := a.client.Messages.New(ctx, params, a.callOpts()...)
+	msg, err := a.client.Messages.New(ctx, params, a.callOpts(string(params.Model))...)
 	if err != nil {
 		return nil, err
 	}
@@ -84,7 +115,7 @@ func (a *anthropicClient) Stream(ctx context.Context, req Request, onEvent func(
 	if onEvent == nil {
 		onEvent = func(StreamEvent) {}
 	}
-	stream := a.client.Messages.NewStreaming(ctx, params, a.callOpts()...)
+	stream := a.client.Messages.NewStreaming(ctx, params, a.callOpts(string(params.Model))...)
 	defer stream.Close()
 
 	var msg anthropic.Message

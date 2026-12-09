@@ -621,3 +621,24 @@ func TestAnthropicStreamWebSearchEvents(t *testing.T) {
 		t.Fatalf("usage %+v", resp.Usage)
 	}
 }
+
+func TestAnthropicDropMismatchedThinking(t *testing.T) {
+	srv := newFakeAnthropic(t, msgJSON(`[{"type":"text","text":"ok"}]`, "end_turn"))
+	c := testAnthropic(t, srv.URL)
+	c.(*anthropicClient).dropMismatch = true // only enabled for the official API in production
+	if _, err := c.Generate(context.Background(), Request{Task: "coach", Messages: []Message{UserText("hi")}}); err != nil {
+		t.Fatal(err)
+	}
+	r := srv.requests()[0]
+	if !strings.Contains(r.Header.Get("anthropic-beta"), thinkingBindingBeta) {
+		t.Fatalf("missing beta header: %q", r.Header.Get("anthropic-beta"))
+	}
+	th, _ := r.json(t)["thinking"].(map[string]any)
+	bb, _ := th["block_binding"].(map[string]any)
+	if th["type"] != "adaptive" || bb["prefix_mismatch_behavior"] != "drop_block" {
+		t.Fatalf("thinking = %v", th)
+	}
+	if supportsBlockBinding("claude-haiku-4-5") || !supportsBlockBinding("claude-opus-5-5") {
+		t.Fatal("supportsBlockBinding")
+	}
+}
