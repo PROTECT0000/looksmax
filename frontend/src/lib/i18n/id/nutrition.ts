@@ -84,5 +84,15 @@ export const nutrition: Record<keyof typeof en, string> = {
 	'lens.saved': 'Tersimpan ke {meal} · {kcal} kkal',
 	'lens.save_failed': 'Gagal menyimpan. Coba lagi.',
 	'lens.sync_failed': 'Total belum bisa diperbarui. Editanmu tetap ada; coba lagi.',
-	'lens.add_failed': 'Area itu belum bisa dikenali. Coba kotak yang lebih pas.'
+	'lens.add_failed': 'Area itu belum bisa dikenali. Coba kotak yang lebih pas.',
+	'lens.edit_item': 'Ubah makanan',
+	'lens.rename': 'Ganti nama {name}',
+	'lens.portion_quick': 'Porsi cepat',
+	'lens.portion_detected': 'AI memperkirakan sekitar {g} g',
+	'lens.nutrition': 'Gizi',
+	'lens.estimated_note': 'Belum ada yang cocok di database makanan kami, jadi angka ini perkiraan AI.',
+	'lens.confidence': 'Keyakinan AI',
+	'lens.cooking': 'Cara masak',
+	'lens.remove': 'Hapus item',
+	'lens.remove_confirm': 'Ya, hapus'
 };

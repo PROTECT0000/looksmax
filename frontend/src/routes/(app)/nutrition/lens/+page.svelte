@@ -1,8 +1,9 @@
 <script lang="ts">
-	// Food Lens: photo → SSE scan (detect + match) → interactive overlay with per-item editing → save to log.
+	// Food Lens: photo → SSE scan (detect + match) → interactive overlay → per-item edit sheet → save to log.
+	// Tapping a list row or a box opens FoodItemSheet; mouse hover over a box only shows a short summary.
 	import { goto } from '$app/navigation';
 	import { onDestroy } from 'svelte';
-	import { Move, RotateCcw, SquareDashedMousePointer, TriangleAlert, X } from '@lucide/svelte';
+	import { ChevronRight, Move, RotateCcw, SquareDashedMousePointer, TriangleAlert, X } from '@lucide/svelte';
 	import Header from '#lib/components/ui/Header.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -15,8 +16,9 @@
 	import VisionOverlay from '#lib/components/vision/VisionOverlay.svelte';
 	import { overlayColor } from '#lib/components/vision/colors.js';
 	import LensStages from '#lib/components/nutrition/LensStages.svelte';
-	import LensItemEditor from '#lib/components/nutrition/LensItemEditor.svelte';
-	import { MEALS, mealForNow, scaleMacros, sumMacros } from '#lib/components/nutrition/util.js';
+	import FoodItemSheet from '#lib/components/nutrition/FoodItemSheet.svelte';
+	import MacroLine from '#lib/components/nutrition/MacroLine.svelte';
+	import { MEALS, foodPer100, mealForNow, scaleMacros, sumMacros } from '#lib/components/nutrition/util.js';
 	import { ApiError, api, postSSE } from '#lib/api/client.js';
 	import { errorMessage } from '#lib/api/resource.svelte.js';
 	import { toast } from '#lib/components/ui/toast.svelte.js';
@@ -24,7 +26,7 @@
 	import { fmt, t } from '#lib/i18n/i18n.svelte.js';
 	import { debounce, haptic } from '#lib/util/haptics.js';
 	import { isoDate } from '#lib/util/date.js';
-	import type { Annotation, Box, FoodLensEdit, FoodLensItem, FoodLog, FoodScan, Meal, Photo } from '#lib/api/types.js';
+	import type { Annotation, Box, Food, FoodLensEdit, FoodLensItem, FoodLog, FoodScan, Meal, Photo } from '#lib/api/types.js';
 
 	type Phase = 'capture' | 'scanning' | 'review' | 'error';
 	let phase = $state<Phase>('capture');
@@ -37,6 +39,10 @@
 	let removed = $state<FoodLensEdit[]>([]);
 	let selectedId = $state<string | null>(null);
 	let hoverId = $state<string | null>(null);
+	let sheetId = $state<string | null>(null);
+	let sheetOpen = $state(false);
+	// Grams as first detected per item: the sheet's quick-portion chips are multiples of it.
+	let detected = $state<Record<string, number>>({});
 	let drawMode = $state(false);
 	let adjust = $state(false);
 	let meal = $state<Meal>(mealForNow());
@@ -98,6 +104,7 @@
 		scan = s;
 		const gone = new Set(removed.map((r) => r.id));
 		items = s.items.filter((i) => !gone.has(i.id));
+		for (const i of items) detected[i.id] ??= i.grams;
 	}
 
 	function retake() {
@@ -108,7 +115,10 @@
 		scan = null;
 		items = [];
 		removed = [];
+		detected = {};
 		selectedId = null;
+		sheetOpen = false;
+		sheetId = null;
 		drawMode = false;
 		adjust = false;
 	}
@@ -142,10 +152,28 @@
 		items = items.map((i) => {
 			if (i.id !== id) return i;
 			const next = { ...i, ...patch };
-			if (patch.grams !== undefined) next.nutrition = scaleMacros(i.per_100g, patch.grams);
+			if (patch.grams !== undefined || patch.per_100g !== undefined) next.nutrition = scaleMacros(next.per_100g, next.grams);
 			return next;
 		});
 		changed();
+	}
+
+	// A picked catalog food updates nutrition instantly; free text waits for the server to re-match.
+	function rename(id: string, name: string, food: Food | null) {
+		if (food) update(id, { name, food_id: food.id, local_name: food.local_name, per_100g: foodPer100(food), estimated: false });
+		else update(id, { name, food_id: null });
+	}
+
+	function openItem(id: string) {
+		selectedId = id;
+		sheetId = id;
+		sheetOpen = true;
+		haptic(6);
+	}
+
+	function sheetClosed() {
+		selectedId = null;
+		hoverId = null;
 	}
 
 	function remove(id: string) {
@@ -155,6 +183,7 @@
 		items = items.filter((i) => i.id !== id);
 		selectedId = null;
 		hoverId = null;
+		sheetOpen = false;
 		haptic(8);
 		changed();
 	}
@@ -165,6 +194,7 @@
 		try {
 			const item = await api.post<FoodLensItem>(`/foodlens/scans/${scan.id}/items`, { box });
 			items = [...items, item];
+			detected[item.id] ??= item.grams;
 			selectedId = item.id;
 			haptic(10);
 			changed();
@@ -191,6 +221,7 @@
 	}
 
 	const byId = $derived(new Map(items.map((i) => [i.id, i])));
+	const sheetItem = $derived(sheetId ? (byId.get(sheetId) ?? null) : null);
 	const annotations = $derived<Annotation[]>(
 		items.map((i) => ({ id: i.id, kind: 'box', label: i.name, category: i.estimated ? 'estimated' : 'food', coords: i.box }))
 	);
@@ -261,15 +292,17 @@
 			</span>
 		</div>
 
-		{#snippet editor(a: Annotation)}
+		{#snippet summary(a: Annotation)}
 			{@const item = byId.get(a.id)}
 			{#if item}
-				<LensItemEditor
-					{item}
-					onrename={(name, foodId) => update(item.id, { name, food_id: foodId })}
-					ongrams={(g) => update(item.id, { grams: g })}
-					onremove={() => remove(item.id)}
-				/>
+				<div class="flex items-center gap-2">
+					<span class="size-2 shrink-0 rounded-full" style:background={overlayColor(a.category)} aria-hidden="true"></span>
+					<p class="min-w-0 flex-1 truncate text-[14px] font-semibold">{item.name}</p>
+					<p class="num shrink-0 text-[14px] font-semibold">
+						{fmt(item.nutrition.kcal)}<span class="ml-0.5 text-xs font-medium text-muted">{t('unit.kcal')}</span>
+					</p>
+				</div>
+				<MacroLine m={item.nutrition} class="mt-1 flex-nowrap" />
 			{/if}
 		{/snippet}
 
@@ -285,7 +318,10 @@
 			editable={adjust}
 			onBoxDrawn={boxDrawn}
 			onChange={(id, coords) => update(id, { box: coords as Box })}
-			popover={editor}
+			popover={summary}
+			popoverOn="hover"
+			popoverWidth={240}
+			onSelect={(id) => !adjust && openItem(id)}
 			labelFor={(a) => `${a.label} · ${fmt(byId.get(a.id)?.nutrition.kcal ?? 0)}`}
 		/>
 
@@ -300,8 +336,8 @@
 							<button
 								type="button"
 								class="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors {on ? 'bg-surface-2' : 'active:bg-surface-2'}"
-								aria-pressed={selectedId === item.id}
-								onclick={() => (selectedId = selectedId === item.id ? null : item.id)}
+								aria-haspopup="dialog"
+								onclick={() => openItem(item.id)}
 								onpointerenter={(e) => e.pointerType === 'mouse' && (hoverId = item.id)}
 								onpointerleave={(e) => e.pointerType === 'mouse' && (hoverId = null)}
 							>
@@ -317,6 +353,7 @@
 									<span class="block text-[15px] font-semibold">{fmt(item.nutrition.kcal)}</span>
 									<span class="block text-xs text-muted">{t('unit.kcal')}</span>
 								</span>
+								<ChevronRight size={18} class="-mr-1 shrink-0 text-subtle" aria-hidden="true" />
 							</button>
 						</li>
 					{/each}
@@ -351,6 +388,17 @@
 		</div>
 	{/if}
 {/if}
+
+<FoodItemSheet
+	bind:open={sheetOpen}
+	item={sheetItem}
+	baseGrams={sheetId ? (detected[sheetId] ?? sheetItem?.grams ?? 0) : 0}
+	{syncing}
+	onrename={(name, food) => sheetItem && rename(sheetItem.id, name, food)}
+	ongrams={(g) => sheetItem && update(sheetItem.id, { grams: g })}
+	onremove={() => sheetItem && remove(sheetItem.id)}
+	onclose={sheetClosed}
+/>
 
 <style>
 	.scanline {

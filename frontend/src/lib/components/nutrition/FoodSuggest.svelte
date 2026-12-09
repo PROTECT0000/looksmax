@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Text input with catalog suggestions (GET /foods/search). Picking a suggestion calls onpick;
-	// committing free text (Enter / blur) calls oncommit.
+	// committing free text (Enter / blur) calls oncommit. `ondone` fires once the input loses focus.
 	import { api } from '#lib/api/client.js';
 	import { fmt, t } from '#lib/i18n/i18n.svelte.js';
 	import { debounce } from '#lib/util/haptics.js';
@@ -10,13 +10,30 @@
 		value = $bindable(''),
 		label,
 		onpick,
-		oncommit
-	}: { value?: string; label: string; onpick: (f: Food) => void; oncommit?: (name: string) => void } = $props();
+		oncommit,
+		ondone,
+		autofocus = false
+	}: {
+		value?: string;
+		label: string;
+		onpick: (f: Food) => void;
+		oncommit?: (name: string) => void;
+		ondone?: () => void;
+		/** Focus (and select) the input when it mounts, e.g. after tapping a "rename" button. */
+		autofocus?: boolean;
+	} = $props();
 
 	let results = $state<Food[]>([]);
 	let focused = $state(false);
 	let dirty = $state(false);
 	const uid = $props.id();
+	let input: HTMLInputElement | undefined = $state();
+
+	$effect(() => {
+		if (!autofocus || !input) return;
+		input.focus({ preventScroll: true });
+		input.select();
+	});
 
 	const search = debounce(async (q: string) => {
 		if (q.trim().length < 2) {
@@ -45,6 +62,7 @@
 
 <div class="relative">
 	<input
+		bind:this={input}
 		class="field h-11 text-[15px] font-semibold"
 		aria-label={label}
 		role="combobox"
@@ -60,12 +78,14 @@
 		onblur={() => setTimeout(() => {
 			focused = false;
 			commit();
+			ondone?.();
 		}, 150)}
 		onkeydown={(e) => {
 			if (e.key === 'Enter') {
 				e.preventDefault();
 				results = [];
 				commit();
+				input?.blur();
 			}
 		}}
 	/>

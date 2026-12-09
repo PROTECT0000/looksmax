@@ -6,6 +6,8 @@
 	// - `editable`: drag a selected box to move it, drag its corner handles to resize (emits onChange on release)
 	// - `drawMode`: drag on the photo to draw a new box (emits onBoxDrawn)
 	// - keyboard: Tab through shapes, Enter/Space selects, Esc clears, arrows move (Shift+arrows resize) when editable
+	// - `onSelect`: called when a shape is activated (click/tap, Enter/Space); not while editing or drawing
+	// - `popoverOn: 'hover'`: the popover only appears for mouse hover (short, non-interactive), never for selection/taps
 	import type { Snippet } from 'svelte';
 	import type { Annotation, Box } from '#lib/api/types.js';
 	import { t } from '#lib/i18n/i18n.svelte.js';
@@ -26,6 +28,9 @@
 		onChange,
 		popover,
 		showPopover = true,
+		popoverOn = 'all',
+		popoverWidth = 272,
+		onSelect,
 		showLabels = true,
 		labelFor,
 		rounded = 'rounded-[var(--radius-card)]',
@@ -45,6 +50,10 @@
 		onChange?: (id: string, coords: number[]) => void;
 		popover?: Snippet<[Annotation]>;
 		showPopover?: boolean;
+		/** 'all' (default): hover and selection show the popover. 'hover': mouse hover only, as a passive tooltip. */
+		popoverOn?: 'all' | 'hover';
+		popoverWidth?: number;
+		onSelect?: (id: string) => void;
 		showLabels?: boolean;
 		labelFor?: (a: Annotation) => string;
 		rounded?: string;
@@ -84,13 +93,15 @@
 	const active = $derived(hoverId ?? selectedId);
 	const activeAnn = $derived(annotations.find((a) => a.id === active) ?? null);
 	const dimming = $derived(active !== null);
+	const popAnn = $derived(popoverOn === 'hover' ? (annotations.find((a) => a.id === hoverId) ?? null) : activeAnn);
+	const hoverOnly = $derived(popoverOn === 'hover');
 
 	function select(id: string) {
 		selectedId = selectedId === id ? null : id;
 	}
 
 	function enter(e: PointerEvent, id: string) {
-		if (e.pointerType !== 'mouse' || gesture) return;
+		if (e.pointerType !== 'mouse' || gesture || drawMode) return;
 		if (hoverTimer) clearTimeout(hoverTimer);
 		hoverId = id;
 	}
@@ -104,15 +115,25 @@
 	}
 
 	function shapeDown(e: PointerEvent, a: Annotation) {
-		if (drawMode) return;
+		// In draw mode a drag may start on top of an existing shape (missed items often overlap boxes).
+		if (drawMode) return bgDown(e);
 		e.stopPropagation();
 		if (editable && a.kind === 'box') {
 			selectedId = a.id;
 			svgEl?.setPointerCapture(e.pointerId);
 			gesture = { type: 'move', id: a.id, start: norm(e), orig: [...coordsOf(a)], moved: false, pointer: e.pointerId };
+		} else if (onSelect) {
+			// The click handler opens the selection; keep it selected instead of toggling.
+			selectedId = a.id;
 		} else {
 			select(a.id);
 		}
+	}
+
+	function shapeClick(a: Annotation) {
+		if (!onSelect || editable || drawMode) return;
+		selectedId = a.id;
+		onSelect(a.id);
 	}
 
 	function handleDown(e: PointerEvent, a: Annotation, corner: number) {
@@ -182,7 +203,12 @@
 	function shapeKey(e: KeyboardEvent, a: Annotation) {
 		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
-			select(a.id);
+			if (onSelect && !editable && !drawMode) {
+				selectedId = a.id;
+				onSelect(a.id);
+			} else {
+				select(a.id);
+			}
 		} else if (e.key === 'Escape') {
 			selectedId = null;
 		} else if (editable && a.kind === 'box' && selectedId === a.id && e.key.startsWith('Arrow')) {
@@ -212,9 +238,9 @@
 
 	// Popover anchor (px) for the active shape.
 	const anchor = $derived.by(() => {
-		if (!activeAnn || cw === 0) return null;
-		const [x1, y1, x2, y2] = bbox(coordsOf(activeAnn));
-		const w = Math.min(272, cw - 16);
+		if (!popAnn || cw === 0) return null;
+		const [x1, y1, x2, y2] = bbox(coordsOf(popAnn));
+		const w = Math.min(popoverWidth, cw - 16);
 		const cx = px((x1 + x2) / 2);
 		const left = Math.min(Math.max(8, cx - w / 2), cw - w - 8);
 		const below = py((y1 + y2) / 2) < ch / 2;
@@ -355,6 +381,7 @@
 						class="cursor-pointer outline-none transition-opacity duration-150 focus-visible:[&>.focus-ring]:opacity-100"
 						opacity={dimming && !on ? 0.45 : 1}
 						onpointerdown={(e) => shapeDown(e, a)}
+						onclick={() => shapeClick(a)}
 						onpointerenter={(e) => enter(e, a.id)}
 						onpointerleave={leave}
 						onkeydown={(e) => shapeKey(e, a)}
@@ -367,7 +394,6 @@
 								y={py(c[1]) - 4}
 								width={px(c[2] - c[0]) + 8}
 								height={py(c[3] - c[1]) + 8}
-								rx="10"
 								fill="none"
 								stroke="var(--lm-text)"
 								stroke-width="2"
@@ -377,7 +403,6 @@
 								y={py(c[1])}
 								width={px(c[2] - c[0])}
 								height={py(c[3] - c[1])}
-								rx="8"
 								fill={color}
 								fill-opacity={on ? 0.2 : 0.06}
 								stroke="black"
@@ -389,7 +414,6 @@
 								y={py(c[1])}
 								width={px(c[2] - c[0])}
 								height={py(c[3] - c[1])}
-								rx="8"
 								fill="none"
 								stroke={color}
 								stroke-width={on ? 2.5 : 2}
@@ -450,7 +474,6 @@
 						y={drawRect.y}
 						width={drawRect.w}
 						height={drawRect.h}
-						rx="8"
 						fill="white"
 						fill-opacity="0.12"
 						stroke="white"
@@ -491,27 +514,29 @@
 		{/if}
 	</div>
 
-	{#if showPopover && activeAnn && anchor && !gesture}
+	{#if showPopover && popAnn && anchor && !gesture && !drawMode}
 		<div
-			class="absolute z-20 animate-fade-up rounded-2xl bg-surface-3 p-3 text-text shadow-[0_12px_32px_rgba(0,0,0,0.4)] ring-1 ring-border"
+			class="absolute z-20 animate-fade-up rounded-2xl bg-surface-3 text-text shadow-[0_12px_32px_rgba(0,0,0,0.4)] ring-1 ring-border {hoverOnly
+				? 'pointer-events-none px-3 py-2'
+				: 'p-3'}"
 			style:left="{anchor.left}px"
 			style:width="{anchor.width}px"
 			style:top={anchor.below ? `${anchor.top}px` : undefined}
 			style:bottom={anchor.below ? undefined : `${anchor.bottom}px`}
-			role="dialog"
-			aria-label={activeAnn.label}
+			role={hoverOnly ? 'tooltip' : 'dialog'}
+			aria-label={popAnn.label}
 			tabindex="-1"
 			onpointerenter={keepHover}
 			onpointerleave={leave}
 		>
 			{#if popover}
-				{@render popover(activeAnn)}
+				{@render popover(popAnn)}
 			{:else}
 				<div class="flex items-center gap-2">
-					<span class="size-2 shrink-0 rounded-full" style:background={overlayColor(activeAnn.category, colors)}></span>
-					<p class="text-[15px] font-semibold">{defaultTitle(activeAnn)}</p>
+					<span class="size-2 shrink-0 rounded-full" style:background={overlayColor(popAnn.category, colors)}></span>
+					<p class="text-[15px] font-semibold">{defaultTitle(popAnn)}</p>
 				</div>
-				{#if defaultDetail(activeAnn)}<p class="mt-1 text-[13px] leading-relaxed text-muted">{defaultDetail(activeAnn)}</p>{/if}
+				{#if defaultDetail(popAnn)}<p class="mt-1 text-[13px] leading-relaxed text-muted">{defaultDetail(popAnn)}</p>{/if}
 			{/if}
 		</div>
 	{/if}

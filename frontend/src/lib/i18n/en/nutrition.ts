@@ -83,5 +83,15 @@ export const nutrition = {
 	'lens.saved': 'Saved to {meal} · {kcal} kcal',
 	'lens.save_failed': 'Couldn’t save. Try again.',
 	'lens.sync_failed': 'Couldn’t update the totals. Your edit is kept; try again.',
-	'lens.add_failed': 'Couldn’t identify that area. Try a tighter box.'
+	'lens.add_failed': 'Couldn’t identify that area. Try a tighter box.',
+	'lens.edit_item': 'Edit item',
+	'lens.rename': 'Rename {name}',
+	'lens.portion_quick': 'Quick portions',
+	'lens.portion_detected': 'AI saw about {g} g',
+	'lens.nutrition': 'Nutrition',
+	'lens.estimated_note': 'No close match in our food database, so these numbers are the AI’s estimate.',
+	'lens.confidence': 'AI confidence',
+	'lens.cooking': 'Cooking',
+	'lens.remove': 'Remove item',
+	'lens.remove_confirm': 'Confirm remove'
 } satisfies Record<string, string>;
