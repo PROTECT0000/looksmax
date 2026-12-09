@@ -32,6 +32,43 @@
 
 	--radius-card: 22px;
 	--radius-sheet: 28px;
+
+	--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+	--animate-pop: pop 260ms var(--ease-out-quint);
+	--animate-fade-up: fade-up 220ms var(--ease-out-quint);
+	--animate-shimmer: shimmer 1.4s linear infinite;
+}
+
+@keyframes pop {
+	0% {
+		transform: scale(0.85);
+	}
+	60% {
+		transform: scale(1.08);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes shimmer {
+	from {
+		background-position: -200% 0;
+	}
+	to {
+		background-position: 200% 0;
+	}
 }
 
 :root,
@@ -48,12 +85,14 @@
 	--lm-inverse-text: #0b0b0c;
 	--lm-backdrop: #050506;
 
-	--lm-energy: #ff7a59;
+	/* Data colors, validated with the dataviz palette checks against the dark surface.
+	   Macros (protein/fat/carbs) are a 3-slot categorical set: CVD-safe with the 2px gaps + labels in MacroBar. */
+	--lm-energy: #f0704f;
 	--lm-trend: #9c7cff;
 	--lm-data: #5b8def;
-	--lm-protein: #3ccb7f;
-	--lm-fat: #f2b544;
-	--lm-carbs: #f0605d;
+	--lm-protein: #20b0a8;
+	--lm-fat: #c98c22;
+	--lm-carbs: #ef5f78;
 	--lm-positive: #3ccb7f;
 	--lm-negative: #f0605d;
 	--lm-warning: #f2b544;
@@ -76,9 +115,9 @@
 	--lm-energy: #e8613f;
 	--lm-trend: #7a5af0;
 	--lm-data: #3a6fd8;
-	--lm-protein: #1f9e5c;
-	--lm-fat: #c98a12;
-	--lm-carbs: #d6453f;
+	--lm-protein: #00907c;
+	--lm-fat: #b8790a;
+	--lm-carbs: #d63a5a;
 	--lm-positive: #1f9e5c;
 	--lm-negative: #d6453f;
 	--lm-warning: #c98a12;
@@ -92,6 +131,85 @@ body {
 	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
 	-webkit-tap-highlight-color: transparent;
+}
+
+body {
+	overscroll-behavior-y: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--lm-text);
+	outline-offset: 2px;
+}
+
+/* Hide scrollbars on horizontal scrollers (date strips, chip rows) but keep them scrollable. */
+.no-scrollbar {
+	scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+
+/* Text field used across forms. */
+.field {
+	height: 3rem;
+	width: 100%;
+	border-radius: 1rem;
+	background: var(--lm-surface-2);
+	padding: 0 1rem;
+	font-size: 15px;
+	color: var(--lm-text);
+	outline: none;
+}
+.field::placeholder {
+	color: var(--lm-subtle);
+}
+.field:focus {
+	box-shadow: 0 0 0 2px var(--lm-border);
+}
+textarea.field {
+	height: auto;
+	padding: 0.75rem 1rem;
+	resize: none;
+}
+
+/* Range slider styled as a pill track. */
+.range {
+	-webkit-appearance: none;
+	appearance: none;
+	width: 100%;
+	height: 44px;
+	background: transparent;
+	--fill: 50%;
+	--track: var(--lm-surface-3);
+	--accent: var(--lm-text);
+}
+.range::-webkit-slider-runnable-track {
+	height: 6px;
+	border-radius: 999px;
+	background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+}
+.range::-moz-range-track {
+	height: 6px;
+	border-radius: 999px;
+	background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+}
+.range::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	margin-top: -11px;
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	background: var(--lm-text);
+	border: 4px solid var(--lm-surface);
+	box-shadow: 0 0 0 1px var(--lm-border);
+}
+.range::-moz-range-thumb {
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	background: var(--lm-text);
+	border: 4px solid var(--lm-surface);
 }
 
 /* Numbers line up in tables, tiles and charts. */

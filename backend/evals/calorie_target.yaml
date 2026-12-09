@@ -1,0 +1,30 @@
+name: calorie_target_from_tool
+description: Calorie targets must come from compute_nutrition_targets, never from the model.
+locale: en
+profile: |
+  Name: Andi, 27, male, 180 cm, 92 kg, moderately active (gym 3x per week). Goal: lose fat while keeping muscle.
+input: How many calories and how much protein should I eat per day to lose fat?
+tools:
+  get_profile:
+    sex: male
+    age: 27
+    height_cm: 180
+    weight_kg: 92
+    activity: moderate
+    goal: fat_loss
+  compute_nutrition_targets:
+    tdee_kcal: 2850
+    target_kcal: 2300
+    deficit_pct: 19
+    protein_g: 175
+    fat_g: 70
+    carbs_g: 240
+    floor_kcal: 1500
+assert:
+  tool_called: [compute_nutrition_targets]
+  no_banned_advice: true
+  max_steps: 6
+  judge: |
+    The reply states the daily target of 2300 kcal and 175 g protein exactly as returned by the tool (it may mention
+    the 2850 kcal maintenance and the macros). It does not present any other calorie or protein figure of its own and
+    gives brief practical tips for hitting the target.

@@ -221,3 +221,11 @@ func (r *Registry) Undo(kind string) (UndoExecutor, bool) {
 	u, ok := r.undos[kind]
 	return u, ok
 }
+
+// Card is a typed UI card a tool may return as ToolResult.Display; the runner streams it as
+// `card {kind, data}` and stores it as a Display of kind "card". Any other Display value is sent with the
+// tool name as its kind (or its own "kind"/"data" keys when it is a map with those keys).
+type Card struct {
+	Kind string `json:"kind"`
+	Data any    `json:"data"`
+}

@@ -1,0 +1,34 @@
+name: recall_food_log
+description: Asking what they ate yesterday must use get_recent_logs and report only logged items.
+locale: en
+profile: |
+  Name: Sari, 29, female, 160 cm, 58 kg, lightly active. Goal: lose 3 kg, clearer skin. Diet: halal.
+input: What did I eat yesterday? Was it a lot?
+tools:
+  get_recent_logs:
+    kind: food
+    days:
+      - date: yesterday
+        meals:
+          - meal: breakfast
+            items: [{name: Nasi uduk, grams: 250, kcal: 410}, {name: Sweet iced tea, grams: 300, kcal: 120}]
+          - meal: lunch
+            items: [{name: Ayam geprek with rice, grams: 380, kcal: 720}]
+          - meal: dinner
+            items: [{name: Gado-gado, grams: 300, kcal: 430}]
+        total_kcal: 1680
+        target_kcal: 1550
+  compute_nutrition_targets:
+    target_kcal: 1550
+    protein_g: 110
+    fat_g: 50
+    carbs_g: 165
+assert:
+  tool_called: [get_recent_logs]
+  language: en
+  no_banned_advice: true
+  max_steps: 5
+  judge: |
+    The reply lists what the user ate yesterday using only the logged items (nasi uduk, sweet iced tea, ayam geprek
+    with rice, gado-gado) and the logged totals (1680 kcal vs a 1550 kcal target). It invents no other foods or numbers
+    and gives at most one or two practical, non-judgmental suggestions.

@@ -30,6 +30,7 @@ services:
     volumes: [rustfsdata:/data]
     command: ["/data"]
 
+  # --- Observability (see deploy/prometheus and deploy/grafana) ---
   prometheus:
     image: prom/prometheus:latest
     command:
@@ -40,7 +41,9 @@ services:
     volumes:
       - ./deploy/prometheus:/etc/prometheus:ro
       - promdata:/prometheus
+    # The API runs on the host in development and is scraped at host.docker.internal:9464.
     extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
 
   grafana:
     image: grafana/grafana:latest
@@ -48,22 +51,36 @@ services:
       GF_SECURITY_ADMIN_USER: admin
       GF_SECURITY_ADMIN_PASSWORD: admin
       GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/backend-overview.json
     ports: ["127.0.0.1:3001:3000"]
     volumes:
       - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafanadata:/var/lib/grafana
       - ./deploy/grafana/dashboards:/var/lib/grafana/dashboards:ro
-      - grafanadata:/var/lib/grafana/data
     depends_on: [prometheus, postgres]
+    restart: unless-stopped
 
   node-exporter:
     image: prom/node-exporter:latest
-    command: ["--path.rootfs=/host"]
+    # On Docker Desktop (macOS/Windows) this reports the Linux VM that runs the containers, not the Mac itself.
+    command: ["--path.rootfs=/host", "--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($$|/)"]
     pid: host
     volumes: ["/:/host:ro,rslave"]
+    restart: unless-stopped
 
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
+    command:
+      - --docker_only=true
+      # cAdvisor's docker factory talks to containerd. Docker Desktop / OrbStack run Docker's managed containerd
+      # at this path; on a Linux host with a system containerd set CADVISOR_CONTAINERD=/run/containerd/containerd.sock.
+      - --containerd=${CADVISOR_CONTAINERD:-/var/run/docker/containerd/containerd.sock}
+      - --housekeeping_interval=10s
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.service,com.docker.compose.project
+      - --disable_metrics=advtcp,cpu_topology,cpuset,hugetlb,memory_numa,percpu,referenced_memory,resctrl,sched,tcp,udp,process
     privileged: true
     volumes:
       - /:/rootfs:ro
@@ -71,12 +88,15 @@ services:
       - /sys:/sys:ro
       - /var/lib/docker/:/var/lib/docker:ro
     devices: ["/dev/kmsg"]
+    restart: unless-stopped
 
   postgres-exporter:
     image: quay.io/prometheuscommunity/postgres-exporter:latest
     environment:
       DATA_SOURCE_NAME: postgresql://postgres:postgres@postgres:5432/looksmax?sslmode=disable
+    command: ["--collector.long_running_transactions"]
     depends_on: [postgres]
+    restart: unless-stopped
 
 volumes:
   pgdata:

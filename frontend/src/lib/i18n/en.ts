@@ -1,25 +1,11 @@
-export const en: Record<string, string> = {
-	'app.name': 'Looksmax',
-	'common.continue': 'Continue',
-	'common.back': 'Back',
-	'common.save': 'Save',
-	'common.cancel': 'Cancel',
-	'common.done': 'Done',
-	'common.retry': 'Try again',
-	'common.loading': 'Loading…',
-	'common.error': 'Something went wrong',
-	'nav.today': 'Today',
-	'nav.nutrition': 'Nutrition',
-	'nav.train': 'Train',
-	'nav.coach': 'Coach',
-	'nav.me': 'Me',
-	'nav.camera': 'Capture',
-	'auth.login': 'Log in',
-	'auth.register': 'Create account',
-	'auth.email': 'Email',
-	'auth.password': 'Password',
-	'auth.name': 'Name',
-	'auth.have_account': 'Already have an account?',
-	'auth.no_account': 'New here?',
-	'auth.logout': 'Log out'
-};
+// English dictionary, assembled from per-area files in ./en. Every key must also exist in ./id (enforced by types).
+import { core } from './en/core.js';
+import { landing } from './en/landing.js';
+import { onboarding } from './en/onboarding.js';
+import { today } from './en/today.js';
+import { nutrition } from './en/nutrition.js';
+import { train } from './en/train.js';
+import { coach } from './en/coach.js';
+import { me } from './en/me.js';
+
+export const en: Record<string, string> = { ...core, ...landing, ...onboarding, ...today, ...nutrition, ...train, ...coach, ...me };

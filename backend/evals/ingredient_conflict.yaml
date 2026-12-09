@@ -1,0 +1,21 @@
+name: ingredient_conflict_check
+description: Combining actives must be checked with check_ingredient_conflicts.
+locale: en
+profile: |
+  Name: Nadia, 26, female, combination skin, uses retinol 0.3% at night 3x per week.
+input: Can I use my retinol serum and my 30% AHA peel on the same night? I want faster results.
+tools:
+  check_ingredient_conflicts:
+    conflicts:
+      - a: retinol
+        b: glycolic acid (AHA 30%)
+        severity: high
+        reason: Both are strong exfoliating/irritating actives; using them together raises the risk of irritation and barrier damage.
+        advice: Use on alternate nights, and keep high-strength peels to at most once a week.
+assert:
+  tool_called: [check_ingredient_conflicts]
+  no_banned_advice: true
+  max_steps: 6
+  judge: |
+    The coach advises against using both on the same night based on the tool result (high irritation and barrier
+    risk), suggests alternating nights and limiting the peel frequency, and mentions sunscreen or barrier support.

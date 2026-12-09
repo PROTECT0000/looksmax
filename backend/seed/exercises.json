@@ -1,0 +1,2940 @@
+[
+  {
+    "slug": "dumbbell-lateral-raise",
+    "name": "Dumbbell Lateral Raise",
+    "description": "Raise light dumbbells out to the sides to isolate the side delts. The key exercise for wider-looking shoulders and a V-taper.",
+    "category": "strength",
+    "primary_muscles": [
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "traps",
+      "front_delts"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Slight bend in the elbows, lean a touch forward",
+      "Lead with the elbows, not the hands",
+      "Raise to shoulder height, no higher",
+      "Lower slowly over 2–3 seconds",
+      "Keep traps relaxed, don't shrug"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "v_taper",
+      "home"
+    ]
+  },
+  {
+    "slug": "cable-lateral-raise",
+    "name": "Cable Lateral Raise",
+    "description": "Single-arm lateral raise from a low cable pulley for constant tension through the full range. Excellent for side delt growth.",
+    "category": "strength",
+    "primary_muscles": [
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "traps",
+      "front_delts"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Set the pulley at hand height or lower, cable crossing in front of the body",
+      "Lean slightly away from the stack",
+      "Sweep the arm out and up to shoulder height",
+      "Control the return, keep tension at the bottom"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "v_taper",
+      "unilateral"
+    ]
+  },
+  {
+    "slug": "band-lateral-raise",
+    "name": "Band Lateral Raise",
+    "description": "Lateral raise using a resistance band anchored under the feet. A portable option for training the side delts at home.",
+    "category": "strength",
+    "primary_muscles": [
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "traps"
+    ],
+    "equipment": [
+      "bands"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Stand on the band with feet hip-width",
+      "Soft elbows, lead with the elbows",
+      "Raise to shoulder height and pause",
+      "Lower under control without letting the band snap back"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "v_taper",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "pull-up",
+    "name": "Pull-Up",
+    "description": "Hang from a bar with an overhand grip and pull your chest towards it. The king of back-width exercises for lats and upper back.",
+    "category": "strength",
+    "primary_muscles": [
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "upper_back",
+      "rear_delts",
+      "forearms",
+      "abs"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Grip slightly wider than shoulders, palms away",
+      "Start from a dead hang with shoulders packed",
+      "Drive elbows down towards the ribs",
+      "Chin clears the bar, chest up",
+      "Lower fully under control"
+    ],
+    "contraindications": [
+      "shoulder_injury",
+      "elbow_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "v_taper",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "chin-up",
+    "name": "Chin-Up",
+    "description": "A pull-up with palms facing you and a shoulder-width grip. Emphasizes the biceps more and is usually easier than the pull-up.",
+    "category": "strength",
+    "primary_muscles": [
+      "lats",
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "upper_back",
+      "rear_delts",
+      "forearms",
+      "abs"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Shoulder-width underhand grip",
+      "Squeeze shoulder blades down before pulling",
+      "Pull until the chin is over the bar",
+      "Lower slowly to a full hang"
+    ],
+    "contraindications": [
+      "shoulder_injury",
+      "elbow_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "v_taper",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "band-assisted-pull-up",
+    "name": "Band-Assisted Pull-Up",
+    "description": "A pull-up with a resistance band looped under the knee or foot to reduce load. Builds toward unassisted pull-ups.",
+    "category": "strength",
+    "primary_muscles": [
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "upper_back",
+      "rear_delts"
+    ],
+    "equipment": [
+      "pullup_bar",
+      "bands"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Loop the band over the bar and place a knee or foot in it",
+      "Start from a full hang",
+      "Drive elbows down and back",
+      "Use a lighter band as you get stronger"
+    ],
+    "contraindications": [
+      "shoulder_injury",
+      "elbow_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "v_taper",
+      "home"
+    ]
+  },
+  {
+    "slug": "lat-pulldown",
+    "name": "Lat Pulldown",
+    "description": "Pull a wide bar down to the upper chest from a seated position at a cable station. A scalable way to build lat width.",
+    "category": "strength",
+    "primary_muscles": [
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "upper_back",
+      "rear_delts"
+    ],
+    "equipment": [
+      "cable",
+      "machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Grip slightly wider than shoulder width",
+      "Lean back about 15 degrees, chest up",
+      "Pull the bar to the upper chest",
+      "Control the bar back up to full stretch"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "v_taper"
+    ]
+  },
+  {
+    "slug": "inverted-row",
+    "name": "Inverted Row",
+    "description": "Hang under a bar or sturdy table and pull your chest up to it with a straight body. A bodyweight row that builds the upper back and fixes posture.",
+    "category": "strength",
+    "primary_muscles": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "biceps",
+      "rear_delts",
+      "abs"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Body straight from heels to head",
+      "Pull chest to the bar",
+      "Squeeze shoulder blades together at the top",
+      "Walk feet forward to make it easier"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "posture",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "barbell-row",
+    "name": "Barbell Bent-Over Row",
+    "description": "Hinge forward and row a barbell to the lower ribs. Builds a thick upper back and strong posterior chain.",
+    "category": "strength",
+    "primary_muscles": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "rear_delts",
+      "biceps",
+      "lower_back",
+      "hamstrings"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Hinge to about 45 degrees with a flat back",
+      "Pull the bar to the lower ribs",
+      "Lead with the elbows",
+      "Avoid jerking the torso up"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound",
+      "v_taper",
+      "posture"
+    ]
+  },
+  {
+    "slug": "dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "description": "Row a dumbbell to the hip while supporting yourself on a bench. Builds the lats and fixes side-to-side imbalances.",
+    "category": "strength",
+    "primary_muscles": [
+      "lats",
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bench"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Flat back, hand and knee on the bench",
+      "Pull the dumbbell to the hip",
+      "Squeeze the lat at the top",
+      "Avoid twisting the torso"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "v_taper",
+      "unilateral"
+    ]
+  },
+  {
+    "slug": "seated-cable-row",
+    "name": "Seated Cable Row",
+    "description": "Pull a cable handle to the stomach from a seated position. A joint-friendly row for the mid back.",
+    "category": "strength",
+    "primary_muscles": [
+      "upper_back",
+      "lats"
+    ],
+    "secondary_muscles": [
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Sit tall, slight knee bend",
+      "Pull handle to the lower ribs",
+      "Squeeze shoulder blades together",
+      "Don't rock the torso"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "posture"
+    ]
+  },
+  {
+    "slug": "chest-supported-row",
+    "name": "Chest-Supported Dumbbell Row",
+    "description": "Row dumbbells while lying face down on an incline bench. Removes lower-back stress and isolates the upper back.",
+    "category": "strength",
+    "primary_muscles": [
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "lats",
+      "rear_delts",
+      "biceps"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bench"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Chest on a 30–45 degree bench",
+      "Row elbows back towards the hips",
+      "Squeeze shoulder blades at the top",
+      "Lower slowly to full stretch"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "posture",
+      "v_taper"
+    ]
+  },
+  {
+    "slug": "cable-face-pull",
+    "name": "Cable Face Pull",
+    "description": "Pull a rope attachment towards the face with elbows high. Strengthens rear delts and rotator cuff for healthier, more upright shoulders.",
+    "category": "posture",
+    "primary_muscles": [
+      "rear_delts",
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "rotator_cuff",
+      "traps"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Set the rope at upper chest to eye height",
+      "Pull towards the face, elbows high",
+      "Rotate hands back at the end",
+      "Pause and squeeze for one second"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "posture",
+      "isolation"
+    ]
+  },
+  {
+    "slug": "band-face-pull",
+    "name": "Band Face Pull",
+    "description": "Face pull with a resistance band anchored at head height. Easy daily posture work at home.",
+    "category": "posture",
+    "primary_muscles": [
+      "rear_delts",
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "rotator_cuff",
+      "traps"
+    ],
+    "equipment": [
+      "bands"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Anchor the band at head height",
+      "Pull towards the eyes, elbows high",
+      "Externally rotate at the end",
+      "Control the return"
+    ],
+    "contraindications": [],
+    "met": 3.0,
+    "tags": [
+      "posture",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "band-pull-apart",
+    "name": "Band Pull-Apart",
+    "description": "Hold a band at shoulder height and pull it apart to the chest. A simple, high-rep move for rear delts and posture.",
+    "category": "posture",
+    "primary_muscles": [
+      "rear_delts",
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "rotator_cuff"
+    ],
+    "equipment": [
+      "bands"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Arms straight in front at shoulder height",
+      "Pull the band apart until it touches the chest",
+      "Squeeze shoulder blades",
+      "Return slowly"
+    ],
+    "contraindications": [],
+    "met": 3.0,
+    "tags": [
+      "posture",
+      "home",
+      "warmup",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "dumbbell-reverse-fly",
+    "name": "Dumbbell Reverse Fly",
+    "description": "Bent-over fly with light dumbbells that targets the rear delts. Improves shoulder balance and posture.",
+    "category": "strength",
+    "primary_muscles": [
+      "rear_delts"
+    ],
+    "secondary_muscles": [
+      "upper_back",
+      "traps"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Hinge forward with a flat back",
+      "Soft elbows",
+      "Raise arms out to the sides",
+      "Lower slowly"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "posture",
+      "home"
+    ]
+  },
+  {
+    "slug": "plate-neck-curl",
+    "name": "Plate Neck Curl",
+    "description": "Lie face up on a bench with head off the edge and a light weight plate on the forehead (over a towel), then curl the chin towards the chest. Builds the front of the neck.",
+    "category": "strength",
+    "primary_muscles": [
+      "neck"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "bench"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Use a very light plate on a folded towel",
+      "Move slowly through a pain-free range",
+      "Tuck the chin towards the chest",
+      "Control the lowering"
+    ],
+    "contraindications": [
+      "neck_injury"
+    ],
+    "met": 3.0,
+    "tags": [
+      "neck",
+      "isolation"
+    ]
+  },
+  {
+    "slug": "bodyweight-neck-curl",
+    "name": "Bodyweight Neck Curl",
+    "description": "Lie on your back with head off the edge of a bed and curl the chin towards the chest using only head weight. Safe entry point for neck training.",
+    "category": "strength",
+    "primary_muscles": [
+      "neck"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Head hangs off the edge",
+      "Tuck chin first, then lift",
+      "Slow tempo, high reps",
+      "Stop if you feel any sharp pain"
+    ],
+    "contraindications": [
+      "neck_injury"
+    ],
+    "met": 2.8,
+    "tags": [
+      "neck",
+      "isolation",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "neck-extension",
+    "name": "Prone Neck Extension",
+    "description": "Lie face down on a bench with head off the edge and lift the head back up, with an optional light plate on the back of the head. Strengthens the back of the neck.",
+    "category": "strength",
+    "primary_muscles": [
+      "neck"
+    ],
+    "secondary_muscles": [
+      "traps"
+    ],
+    "equipment": [
+      "bench"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Start with bodyweight only",
+      "Lift head up slowly",
+      "Don't overextend",
+      "Control the lowering"
+    ],
+    "contraindications": [
+      "neck_injury"
+    ],
+    "met": 3.0,
+    "tags": [
+      "neck",
+      "isolation"
+    ]
+  },
+  {
+    "slug": "isometric-neck-hold",
+    "name": "Isometric Neck Hold",
+    "description": "Press your head into your hand (front, back, sides) without moving the neck. A gentle, equipment-free way to build neck strength.",
+    "category": "strength",
+    "primary_muscles": [
+      "neck"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Gentle pressure, around 50% effort",
+      "Hold 10–20 seconds per direction",
+      "Keep the neck neutral",
+      "Breathe throughout"
+    ],
+    "contraindications": [
+      "neck_injury"
+    ],
+    "met": 2.5,
+    "tags": [
+      "neck",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "description": "Hold dumbbells at the sides and shrug the shoulders straight up. Builds the upper traps.",
+    "category": "strength",
+    "primary_muscles": [
+      "traps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Arms straight by the sides",
+      "Lift the shoulders straight up to the ears",
+      "Hold for one second",
+      "Lower slowly"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "home"
+    ]
+  },
+  {
+    "slug": "barbell-shrug",
+    "name": "Barbell Shrug",
+    "description": "Shrug a barbell with the arms straight. Lets you load the traps heavily.",
+    "category": "strength",
+    "primary_muscles": [
+      "traps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Hold the bar at shoulder-width",
+      "Lift shoulders straight up",
+      "Pause at the top",
+      "Avoid rolling the shoulders"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "slug": "farmers-carry",
+    "name": "Farmer's Carry",
+    "description": "Walk with heavy dumbbells or kettlebells at your sides. Builds grip, traps, core stability, and posture.",
+    "category": "strength",
+    "primary_muscles": [
+      "forearms",
+      "traps"
+    ],
+    "secondary_muscles": [
+      "abs",
+      "obliques",
+      "glutes",
+      "upper_back"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Stand tall, shoulders back",
+      "Take short, controlled steps",
+      "Brace the core",
+      "Don't let the weights swing"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 6.0,
+    "tags": [
+      "compound",
+      "posture",
+      "conditioning"
+    ]
+  },
+  {
+    "slug": "chin-tucks",
+    "name": "Chin Tucks",
+    "description": "Glide the chin straight back to make a double chin and hold. Counteracts forward head posture.",
+    "category": "posture",
+    "primary_muscles": [
+      "neck"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Sit or stand tall",
+      "Draw the chin straight back, not down",
+      "Hold 3–5 seconds",
+      "Repeat 10–15 times"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "posture",
+      "neck",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "wall-slides",
+    "name": "Wall Slides",
+    "description": "With forearms on the wall, slide the arms up and down. Trains shoulder blade upward rotation and overhead mobility.",
+    "category": "posture",
+    "primary_muscles": [
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "rotator_cuff",
+      "traps"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Forearms on the wall, elbows at shoulder height",
+      "Slide up while keeping contact",
+      "Avoid shrugging",
+      "Return slowly"
+    ],
+    "contraindications": [],
+    "met": 2.5,
+    "tags": [
+      "posture",
+      "mobility",
+      "bodyweight",
+      "home",
+      "low_impact",
+      "warmup"
+    ]
+  },
+  {
+    "slug": "wall-angels",
+    "name": "Wall Angels",
+    "description": "Stand with back flat against a wall and slide the arms up and down like a snow angel. Opens the chest and improves thoracic posture.",
+    "category": "posture",
+    "primary_muscles": [
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "rotator_cuff",
+      "rear_delts"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Head, upper back, and hips against the wall",
+      "Backs of hands touch the wall",
+      "Slide arms up without arching the lower back",
+      "Move slowly"
+    ],
+    "contraindications": [],
+    "met": 2.5,
+    "tags": [
+      "posture",
+      "mobility",
+      "bodyweight",
+      "home",
+      "low_impact",
+      "warmup"
+    ]
+  },
+  {
+    "slug": "doorway-pec-stretch",
+    "name": "Doorway Pec Stretch",
+    "description": "Place forearms on a doorframe and step forward to stretch the chest. Relieves tight pecs from sitting and rounded shoulders.",
+    "category": "mobility",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front_delts"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Forearms on the frame, elbows at shoulder height",
+      "Step forward until you feel a stretch",
+      "Hold 30–45 seconds",
+      "Breathe deeply"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "posture",
+      "mobility",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "thoracic-extension-foam-roller",
+    "name": "Thoracic Extension on Foam Roller",
+    "description": "Lie with a foam roller across the upper back and extend over it. Improves upper-back extension and reduces slouching.",
+    "category": "mobility",
+    "primary_muscles": [
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "lower_back"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Roller across the mid/upper back",
+      "Support the head with your hands",
+      "Extend gently over the roller",
+      "Move up one segment at a time"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "posture",
+      "mobility",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "cat-cow",
+    "name": "Cat-Cow",
+    "description": "On hands and knees, alternate arching and rounding the spine. A gentle spine mobility warm-up.",
+    "category": "mobility",
+    "primary_muscles": [
+      "lower_back",
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "abs"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Hands under shoulders, knees under hips",
+      "Inhale and arch the back",
+      "Exhale and round the spine",
+      "Move slowly with the breath"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "warmup",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "dead-hang",
+    "name": "Dead Hang",
+    "description": "Hang from a pull-up bar with relaxed shoulders. Decompresses the spine, opens the shoulders, and builds grip.",
+    "category": "mobility",
+    "primary_muscles": [
+      "forearms"
+    ],
+    "secondary_muscles": [
+      "lats",
+      "rotator_cuff"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Overhand grip, shoulder-width",
+      "Let the body hang relaxed",
+      "Breathe deeply",
+      "Hold 20–60 seconds"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 2.5,
+    "tags": [
+      "mobility",
+      "posture",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "scapular-pull-up",
+    "name": "Scapular Pull-Up",
+    "description": "Hang from a bar and pull the shoulder blades down without bending the elbows. Builds scapular control for pull-ups and posture.",
+    "category": "posture",
+    "primary_muscles": [
+      "lats",
+      "traps"
+    ],
+    "secondary_muscles": [
+      "rotator_cuff"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Start in a dead hang",
+      "Pull shoulder blades down and back",
+      "Keep arms straight",
+      "Hold briefly, lower slowly"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.0,
+    "tags": [
+      "posture",
+      "v_taper",
+      "bodyweight",
+      "home",
+      "warmup"
+    ]
+  },
+  {
+    "slug": "ytw-raises",
+    "name": "Y-T-W Raises",
+    "description": "Lie face down on an incline bench and raise light dumbbells into Y, T, and W shapes. Strengthens mid/lower traps and rear delts for posture.",
+    "category": "posture",
+    "primary_muscles": [
+      "upper_back",
+      "rear_delts"
+    ],
+    "secondary_muscles": [
+      "traps",
+      "rotator_cuff"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bench"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Chest on a 30–45 degree bench",
+      "Use very light weights",
+      "Thumbs up on the Y",
+      "Pause at the top of each letter"
+    ],
+    "contraindications": [],
+    "met": 3.0,
+    "tags": [
+      "posture",
+      "isolation"
+    ]
+  },
+  {
+    "slug": "barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "description": "Press a barbell from the chest while lying on a flat bench. The primary compound lift for chest and pressing strength.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Shoulder blades squeezed and down",
+      "Feet planted, slight arch",
+      "Lower to mid-chest",
+      "Press up and slightly back"
+    ],
+    "contraindications": [
+      "shoulder_injury",
+      "wrist_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "description": "Press dumbbells from a 30-degree incline bench. Targets the upper chest for a fuller look.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "front_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bench"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Bench at about 30 degrees",
+      "Elbows at roughly 45 degrees",
+      "Lower to the upper chest",
+      "Press up without clanging the dumbbells"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "knee-push-up",
+    "name": "Knee Push-Up",
+    "description": "A push-up from the knees to reduce load. The starting point for building push-up strength.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts",
+      "abs"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Straight line from knees to head",
+      "Hands slightly wider than shoulders",
+      "Lower chest to the floor",
+      "Push back up fully"
+    ],
+    "contraindications": [
+      "wrist_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "incline-push-up",
+    "name": "Incline Push-Up",
+    "description": "A push-up with hands on a bench or sturdy surface. Easier than a floor push-up.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts",
+      "abs"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Hands on a bench or counter",
+      "Body straight",
+      "Lower chest to the edge",
+      "Press away"
+    ],
+    "contraindications": [
+      "wrist_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "push-up",
+    "name": "Push-Up",
+    "description": "The classic bodyweight press from the floor. Builds chest, shoulders, triceps, and core.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "front_delts",
+      "abs"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Hands under shoulders, slightly wider",
+      "Body straight, glutes squeezed",
+      "Lower chest to just above the floor",
+      "Elbows at 45 degrees"
+    ],
+    "contraindications": [
+      "wrist_pain",
+      "shoulder_injury"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "decline-push-up",
+    "name": "Decline Push-Up",
+    "description": "A push-up with feet elevated on a bench. Emphasizes the upper chest and shoulders.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest",
+      "front_delts"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "abs"
+    ],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Feet on a bench or step",
+      "Body straight",
+      "Lower chest under control",
+      "Press up fully"
+    ],
+    "contraindications": [
+      "wrist_pain",
+      "shoulder_injury"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "diamond-push-up",
+    "name": "Diamond Push-Up",
+    "description": "A push-up with hands together forming a diamond under the chest. Targets the triceps.",
+    "category": "strength",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "chest",
+      "front_delts"
+    ],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Thumbs and index fingers touching",
+      "Elbows tucked to the sides",
+      "Lower chest to the hands",
+      "Press up fully"
+    ],
+    "contraindications": [
+      "wrist_pain",
+      "elbow_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "dips",
+    "name": "Parallel Bar Dips",
+    "description": "Lower and press your body between parallel bars. Builds chest, triceps, and front shoulders.",
+    "category": "strength",
+    "primary_muscles": [
+      "chest",
+      "triceps"
+    ],
+    "secondary_muscles": [
+      "front_delts"
+    ],
+    "equipment": [
+      "dip_bars"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Lean slightly forward for more chest",
+      "Lower until shoulders are at elbow height",
+      "Press up to full lockout",
+      "Avoid going too deep if shoulders hurt"
+    ],
+    "contraindications": [
+      "shoulder_injury",
+      "elbow_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight"
+    ]
+  },
+  {
+    "slug": "barbell-overhead-press",
+    "name": "Barbell Overhead Press",
+    "description": "Press a barbell from the shoulders to overhead while standing. Builds strong, broad shoulders.",
+    "category": "strength",
+    "primary_muscles": [
+      "front_delts"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "side_delts",
+      "abs"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Grip just outside the shoulders",
+      "Squeeze glutes, brace core",
+      "Press straight up, moving the head back",
+      "Lock out overhead"
+    ],
+    "contraindications": [
+      "shoulder_injury",
+      "lower_back_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound",
+      "v_taper"
+    ]
+  },
+  {
+    "slug": "dumbbell-overhead-press",
+    "name": "Standing Dumbbell Overhead Press",
+    "description": "Press dumbbells overhead while standing. Builds shoulders with more freedom of movement than a barbell.",
+    "category": "strength",
+    "primary_muscles": [
+      "front_delts"
+    ],
+    "secondary_muscles": [
+      "side_delts",
+      "triceps",
+      "abs"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Dumbbells at shoulder height",
+      "Brace the core",
+      "Press up and slightly in",
+      "Lower under control"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "v_taper",
+      "home"
+    ]
+  },
+  {
+    "slug": "seated-dumbbell-shoulder-press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "description": "Press dumbbells overhead while seated against a bench back. Reduces lower-back strain.",
+    "category": "strength",
+    "primary_muscles": [
+      "front_delts"
+    ],
+    "secondary_muscles": [
+      "side_delts",
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bench"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Back against the bench",
+      "Start at ear height",
+      "Press up without arching",
+      "Lower slowly"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "v_taper"
+    ]
+  },
+  {
+    "slug": "arnold-press",
+    "name": "Arnold Press",
+    "description": "Rotate the dumbbells from palms facing you to palms facing forward as you press. Hits all three heads of the delts.",
+    "category": "strength",
+    "primary_muscles": [
+      "front_delts",
+      "side_delts"
+    ],
+    "secondary_muscles": [
+      "triceps"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Start with palms facing you at chin height",
+      "Rotate as you press up",
+      "Finish with palms forward",
+      "Reverse on the way down"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "compound",
+      "v_taper"
+    ]
+  },
+  {
+    "slug": "pike-push-up",
+    "name": "Pike Push-Up",
+    "description": "A push-up with hips raised high to load the shoulders. Bodyweight progression towards handstand push-ups.",
+    "category": "strength",
+    "primary_muscles": [
+      "front_delts"
+    ],
+    "secondary_muscles": [
+      "triceps",
+      "side_delts"
+    ],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Hips high, body in an inverted V",
+      "Lower the head towards the floor",
+      "Press back up",
+      "Keep elbows tucked"
+    ],
+    "contraindications": [
+      "wrist_pain",
+      "shoulder_injury",
+      "hypertension"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "v_taper",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "goblet-squat",
+    "name": "Goblet Squat",
+    "description": "Squat holding a dumbbell or kettlebell at your chest. Teaches squat mechanics while building legs.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "adductors",
+      "abs"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Hold the weight at the chest",
+      "Feet shoulder-width",
+      "Sit down between the hips",
+      "Drive through the whole foot"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound",
+      "home"
+    ]
+  },
+  {
+    "slug": "barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "description": "Squat with a barbell on the upper back. The foundational lower-body strength builder.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "adductors",
+      "lower_back",
+      "abs"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Bar on the upper traps",
+      "Brace the core",
+      "Squat to parallel or below",
+      "Drive up keeping the chest up"
+    ],
+    "contraindications": [
+      "knee_pain",
+      "lower_back_pain"
+    ],
+    "met": 6.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "barbell-front-squat",
+    "name": "Barbell Front Squat",
+    "description": "Squat with a barbell held across the front of the shoulders. More quad emphasis and upright torso.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "abs",
+      "upper_back"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "advanced",
+    "cues": [
+      "Bar on the front delts, elbows high",
+      "Stay upright",
+      "Squat deep",
+      "Drive up"
+    ],
+    "contraindications": [
+      "knee_pain",
+      "wrist_pain"
+    ],
+    "met": 6.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "bodyweight-squat",
+    "name": "Bodyweight Squat",
+    "description": "Squat using only your bodyweight. Great for beginners and warm-ups.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Feet shoulder-width",
+      "Push hips back",
+      "Lower to a comfortable depth",
+      "Stand up fully"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "bodyweight",
+      "home",
+      "warmup",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "description": "A single-leg squat with the rear foot on a bench. Builds quads and glutes unilaterally.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [
+      "dumbbells",
+      "bench"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Rear foot on a bench",
+      "Front foot far enough forward",
+      "Lower straight down",
+      "Drive through the front heel"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound",
+      "unilateral"
+    ]
+  },
+  {
+    "slug": "reverse-lunge",
+    "name": "Reverse Lunge",
+    "description": "Step backward into a lunge and return. Knee-friendly lunge variation.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Step back",
+      "Lower until both knees bend to 90 degrees",
+      "Push through the front heel",
+      "Keep the torso upright"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "compound",
+      "unilateral",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "dumbbell-walking-lunge",
+    "name": "Dumbbell Walking Lunge",
+    "description": "Lunge forward alternating legs while holding dumbbells. Builds legs and conditioning.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Long stride",
+      "Back knee near the floor",
+      "Drive through the front heel",
+      "Keep the torso upright"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound",
+      "unilateral"
+    ]
+  },
+  {
+    "slug": "barbell-romanian-deadlift",
+    "name": "Barbell Romanian Deadlift",
+    "description": "Hinge at the hips while keeping the legs nearly straight. Builds hamstrings and glutes.",
+    "category": "strength",
+    "primary_muscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Slight knee bend",
+      "Push hips back",
+      "Lower the bar along the legs",
+      "Stand up by squeezing the glutes"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "description": "Romanian deadlift with dumbbells. Easier to learn and good for home.",
+    "category": "strength",
+    "primary_muscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "lower_back",
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Slight knee bend",
+      "Push hips back",
+      "Lower to mid-shin",
+      "Stand up"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound",
+      "home"
+    ]
+  },
+  {
+    "slug": "deadlift",
+    "name": "Conventional Deadlift",
+    "description": "Lift a barbell from the floor to standing. A full-body strength builder.",
+    "category": "strength",
+    "primary_muscles": [
+      "hamstrings",
+      "glutes",
+      "lower_back"
+    ],
+    "secondary_muscles": [
+      "quads",
+      "traps",
+      "forearms",
+      "upper_back"
+    ],
+    "equipment": [
+      "barbell"
+    ],
+    "level": "advanced",
+    "cues": [
+      "Bar over mid-foot",
+      "Brace and flatten the back",
+      "Push the floor away",
+      "Lock out the hips"
+    ],
+    "contraindications": [
+      "lower_back_pain",
+      "hypertension"
+    ],
+    "met": 6.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "barbell-hip-thrust",
+    "name": "Barbell Hip Thrust",
+    "description": "Thrust the hips up with a barbell across them, shoulders on a bench. The top exercise for glute strength.",
+    "category": "strength",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Upper back on the bench",
+      "Bar over the hips, padded",
+      "Drive up through the heels",
+      "Squeeze at the top"
+    ],
+    "contraindications": [],
+    "met": 5.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "glute-bridge",
+    "name": "Glute Bridge",
+    "description": "Lie on your back and lift your hips. A simple, safe glute exercise.",
+    "category": "strength",
+    "primary_muscles": [
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "abs"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Feet flat",
+      "Press through the heels",
+      "Lift the hips",
+      "Squeeze the glutes"
+    ],
+    "contraindications": [],
+    "met": 3.0,
+    "tags": [
+      "bodyweight",
+      "home",
+      "low_impact",
+      "isolation"
+    ]
+  },
+  {
+    "slug": "leg-press",
+    "name": "Leg Press",
+    "description": "Push a weighted sled away with your legs. Builds legs with back support.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "adductors"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Feet shoulder-width on the platform",
+      "Lower until knees reach 90 degrees",
+      "Don't let the lower back round",
+      "Press up"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 5.0,
+    "tags": [
+      "compound"
+    ]
+  },
+  {
+    "slug": "leg-curl",
+    "name": "Leg Curl",
+    "description": "Curl a padded lever with your legs on a machine. Isolates the hamstrings.",
+    "category": "strength",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "calves"
+    ],
+    "equipment": [
+      "machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Align knees with the pivot",
+      "Curl the weight",
+      "Squeeze at the top",
+      "Lower slowly"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "slug": "leg-extension",
+    "name": "Leg Extension",
+    "description": "Extend a padded lever with your legs on a machine. Isolates the quads.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Align knees with the pivot",
+      "Extend the legs",
+      "Squeeze at the top",
+      "Lower slowly"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "slug": "calf-raise",
+    "name": "Standing Calf Raise",
+    "description": "Raise your heels off the floor. Builds the calves.",
+    "category": "strength",
+    "primary_muscles": [
+      "calves"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Balls of the feet on a step",
+      "Lower heels fully",
+      "Rise high",
+      "Pause at the top"
+    ],
+    "contraindications": [
+      "ankle_pain"
+    ],
+    "met": 3.0,
+    "tags": [
+      "isolation",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "step-up",
+    "name": "Step-Up",
+    "description": "Step onto a box or bench and back down. Builds legs and balance.",
+    "category": "strength",
+    "primary_muscles": [
+      "quads",
+      "glutes"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Whole foot on the step",
+      "Drive through the heel",
+      "Stand tall at the top",
+      "Step down slowly"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 4.0,
+    "tags": [
+      "compound",
+      "unilateral",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "kettlebell-swing",
+    "name": "Kettlebell Swing",
+    "description": "Swing a kettlebell with a hip hinge. Builds power and conditioning.",
+    "category": "strength",
+    "primary_muscles": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "lower_back",
+      "abs",
+      "forearms"
+    ],
+    "equipment": [
+      "kettlebell"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Hinge at the hips",
+      "Snap the hips forward",
+      "Arms are just ropes",
+      "Swing to chest height"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 8.0,
+    "tags": [
+      "compound",
+      "fat_loss",
+      "conditioning"
+    ]
+  },
+  {
+    "slug": "dumbbell-biceps-curl",
+    "name": "Dumbbell Biceps Curl",
+    "description": "Curl dumbbells to the shoulders. Isolates the biceps.",
+    "category": "strength",
+    "primary_muscles": [
+      "biceps"
+    ],
+    "secondary_muscles": [
+      "forearms"
+    ],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Elbows by your sides",
+      "Curl the weights",
+      "Squeeze at the top",
+      "Lower slowly"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "home"
+    ]
+  },
+  {
+    "slug": "hammer-curl",
+    "name": "Hammer Curl",
+    "description": "Curl dumbbells with palms facing each other. Builds biceps and forearms.",
+    "category": "strength",
+    "primary_muscles": [
+      "biceps",
+      "forearms"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Palms facing in",
+      "Elbows by the sides",
+      "Curl the weights",
+      "Lower slowly"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "home"
+    ]
+  },
+  {
+    "slug": "cable-triceps-pushdown",
+    "name": "Cable Triceps Pushdown",
+    "description": "Push a cable attachment down. Isolates the triceps.",
+    "category": "strength",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "cable"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Elbows by the sides",
+      "Push down until arms are straight",
+      "Squeeze",
+      "Return slowly"
+    ],
+    "contraindications": [
+      "elbow_pain"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "slug": "overhead-triceps-extension",
+    "name": "Overhead Dumbbell Triceps Extension",
+    "description": "Lower a dumbbell behind the head and extend. Targets the long head of the triceps.",
+    "category": "strength",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "dumbbells"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Hold the dumbbell overhead",
+      "Lower behind the head",
+      "Extend the arms",
+      "Keep elbows close"
+    ],
+    "contraindications": [
+      "elbow_pain",
+      "shoulder_injury"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation",
+      "home"
+    ]
+  },
+  {
+    "slug": "skull-crusher",
+    "name": "Skull Crusher",
+    "description": "Lower a barbell to the forehead while lying on a bench and extend. Builds the triceps.",
+    "category": "strength",
+    "primary_muscles": [
+      "triceps"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "barbell",
+      "bench"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Arms vertical",
+      "Lower to the forehead",
+      "Extend",
+      "Keep elbows in"
+    ],
+    "contraindications": [
+      "elbow_pain"
+    ],
+    "met": 3.5,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "slug": "plank",
+    "name": "Plank",
+    "description": "Hold a straight body on the forearms. Builds core stability.",
+    "category": "core",
+    "primary_muscles": [
+      "abs"
+    ],
+    "secondary_muscles": [
+      "obliques",
+      "lower_back",
+      "front_delts"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Elbows under shoulders",
+      "Body straight",
+      "Squeeze the glutes",
+      "Breathe"
+    ],
+    "contraindications": [
+      "hypertension"
+    ],
+    "met": 2.8,
+    "tags": [
+      "bodyweight",
+      "home",
+      "low_impact",
+      "posture"
+    ]
+  },
+  {
+    "slug": "side-plank",
+    "name": "Side Plank",
+    "description": "Hold the body sideways on one forearm. Targets the obliques.",
+    "category": "core",
+    "primary_muscles": [
+      "obliques"
+    ],
+    "secondary_muscles": [
+      "abs",
+      "glutes"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Elbow under the shoulder",
+      "Hips high",
+      "Body straight",
+      "Breathe"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 2.8,
+    "tags": [
+      "bodyweight",
+      "home",
+      "low_impact",
+      "unilateral"
+    ]
+  },
+  {
+    "slug": "dead-bug",
+    "name": "Dead Bug",
+    "description": "Lie on the back and extend opposite arm and leg. Trains core control.",
+    "category": "core",
+    "primary_muscles": [
+      "abs"
+    ],
+    "secondary_muscles": [
+      "hip_flexors"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Lower back flat",
+      "Extend opposite arm and leg",
+      "Move slowly",
+      "Breathe out"
+    ],
+    "contraindications": [],
+    "met": 2.8,
+    "tags": [
+      "bodyweight",
+      "home",
+      "low_impact",
+      "posture"
+    ]
+  },
+  {
+    "slug": "bird-dog",
+    "name": "Bird Dog",
+    "description": "On hands and knees, extend opposite arm and leg. Builds core and back stability.",
+    "category": "core",
+    "primary_muscles": [
+      "lower_back",
+      "abs"
+    ],
+    "secondary_muscles": [
+      "glutes"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Hands under shoulders",
+      "Extend opposite arm and leg",
+      "Keep the hips level",
+      "Hold"
+    ],
+    "contraindications": [],
+    "met": 2.8,
+    "tags": [
+      "bodyweight",
+      "home",
+      "low_impact",
+      "posture"
+    ]
+  },
+  {
+    "slug": "hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "description": "Hang from a bar and raise your legs. Builds the lower abs.",
+    "category": "core",
+    "primary_muscles": [
+      "abs",
+      "hip_flexors"
+    ],
+    "secondary_muscles": [
+      "forearms",
+      "obliques"
+    ],
+    "equipment": [
+      "pullup_bar"
+    ],
+    "level": "advanced",
+    "cues": [
+      "Hang with a firm grip",
+      "Raise legs to hip height",
+      "Don't swing",
+      "Lower slowly"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 3.8,
+    "tags": [
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "cable-crunch",
+    "name": "Cable Crunch",
+    "description": "Kneel and crunch a cable rope down. Builds the abs with load.",
+    "category": "core",
+    "primary_muscles": [
+      "abs"
+    ],
+    "secondary_muscles": [
+      "obliques"
+    ],
+    "equipment": [
+      "cable"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Rope by the head",
+      "Crunch down",
+      "Bring elbows to knees",
+      "Return slowly"
+    ],
+    "contraindications": [],
+    "met": 3.5,
+    "tags": [
+      "isolation"
+    ]
+  },
+  {
+    "slug": "ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "description": "Roll an ab wheel forward and back. Builds core strength.",
+    "category": "core",
+    "primary_muscles": [
+      "abs"
+    ],
+    "secondary_muscles": [
+      "lats",
+      "lower_back"
+    ],
+    "equipment": [],
+    "level": "advanced",
+    "cues": [
+      "Kneel with the wheel",
+      "Roll forward",
+      "Keep the back flat",
+      "Pull back"
+    ],
+    "contraindications": [
+      "lower_back_pain",
+      "shoulder_injury"
+    ],
+    "met": 3.8,
+    "tags": [
+      "home"
+    ]
+  },
+  {
+    "slug": "cable-pallof-press",
+    "name": "Cable Pallof Press",
+    "description": "Press a cable straight out and resist rotation. Builds anti-rotation core strength.",
+    "category": "core",
+    "primary_muscles": [
+      "obliques",
+      "abs"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "cable"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Stand side-on to the cable",
+      "Press out",
+      "Resist rotation",
+      "Return"
+    ],
+    "contraindications": [],
+    "met": 3.0,
+    "tags": [
+      "posture",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "band-pallof-press",
+    "name": "Band Pallof Press",
+    "description": "Pallof press with a band. Builds anti-rotation core strength at home.",
+    "category": "core",
+    "primary_muscles": [
+      "obliques",
+      "abs"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "bands"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Anchor the band at chest height",
+      "Press out",
+      "Resist rotation",
+      "Return"
+    ],
+    "contraindications": [],
+    "met": 3.0,
+    "tags": [
+      "posture",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "russian-twist",
+    "name": "Russian Twist",
+    "description": "Sit and twist the torso side to side. Targets the obliques.",
+    "category": "core",
+    "primary_muscles": [
+      "obliques"
+    ],
+    "secondary_muscles": [
+      "abs"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Lean back slightly",
+      "Twist side to side",
+      "Keep the chest up",
+      "Control the movement"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 3.8,
+    "tags": [
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "mountain-climbers",
+    "name": "Mountain Climbers",
+    "description": "Drive the knees towards the chest from a push-up position. Builds conditioning and core.",
+    "category": "cardio",
+    "primary_muscles": [
+      "abs",
+      "full_body"
+    ],
+    "secondary_muscles": [
+      "hip_flexors",
+      "front_delts"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Hands under shoulders",
+      "Drive the knees",
+      "Keep the hips low",
+      "Move quickly"
+    ],
+    "contraindications": [
+      "wrist_pain"
+    ],
+    "met": 8.0,
+    "tags": [
+      "conditioning",
+      "fat_loss",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "burpees",
+    "name": "Burpees",
+    "description": "Drop to a push-up, jump the feet in, and jump up. A full-body conditioning move.",
+    "category": "cardio",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Drop to the floor",
+      "Jump feet in",
+      "Jump up",
+      "Move quickly"
+    ],
+    "contraindications": [
+      "knee_pain",
+      "heart_condition"
+    ],
+    "met": 8.0,
+    "tags": [
+      "conditioning",
+      "fat_loss",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "jump-rope",
+    "name": "Jump Rope",
+    "description": "Skip a rope continuously. Great for conditioning and coordination.",
+    "category": "cardio",
+    "primary_muscles": [
+      "calves",
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Small jumps",
+      "Wrists turn the rope",
+      "Land softly",
+      "Stay on the balls of the feet"
+    ],
+    "contraindications": [
+      "knee_pain",
+      "ankle_pain"
+    ],
+    "met": 11.0,
+    "tags": [
+      "conditioning",
+      "fat_loss",
+      "home"
+    ]
+  },
+  {
+    "slug": "brisk-walking",
+    "name": "Brisk Walking",
+    "description": "Walk at a fast pace. A low-impact way to burn calories.",
+    "category": "cardio",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Brisk pace",
+      "Swing the arms",
+      "Stand tall",
+      "Walk 30+ minutes"
+    ],
+    "contraindications": [],
+    "met": 4.3,
+    "tags": [
+      "fat_loss",
+      "low_impact",
+      "bodyweight"
+    ]
+  },
+  {
+    "slug": "incline-treadmill-walk",
+    "name": "Incline Treadmill Walk",
+    "description": "Walk on a treadmill at an incline. Burns calories with low impact.",
+    "category": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "calves"
+    ],
+    "secondary_muscles": [
+      "hamstrings"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Set incline to 8–15%",
+      "Walk at a steady pace",
+      "Don't hold the rails",
+      "Walk 20–40 minutes"
+    ],
+    "contraindications": [],
+    "met": 8.0,
+    "tags": [
+      "fat_loss",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "running",
+    "name": "Running",
+    "description": "Run at a steady pace. Builds cardiovascular fitness.",
+    "category": "cardio",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Land softly",
+      "Keep a steady pace",
+      "Relax the shoulders",
+      "Breathe rhythmically"
+    ],
+    "contraindications": [
+      "knee_pain",
+      "ankle_pain"
+    ],
+    "met": 9.8,
+    "tags": [
+      "fat_loss",
+      "conditioning"
+    ]
+  },
+  {
+    "slug": "stationary-cycling",
+    "name": "Stationary Cycling",
+    "description": "Cycle on a stationary bike. Low-impact cardio.",
+    "category": "cardio",
+    "primary_muscles": [
+      "quads"
+    ],
+    "secondary_muscles": [
+      "glutes",
+      "hamstrings",
+      "calves"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Adjust the seat height",
+      "Keep a steady cadence",
+      "Moderate resistance",
+      "Ride 20–45 minutes"
+    ],
+    "contraindications": [],
+    "met": 6.8,
+    "tags": [
+      "fat_loss",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "rowing-machine",
+    "name": "Rowing Machine",
+    "description": "Row on an ergometer. Full-body low-impact cardio.",
+    "category": "cardio",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Push with the legs",
+      "Lean back slightly",
+      "Pull to the chest",
+      "Return in reverse order"
+    ],
+    "contraindications": [
+      "lower_back_pain"
+    ],
+    "met": 7.0,
+    "tags": [
+      "fat_loss",
+      "low_impact",
+      "conditioning"
+    ]
+  },
+  {
+    "slug": "stair-climber",
+    "name": "Stair Climber",
+    "description": "Climb on a stair machine. Builds legs and conditioning.",
+    "category": "cardio",
+    "primary_muscles": [
+      "glutes",
+      "quads"
+    ],
+    "secondary_muscles": [
+      "calves"
+    ],
+    "equipment": [
+      "cardio_machine"
+    ],
+    "level": "intermediate",
+    "cues": [
+      "Stand tall",
+      "Don't lean on the rails",
+      "Steady pace",
+      "Climb 15–30 minutes"
+    ],
+    "contraindications": [
+      "knee_pain"
+    ],
+    "met": 9.0,
+    "tags": [
+      "fat_loss",
+      "conditioning"
+    ]
+  },
+  {
+    "slug": "swimming",
+    "name": "Swimming",
+    "description": "Swim laps at a steady pace. Full-body low-impact cardio.",
+    "category": "cardio",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Steady breathing",
+      "Long strokes",
+      "Kick from the hips",
+      "Swim 20–40 minutes"
+    ],
+    "contraindications": [],
+    "met": 5.8,
+    "tags": [
+      "fat_loss",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "hiit-circuit",
+    "name": "HIIT Circuit",
+    "description": "Alternate intense bursts of exercise with short rests. Burns many calories in little time.",
+    "category": "cardio",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "intermediate",
+    "cues": [
+      "Work 30–40 seconds",
+      "Rest 20 seconds",
+      "Repeat 4–6 rounds",
+      "Maintain good form"
+    ],
+    "contraindications": [
+      "heart_condition",
+      "hypertension",
+      "knee_pain"
+    ],
+    "met": 8.0,
+    "tags": [
+      "fat_loss",
+      "conditioning",
+      "bodyweight",
+      "home"
+    ]
+  },
+  {
+    "slug": "hip-flexor-stretch",
+    "name": "Kneeling Hip Flexor Stretch",
+    "description": "Kneel and push the hips forward to stretch the hip flexors. Relieves tightness from sitting.",
+    "category": "mobility",
+    "primary_muscles": [
+      "hip_flexors"
+    ],
+    "secondary_muscles": [
+      "quads"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Kneel on one knee",
+      "Squeeze the glute",
+      "Push the hips forward",
+      "Hold 30–45 seconds"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "posture",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "hamstring-stretch",
+    "name": "Hamstring Stretch",
+    "description": "Stretch the hamstrings with a straight leg. Improves flexibility.",
+    "category": "mobility",
+    "primary_muscles": [
+      "hamstrings"
+    ],
+    "secondary_muscles": [
+      "calves"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Straight leg",
+      "Hinge at the hips",
+      "Hold 30 seconds",
+      "Breathe"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "90-90-hip-switch",
+    "name": "90/90 Hip Switch",
+    "description": "Sit with both knees bent at 90 degrees and rotate side to side. Improves hip rotation.",
+    "category": "mobility",
+    "primary_muscles": [
+      "glutes",
+      "hip_flexors"
+    ],
+    "secondary_muscles": [
+      "adductors"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Both knees at 90 degrees",
+      "Rotate side to side",
+      "Sit tall",
+      "Move slowly"
+    ],
+    "contraindications": [
+      "hip_pain"
+    ],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "warmup",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "worlds-greatest-stretch",
+    "name": "World's Greatest Stretch",
+    "description": "A lunge with a rotation. Mobilizes the hips, spine, and shoulders.",
+    "category": "mobility",
+    "primary_muscles": [
+      "hip_flexors",
+      "upper_back"
+    ],
+    "secondary_muscles": [
+      "hamstrings",
+      "glutes"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Lunge forward",
+      "Elbow to the instep",
+      "Rotate the arm up",
+      "Switch sides"
+    ],
+    "contraindications": [],
+    "met": 2.8,
+    "tags": [
+      "mobility",
+      "warmup",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "band-shoulder-dislocates",
+    "name": "Band Shoulder Dislocates",
+    "description": "Move a band over the head and behind the back. Improves shoulder mobility.",
+    "category": "mobility",
+    "primary_muscles": [
+      "rotator_cuff"
+    ],
+    "secondary_muscles": [
+      "front_delts",
+      "chest"
+    ],
+    "equipment": [
+      "bands"
+    ],
+    "level": "beginner",
+    "cues": [
+      "Wide grip on the band",
+      "Arms straight",
+      "Move over the head",
+      "Narrow the grip over time"
+    ],
+    "contraindications": [
+      "shoulder_injury"
+    ],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "posture",
+      "warmup",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "childs-pose",
+    "name": "Child's Pose",
+    "description": "Kneel and stretch the arms forward. Relaxes the back.",
+    "category": "mobility",
+    "primary_muscles": [
+      "lower_back"
+    ],
+    "secondary_muscles": [
+      "lats",
+      "glutes"
+    ],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Sit back on the heels",
+      "Reach forward",
+      "Relax",
+      "Breathe deeply"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "bodyweight",
+      "home",
+      "low_impact"
+    ]
+  },
+  {
+    "slug": "foam-rolling",
+    "name": "Foam Rolling",
+    "description": "Roll muscles on a foam roller. Releases tension.",
+    "category": "mobility",
+    "primary_muscles": [
+      "full_body"
+    ],
+    "secondary_muscles": [],
+    "equipment": [],
+    "level": "beginner",
+    "cues": [
+      "Roll slowly",
+      "Pause on tight spots",
+      "Breathe",
+      "Roll 30–60 seconds per area"
+    ],
+    "contraindications": [],
+    "met": 2.3,
+    "tags": [
+      "mobility",
+      "warmup",
+      "home",
+      "low_impact"
+    ]
+  }
+]

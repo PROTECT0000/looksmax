@@ -1,0 +1,160 @@
+<script lang="ts">
+	// AM or PM routine steps with an edit mode: hold-and-drag to reorder, edit in a sheet, add, remove → PUT /skincare/routine/{slot}.
+	import { Pencil, Plus, Trash2 } from '@lucide/svelte';
+	import SortableList from '#lib/components/ui/SortableList.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import BottomSheet from '#lib/components/ui/BottomSheet.svelte';
+	import FormField from '#lib/components/ui/FormField.svelte';
+	import ChoiceChips from '#lib/components/ui/ChoiceChips.svelte';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import { api } from '#lib/api/client.js';
+	import type { Frequency, RoutineStep } from '#lib/api/types.js';
+	import { t, tOr } from '#lib/i18n/i18n.svelte.js';
+	import { toast } from '#lib/components/ui/toast.svelte.js';
+
+	let { slot, steps, onsaved }: { slot: 'am' | 'pm'; steps: RoutineStep[]; onsaved?: (steps: RoutineStep[]) => void } = $props();
+
+	let editing = $state(false);
+	// Draft rows carry a client-only key so reordering keeps each row's identity.
+	type DraftStep = RoutineStep & { _k: string };
+	let draft = $state<DraftStep[]>([]);
+	let saving = $state(false);
+	const view = $derived(editing ? draft : [...steps].sort((a, b) => a.order - b.order));
+	const newKey = () => crypto.randomUUID();
+
+	function startEdit() {
+		draft = [...steps].sort((a, b) => a.order - b.order).map((s) => ({ ...s, _k: newKey() }));
+		editing = true;
+	}
+	async function save() {
+		saving = true;
+		const payload: RoutineStep[] = draft.map(({ _k, ...s }, i) => ({ ...s, order: i + 1 }));
+		try {
+			await api.put(`/skincare/routine/${slot}`, { steps: payload });
+			editing = false;
+			toast.success(t('me.skin.routine_saved'));
+			onsaved?.(payload);
+		} catch {
+			toast.error(t('common.error'));
+		} finally {
+			saving = false;
+		}
+	}
+
+	// Step sheet
+	let sheetOpen = $state(false);
+	let editIdx = $state<number | null>(null);
+	let fName = $state('');
+	let fCategory = $state('');
+	let fInstructions = $state('');
+	let fFrequency = $state<Frequency | null>('daily');
+	function openStep(i: number | null) {
+		editIdx = i;
+		const s = i !== null ? draft[i] : null;
+		fName = s?.name ?? '';
+		fCategory = s?.category ?? '';
+		fInstructions = s?.instructions ?? '';
+		fFrequency = s?.frequency ?? 'daily';
+		sheetOpen = true;
+	}
+	function commitStep(e: SubmitEvent) {
+		e.preventDefault();
+		const step: DraftStep = {
+			_k: editIdx !== null ? draft[editIdx]._k : newKey(),
+			order: 0,
+			name: fName.trim(),
+			category: fCategory.trim(),
+			instructions: fInstructions.trim(),
+			frequency: fFrequency ?? 'daily',
+			product_id: editIdx !== null ? draft[editIdx].product_id : null
+		};
+		draft = editIdx !== null ? draft.map((s, i) => (i === editIdx ? step : s)) : [...draft, step];
+		sheetOpen = false;
+	}
+	const freqs: Frequency[] = ['daily', '2-3x_week', 'weekly'];
+	const categories = ['cleanser', 'toner', 'serum', 'treatment', 'moisturizer', 'sunscreen', 'exfoliant', 'mask'];
+</script>
+
+{#if view.length === 0 && !editing}
+	<EmptyState title={t('me.skin.no_steps')} body={t('me.skin.no_steps_body')}>
+		{#snippet action()}
+			<Button variant="secondary" size="sm" onclick={startEdit}><Plus size={16} />{t('me.skin.add_step')}</Button>
+		{/snippet}
+	</EmptyState>
+{:else}
+	{#snippet stepBody(s: RoutineStep, i: number)}
+		<span class="num grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-[13px] font-semibold">{i + 1}</span>
+		<div class="min-w-0 flex-1">
+			<p class="text-xs font-medium text-muted">{tOr(`me.skin.cat.${s.category}`, s.category)}</p>
+			<p class="text-[15px] leading-snug font-semibold">{s.name}</p>
+			{#if s.instructions && !editing}<p class="mt-1 text-[13px] leading-relaxed text-muted">{s.instructions}</p>{/if}
+			{#if s.frequency !== 'daily'}<Badge tone="neutral" class="mt-2">{t(`me.skin.freq.${s.frequency}`)}</Badge>{/if}
+		</div>
+	{/snippet}
+
+	{#if editing}
+		{#if draft.length > 1}
+			<p class="mb-2 text-[12px] font-medium tracking-wide text-subtle uppercase">{t('common.reorder.visible_hint')}</p>
+		{/if}
+		<SortableList
+			items={draft}
+			key={(s) => s._k}
+			label={(s) => s.name}
+			onreorder={(next) => (draft = next)}
+			gap={8}
+			itemClass="rounded-[20px] bg-surface py-2 pr-2"
+		>
+			{#snippet row(s, { index })}
+				<div class="flex items-center gap-3">
+					{@render stepBody(s, index)}
+					<div class="flex shrink-0">
+						<button type="button" class="grid size-11 place-items-center rounded-full text-muted" aria-label={t('common.edit')} onclick={() => openStep(index)}><Pencil size={16} /></button>
+						<button type="button" class="grid size-11 place-items-center rounded-full text-negative" aria-label={t('common.remove')} onclick={() => (draft = draft.filter((_, k) => k !== index))}><Trash2 size={16} /></button>
+					</div>
+				</div>
+			{/snippet}
+		</SortableList>
+	{:else}
+		<ol class="flex flex-col gap-2">
+			{#each view as s, i (`${s.order}-${s.name}`)}
+				<li class="flex items-start gap-3 rounded-[20px] bg-surface p-4">
+					{@render stepBody(s, i)}
+				</li>
+			{/each}
+		</ol>
+	{/if}
+{/if}
+
+<div class="mt-3 flex gap-2">
+	{#if editing}
+		<Button variant="secondary" class="flex-1" onclick={() => openStep(null)}><Plus size={16} />{t('me.skin.add_step')}</Button>
+		<Button class="flex-1" loading={saving} onclick={save}>{t('common.save')}</Button>
+	{:else if view.length}
+		<Button variant="secondary" block onclick={startEdit}><Pencil size={16} />{t('me.skin.edit_routine')}</Button>
+	{/if}
+</div>
+{#if editing}
+	<Button variant="ghost" block class="mt-1" onclick={() => (editing = false)}>{t('common.cancel')}</Button>
+{/if}
+
+<BottomSheet bind:open={sheetOpen} title={t(editIdx === null ? 'me.skin.add_step' : 'me.skin.edit_step')}>
+	<form class="flex flex-col gap-4 pt-2" onsubmit={commitStep}>
+		<FormField label={t('me.skin.step_name')} id="step-name">
+			<input id="step-name" class="field" bind:value={fName} required />
+		</FormField>
+		<FormField label={t('me.skin.step_category')} id="step-cat">
+			<input id="step-cat" class="field" bind:value={fCategory} list="skin-cats" required />
+			<datalist id="skin-cats">
+				{#each categories as c (c)}<option value={c}>{tOr(`me.skin.cat.${c}`, c)}</option>{/each}
+			</datalist>
+		</FormField>
+		<FormField label={t('me.skin.step_instructions')} id="step-ins">
+			<textarea id="step-ins" class="field" rows="3" bind:value={fInstructions}></textarea>
+		</FormField>
+		<FormField label={t('me.skin.step_frequency')}>
+			<ChoiceChips label={t('me.skin.step_frequency')} size="sm" options={freqs.map((f) => ({ value: f, label: t(`me.skin.freq.${f}`) }))} bind:value={fFrequency} />
+		</FormField>
+		<Button type="submit" block disabled={!fName.trim() || !fCategory.trim()}>{t('common.done')}</Button>
+	</form>
+</BottomSheet>

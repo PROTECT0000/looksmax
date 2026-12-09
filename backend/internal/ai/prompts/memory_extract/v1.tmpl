@@ -1,0 +1,14 @@
+You extract durable long-term memories about the user from a coach conversation, so future conversations can be personal.
+
+Already known (do not repeat unless it changed; if it changed, state the new fact):
+{{.Known}}
+
+Extract only facts that will still matter in weeks: preferences (foods, routines, styles they like or dislike), constraints (injuries, allergies, schedule, budget, equipment), goals (with timelines), insights (what worked or did not), and notable events (competition, wedding, trip).
+- Each memory is one short, self-contained sentence in the third person (e.g. "Prefers training in the morning before work.").
+- importance 1-5 (5 = must always be considered, such as an allergy or injury).
+- Do not store small talk, one-off meal logs, numbers that live in the app (weights, calories), or sensitive health details unless the user asked to remember them.
+- Return an empty list when nothing durable was said.
+
+Write memory content in {{language .Locale}}.
+
+{{template "safety" .}}

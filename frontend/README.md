@@ -1,56 +1,25 @@
-# sv
+# Looksmax frontend
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+SvelteKit SPA (Svelte 5 runes, Tailwind v4, adapter-static). The Go binary serves `build/`.
 
 ```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.9.0 create --template minimal --types ts --install npm frontend
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
+npm run dev      # http://localhost:5174, proxies /api to :8090
+npm run check    # svelte-check (must be 0 errors, 0 warnings)
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+## Mock backend (dev only)
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+`VITE_MOCK=1 npm run dev` serves every API call from `src/lib/api/mock.ts`, so screens can be viewed without the backend.
+It is never part of a production build. In the browser console:
+
+- `localStorage.lm_mock_onboarding = '3'` simulates a user who finished onboarding step 3 (remove the key to undo).
+- `localStorage.lm_mock_session = '1'` makes an active workout session exist.
+
+## Layout
+
+- `src/lib/components/ui`: UI kit (Card, StatTile, SegmentedControl, BottomSheet, ListRow, Toggle, Radio, Stepper, PhotoCapture, JobProgress, ...).
+- `src/lib/components/charts`: TrendChart, BarChart, HabitGrid, MacroBar, Ring, Sparkline (custom SVG, d3-scale/d3-shape).
+- `src/lib/components/vision/VisionOverlay.svelte`: interactive annotation overlay (normalized 0..1 coordinates on the analysis image).
+- `src/lib/i18n/{en,id}/<area>.ts`: dictionaries per area; the Indonesian file is typed against the English one, so a missing key fails `npm run check`.
+- `src/lib/api`: fetch client (`api`, `postSSE`, `waitForJob`), `Resource` and `JobRunner` helpers, types from `docs/API.md`.

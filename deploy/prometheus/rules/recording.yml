@@ -1,0 +1,61 @@
+# Recording rules: pre-aggregated series used by dashboards and alerts.
+groups:
+  - name: looksmax-config
+    rules:
+      # Memory budget for the API process, used by the ProcessMemoryHigh alert.
+      # Change the value (bytes) to match the deployment limit. Default: 1 GiB.
+      - record: looksmax:api_memory_limit_bytes
+        expr: vector(1073741824)
+
+  - name: looksmax-http
+    interval: 30s
+    rules:
+      - record: looksmax:http_requests:rate5m
+        expr: sum by (route, method) (rate(looksmax_http_requests_total[5m]))
+      - record: looksmax:http_requests_total:rate5m
+        expr: sum(rate(looksmax_http_requests_total[5m]))
+      - record: looksmax:http_errors:rate5m
+        expr: sum by (route, method) (rate(looksmax_http_requests_total{status=~"5.."}[5m]))
+      - record: looksmax:http_error_ratio:rate5m
+        expr: |
+          sum(rate(looksmax_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(looksmax_http_requests_total[5m])), 1e-9)
+      - record: looksmax:http_route_error_ratio:rate5m
+        expr: |
+          sum by (route) (rate(looksmax_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum by (route) (rate(looksmax_http_requests_total[5m])), 1e-9)
+      - record: looksmax:http_latency:p50_5m
+        expr: histogram_quantile(0.50, sum by (route, le) (rate(looksmax_http_request_duration_seconds_bucket[5m])))
+      - record: looksmax:http_latency:p95_5m
+        expr: histogram_quantile(0.95, sum by (route, le) (rate(looksmax_http_request_duration_seconds_bucket[5m])))
+      - record: looksmax:http_latency:p99_5m
+        expr: histogram_quantile(0.99, sum by (route, le) (rate(looksmax_http_request_duration_seconds_bucket[5m])))
+      # Overall p95 excluding health checks and long-lived SSE streams (coach chat, Food Lens scans).
+      - record: looksmax:http_latency_all:p95_5m
+        expr: histogram_quantile(0.95, sum by (le) (rate(looksmax_http_request_duration_seconds_bucket{route!~"/healthz|unmatched|/api/coach/.*/messages|/api/foodlens/scans"}[5m])))
+
+  - name: looksmax-llm
+    interval: 30s
+    rules:
+      - record: looksmax:llm_requests:rate5m
+        expr: sum by (model, task, status) (rate(looksmax_llm_requests_total[5m]))
+      - record: looksmax:llm_error_ratio:rate5m
+        expr: |
+          sum(rate(looksmax_llm_requests_total{status="error"}[5m]))
+            / clamp_min(sum(rate(looksmax_llm_requests_total[5m])), 1e-9)
+      - record: looksmax:llm_cost_usd:per_hour
+        expr: sum by (model, task) (rate(looksmax_llm_cost_usd_total[1h])) * 3600
+      - record: looksmax:llm_cost_usd_total:per_hour
+        expr: sum(rate(looksmax_llm_cost_usd_total[1h])) * 3600
+      - record: looksmax:llm_tokens:per_minute
+        expr: sum by (model, direction) (rate(looksmax_llm_tokens_total[5m])) * 60
+      - record: looksmax:llm_latency:p95_5m
+        expr: histogram_quantile(0.95, sum by (model, task, le) (rate(looksmax_llm_request_duration_seconds_bucket[5m])))
+
+  - name: looksmax-jobs
+    interval: 30s
+    rules:
+      - record: looksmax:jobs_queued
+        expr: sum(looksmax_job_queue_depth{status="queued"})
+      - record: looksmax:jobs_failed:rate5m
+        expr: sum by (kind) (rate(looksmax_jobs_processed_total{status="failed"}[5m]))

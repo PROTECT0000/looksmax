@@ -15,7 +15,7 @@ Legend: **[B]** domain backend agent, **[D]** observability/analytics agent, **[
 | [W0] GET /me, PATCH /me | `{display_name?, locale?}` | `User {id,email,display_name,locale,onboarding_step,onboarding_completed_at,created_at}` |
 | [B] DELETE /me | | 204 (deletes all user data + `users/<id>/` objects) |
 | [B] GET /jobs/{id} | | `Job {id, kind, status: queued|running|succeeded|failed, progress: {stage, message, percent}?, result?, error?}` |
-| [B] POST /photos | multipart `file` (jpeg/png/heic/webp ≤ 15MB), `kind` (face_front|face_side|face_45|body|skin|hair|food|product|progress|chat) | `Photo {id, kind, url, width, height, analysis_width, analysis_height, taken_at}` (url = presigned, ~15 min) |
+| [B] POST /photos | multipart `file` (jpeg/png/webp ≤ 15MB; HEIC → 415 `unsupported_image`, convert on device), `kind` (face_front|face_side|face_45|body|skin|hair|food|product|progress|chat) | `Photo {id, kind, url, width, height, analysis_width, analysis_height, taken_at}` (url = presigned, ~15 min) |
 | [B] GET /photos/{id} | | `Photo` (fresh url) |
 | [D] POST /events | `{session_id, events:[{name, props?, occurred_at}]}` (names: screen_view, feature_opened, workout_started) | 202 |
 | [D] POST /feedback | `{target_kind, target_id, rating: -1|1, comment?}` | 204 |
@@ -54,7 +54,7 @@ Legend: **[B]** domain backend agent, **[D]** observability/analytics agent, **[
 `POST /plans/regenerate` → `{job_id}`
 `GET /tasks/today?date=` → `{date, tasks: [Task & {completed: bool}], streak, xp, level, level_progress: 0..1}`
 `Task {id, module: skin|hair|nutrition|workout|face|lifestyle|grooming, title, description, slot: am|pm|anytime, xp}`
-`POST /tasks/{id}/complete {date}` → `{xp, level, streak}`; `DELETE /tasks/{id}/complete?date=` → same
+`POST /tasks/{id}/complete {date}` → `{xp, level, level_progress, streak}`; `DELETE /tasks/{id}/complete?date=` → same
 `GET /dashboard` → `{layout: [InsightKey], insights: {...}}`; `PUT /dashboard/layout {layout}`
 InsightKey ∈ `tasks, calories, macros, weight_trend, workouts_week, habit_grid, looks_score`:
 - `calories {target, consumed, remaining}`; `macros {protein: {target, consumed}, carbs: {...}, fat: {...}}`
@@ -91,7 +91,7 @@ InsightKey ∈ `tasks, calories, macros, weight_trend, workouts_week, habit_grid
 FoodScan { id, status: ready|rejected|failed|logged, message?,
   photo: {id, url, analysis_width, analysis_height},
   items: [FoodLensItem], totals: Macros,
-  day: {target_kcal, consumed_kcal, remaining_kcal} }
+  day: {target_kcal, consumed_kcal, remaining_kcal} }   // consumed = already logged today; remaining = target − consumed − this scan
 FoodLensItem { id, name, local_name?, box: [x1,y1,x2,y2], grams, household?, cooking?, hidden_calories: [string],
   confidence, food_id?, match_similarity?, estimated: bool, nutrition: Macros, per_100g: Macros }
 ```
@@ -125,7 +125,7 @@ FoodLensItem { id, name, local_name?, box: [x1,y1,x2,y2], grams, household?, coo
 `POST /coach/conversations/{id}/messages {text, photo_ids?}` → **SSE**, one event per agent event, `event: <type>`, data as below:
 - `run_started {run_id}` · `text_delta {text}` · `tool_started {tool_use_id, name, label}` · `tool_finished {tool_use_id, name, status, display?}`
 - `action_proposed {action_id, kind, summary, payload}` · `card {kind, data}` (e.g. kind `food_scan` with a FoodScan) · `safety {categories}`
-- `message_done {message_id, run_id, status}` · `error {code, message}`
+- `message_done {message_id, run_id, status, conversation_id}` · `error {code, message}` (conversation_id differs from the URL id when a long thread was continued in a new conversation; switch to it)
 `Display {kind: tool_call|action|card|undo, tool_name?, tool_use_id?, data}`
 `POST /coach/actions/{id} {approve: bool}` → `{status, result}`; `POST /coach/undo {kind, target_id}` → 204
 Tool names (for UI labels via i18n key `tool.<name>`): see backend `internal/*/tools.go`.
@@ -133,3 +133,13 @@ Tool names (for UI labels via i18n key `tool.<name>`): see backend `internal/*/t
 ## Memory & search [B]
 `GET /memories` → `[{id, kind, content, importance, source, created_at}]`; `PATCH /memories/{id} {content?, importance?}`; `DELETE /memories/{id}`
 `GET /search?q=&kinds=food_log,skin_log,workout,note,chat` → `[{kind, source_id, snippet, occurred_at, score}]`
+
+## Backend implementation notes [B]
+- Job results: `baseline` → `{analysis_id, plan_id, failed_steps: [string]}` (optional steps that failed are listed, the job still succeeds; `analysis_status: "rejected"` + `analysis_reason` when the front photo was unusable); `face_analysis` / `POST /progress/reanalyze` → `{analysis_id, status: succeeded|rejected, reason?}`; `plan` → `{plan_id}`; `meal_plan` → `{meal_plan_id}`; `hair_recommend` → `{recommendation_id}`; `workout_program` → `{program_id}`; `skincare_routine` → `{am, pm, notes}`; `product_scan` → `ProductScan` or `{status: "rejected", reason}` when the label is unreadable.
+- `Task` also includes `schedule: {type: daily|weekly, days?: [1..7]}`. Workout program days appear as weekly `workout` tasks automatically.
+- `FoodLog` also includes `logged_on` (date). `POST /nutrition/logs` returns 422 `unknown_food` with `details: [{name, options: [Food]}]` when an item without `food_id` does not match the catalog.
+- Food Lens: `GET /foodlens/scans/{id}` returns the `FoodScan`. In `recalc`/`log`, items omitted from `items` stay unchanged; `log` on an already logged scan → 409 `scan_logged`. `POST /foodlens/scans/{id}/items` → 422 `no_food_in_region` when nothing is found.
+- `Session.exercises[].suggestion.note` is a code: `first_session | increase_load | add_reps | repeat | deload` (`weight_kg` 0 on `first_session` = choose a weight you can do for the top of the range at RPE ~7). `pr` is only returned when an existing record is beaten.
+- `PUT /skincare/routine/{slot}` returns the full routine plus `conflicts` for that slot. `GET /skincare/products` accepts `max_price_tier`, `GET /exercises` accepts `category`, `GET /hair/styles` accepts `length`, `POST /skincare/logs` accepts optional `date`.
+- `PUT /onboarding/steps/1` also updates `users.locale` and accepts optional `timezone` (IANA, default Asia/Jakarta). `onboarding_step` is the highest completed step. Step 2 also records today's weight in body metrics. Step 3 requires `fitness` when `body` is a focus area.
+- `POST /coach/undo` → 409 `undo_unavailable` when the undo window expired; `POST /coach/actions/{id}` → 404 unknown, 409 already decided.

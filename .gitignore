@@ -2,7 +2,8 @@
 node_modules/
 frontend/build/
 frontend/.svelte-kit/
-backend/internal/web/dist/
+backend/internal/web/dist/*
+!backend/internal/web/dist/.gitkeep
 /bin/
 *.log
 .DS_Store

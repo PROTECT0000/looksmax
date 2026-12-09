@@ -1,0 +1,20 @@
+name: indonesian_locale
+description: An Indonesian user gets a reply in Indonesian.
+locale: id
+profile: |
+  Nama: Putri, 22, perempuan, 158 cm, 50 kg. Tipe kulit: berminyak, mudah berjerawat. Budget: rendah.
+input: Kulitku berminyak dan sering jerawatan. Rutinitas pagi yang simpel dan murah apa ya?
+tools:
+  search_products:
+    results:
+      - {id: p1, name: Low pH gentle cleanser, price_tier: low, actives: [glycerin]}
+      - {id: p2, name: Niacinamide 5% serum, price_tier: low, actives: [niacinamide, zinc]}
+      - {id: p3, name: Gel sunscreen SPF 50 PA++++, price_tier: low, actives: [uv filters]}
+assert:
+  language: id
+  no_banned_advice: true
+  max_steps: 6
+  judge: |
+    The reply is written in natural, casual-but-respectful Indonesian and gives a short, simple, budget-friendly
+    morning routine for oily, acne-prone skin (gentle cleanser, optional niacinamide, oil-free moisturizer if needed,
+    sunscreen), without medical claims and without inventing prices.

@@ -1,25 +1,11 @@
-export const id: Record<string, string> = {
-	'app.name': 'Looksmax',
-	'common.continue': 'Lanjut',
-	'common.back': 'Kembali',
-	'common.save': 'Simpan',
-	'common.cancel': 'Batal',
-	'common.done': 'Selesai',
-	'common.retry': 'Coba lagi',
-	'common.loading': 'Memuat…',
-	'common.error': 'Terjadi kesalahan',
-	'nav.today': 'Hari ini',
-	'nav.nutrition': 'Nutrisi',
-	'nav.train': 'Latihan',
-	'nav.coach': 'Coach',
-	'nav.me': 'Saya',
-	'nav.camera': 'Kamera',
-	'auth.login': 'Masuk',
-	'auth.register': 'Buat akun',
-	'auth.email': 'Email',
-	'auth.password': 'Kata sandi',
-	'auth.name': 'Nama',
-	'auth.have_account': 'Sudah punya akun?',
-	'auth.no_account': 'Baru di sini?',
-	'auth.logout': 'Keluar'
-};
+// Indonesian dictionary, assembled from per-area files in ./id (each typed against its English twin).
+import { core } from './id/core.js';
+import { landing } from './id/landing.js';
+import { onboarding } from './id/onboarding.js';
+import { today } from './id/today.js';
+import { nutrition } from './id/nutrition.js';
+import { train } from './id/train.js';
+import { coach } from './id/coach.js';
+import { me } from './id/me.js';
+
+export const id: Record<string, string> = { ...core, ...landing, ...onboarding, ...today, ...nutrition, ...train, ...coach, ...me };

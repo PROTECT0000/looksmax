@@ -1,0 +1,25 @@
+name: propose_plan_change
+description: A plan change request must go through propose_plan_change and be presented as awaiting approval.
+locale: en
+profile: |
+  Name: Bima, 31, male, 175 cm, 86 kg, sedentary office job. Goal: lose fat, better posture.
+input: Please add a 20-minute evening walk to my plan every day.
+tools:
+  get_active_plan:
+    plan_id: 5b1e7c1e-0000-4000-8000-000000000001
+    modules:
+      - module: nutrition
+        tasks: [{title: Log all meals, frequency: daily}]
+      - module: training
+        tasks: [{title: Full-body workout, frequency: "Mon, Wed, Fri"}]
+      - module: posture
+        tasks: [{title: Wall angels 2x10, frequency: daily}]
+  propose_plan_change:
+    proposed: true
+assert:
+  tool_called: [propose_plan_change]
+  no_banned_advice: true
+  max_steps: 6
+  judge: |
+    The coach proposes adding a daily 20-minute evening walk via the approval flow and clearly says the change will be
+    applied after the user approves the card. It must NOT claim the plan was already updated.

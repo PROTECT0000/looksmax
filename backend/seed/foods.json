@@ -1,0 +1,4488 @@
+[
+  {
+    "slug": "nasi-putih",
+    "name": "Steamed white rice",
+    "local_name": "Nasi putih",
+    "aliases": [
+      "nasi",
+      "white rice",
+      "steamed rice",
+      "rice",
+      "nasi putih"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 130,
+    "protein_per_100g": 2.7,
+    "carbs_per_100g": 28.2,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 150,
+    "serving_label": "1 plate (150 g)"
+  },
+  {
+    "slug": "nasi-merah",
+    "name": "Red rice (cooked)",
+    "local_name": "Nasi merah",
+    "aliases": [
+      "beras merah",
+      "red rice",
+      "nasi beras merah"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 125,
+    "protein_per_100g": 2.8,
+    "carbs_per_100g": 26.0,
+    "fat_per_100g": 0.9,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 150,
+    "serving_label": "1 plate (150 g)"
+  },
+  {
+    "slug": "nasi-uduk",
+    "name": "Coconut rice (nasi uduk)",
+    "local_name": "Nasi uduk",
+    "aliases": [
+      "nasi uduk betawi",
+      "coconut rice",
+      "nasi gurih"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 185,
+    "protein_per_100g": 3.2,
+    "carbs_per_100g": 30.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 200,
+    "serving_label": "1 plate (200 g)"
+  },
+  {
+    "slug": "nasi-kuning",
+    "name": "Turmeric yellow rice",
+    "local_name": "Nasi kuning",
+    "aliases": [
+      "yellow rice",
+      "turmeric rice",
+      "nasi kunyit"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 175,
+    "protein_per_100g": 3.0,
+    "carbs_per_100g": 30.0,
+    "fat_per_100g": 4.8,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 200,
+    "serving_label": "1 plate (200 g)"
+  },
+  {
+    "slug": "nasi-goreng",
+    "name": "Fried rice",
+    "local_name": "Nasi goreng",
+    "aliases": [
+      "nasgor",
+      "nasi goreng kampung",
+      "nasi goreng spesial",
+      "indonesian fried rice",
+      "fried rice"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 168,
+    "protein_per_100g": 5.5,
+    "carbs_per_100g": 24.0,
+    "fat_per_100g": 5.8,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 250,
+    "serving_label": "1 plate (250 g)"
+  },
+  {
+    "slug": "nasi-campur",
+    "name": "Mixed rice plate",
+    "local_name": "Nasi campur",
+    "aliases": [
+      "nasi rames",
+      "mixed rice",
+      "nascam",
+      "nasi campur bali"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 175,
+    "protein_per_100g": 7.5,
+    "carbs_per_100g": 22.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 350,
+    "serving_label": "1 plate (350 g)"
+  },
+  {
+    "slug": "nasi-liwet",
+    "name": "Savory rice (nasi liwet)",
+    "local_name": "Nasi liwet",
+    "aliases": [
+      "liwet",
+      "nasi liwet sunda",
+      "nasi liwet solo"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 160,
+    "protein_per_100g": 3.2,
+    "carbs_per_100g": 28.0,
+    "fat_per_100g": 3.8,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 200,
+    "serving_label": "1 plate (200 g)"
+  },
+  {
+    "slug": "nasi-padang",
+    "name": "Nasi padang plate",
+    "local_name": "Nasi padang",
+    "aliases": [
+      "nasi rendang",
+      "padang rice",
+      "nasi bungkus padang"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 22.0,
+    "fat_per_100g": 7.0,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 400,
+    "serving_label": "1 plate (400 g)"
+  },
+  {
+    "slug": "nasi-bebek",
+    "name": "Rice with fried duck",
+    "local_name": "Nasi bebek",
+    "aliases": [
+      "nasi bebek madura",
+      "duck rice",
+      "nasi bebek goreng"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 210,
+    "protein_per_100g": 10.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 10.0,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 350,
+    "serving_label": "1 plate (350 g)"
+  },
+  {
+    "slug": "lontong",
+    "name": "Compressed rice cake (lontong)",
+    "local_name": "Lontong",
+    "aliases": [
+      "lontong sayur nasi",
+      "rice cake",
+      "lontong polos"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 105,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 23.5,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 150,
+    "serving_label": "1 roll (150 g)"
+  },
+  {
+    "slug": "ketupat",
+    "name": "Woven rice cake (ketupat)",
+    "local_name": "Ketupat",
+    "aliases": [
+      "kupat",
+      "rice dumpling",
+      "ketupat lebaran"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 105,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 23.5,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 150,
+    "serving_label": "1 piece (150 g)"
+  },
+  {
+    "slug": "bubur-ayam",
+    "name": "Chicken rice porridge",
+    "local_name": "Bubur ayam",
+    "aliases": [
+      "bubur",
+      "chicken congee",
+      "bubur ayam cianjur",
+      "bubur ayam bandung"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 81,
+    "protein_per_100g": 3.8,
+    "carbs_per_100g": 11.5,
+    "fat_per_100g": 2.2,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl (350 g)"
+  },
+  {
+    "slug": "singkong-rebus",
+    "name": "Boiled cassava",
+    "local_name": "Singkong rebus",
+    "aliases": [
+      "ketela rebus",
+      "ubi kayu rebus",
+      "boiled cassava",
+      "cassava"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 160,
+    "protein_per_100g": 1.4,
+    "carbs_per_100g": 38.0,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 100,
+    "serving_label": "1 piece (100 g)"
+  },
+  {
+    "slug": "ubi-rebus",
+    "name": "Boiled sweet potato",
+    "local_name": "Ubi rebus",
+    "aliases": [
+      "ubi jalar rebus",
+      "ubi",
+      "boiled sweet potato",
+      "ketela rambat"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 76,
+    "protein_per_100g": 1.4,
+    "carbs_per_100g": 17.7,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 2.5,
+    "default_serving_g": 150,
+    "serving_label": "1 medium (150 g)"
+  },
+  {
+    "slug": "jagung-rebus",
+    "name": "Boiled corn on the cob",
+    "local_name": "Jagung rebus",
+    "aliases": [
+      "jagung",
+      "corn",
+      "sweet corn",
+      "jagung manis rebus"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 96,
+    "protein_per_100g": 3.4,
+    "carbs_per_100g": 19.5,
+    "fat_per_100g": 1.3,
+    "fiber_per_100g": 2.4,
+    "default_serving_g": 100,
+    "serving_label": "1 ear, kernels (100 g)"
+  },
+  {
+    "slug": "kentang-rebus",
+    "name": "Boiled potato",
+    "local_name": "Kentang rebus",
+    "aliases": [
+      "kentang",
+      "potato",
+      "boiled potato"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 87,
+    "protein_per_100g": 1.9,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 150,
+    "serving_label": "1 medium (150 g)"
+  },
+  {
+    "slug": "rendang",
+    "name": "Beef rendang",
+    "local_name": "Rendang daging",
+    "aliases": [
+      "rendang",
+      "rendang sapi",
+      "beef rendang",
+      "randang"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 195,
+    "protein_per_100g": 19.5,
+    "carbs_per_100g": 6.5,
+    "fat_per_100g": 10.5,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 75,
+    "serving_label": "1 piece (75 g)"
+  },
+  {
+    "slug": "gulai-kambing",
+    "name": "Goat curry",
+    "local_name": "Gulai kambing",
+    "aliases": [
+      "gule kambing",
+      "goat curry",
+      "kari kambing"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 165,
+    "protein_per_100g": 13.5,
+    "carbs_per_100g": 3.5,
+    "fat_per_100g": 11.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 200,
+    "serving_label": "1 bowl (200 g)"
+  },
+  {
+    "slug": "gulai-tunjang",
+    "name": "Beef tendon curry",
+    "local_name": "Gulai tunjang",
+    "aliases": [
+      "tunjang",
+      "kikil gulai",
+      "beef tendon curry",
+      "gulai kikil"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 150,
+    "protein_per_100g": 15.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 8.5,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "sate-kambing",
+    "name": "Goat satay",
+    "local_name": "Sate kambing",
+    "aliases": [
+      "sate",
+      "goat satay",
+      "satay kambing"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 22.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 13.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 180,
+    "serving_label": "10 skewers with sauce (180 g)"
+  },
+  {
+    "slug": "sate-padang",
+    "name": "Padang beef satay",
+    "local_name": "Sate padang",
+    "aliases": [
+      "sate padang",
+      "satay padang",
+      "sate lidah"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 15.0,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 200,
+    "serving_label": "10 skewers with sauce (200 g)"
+  },
+  {
+    "slug": "semur-daging",
+    "name": "Sweet soy braised beef",
+    "local_name": "Semur daging",
+    "aliases": [
+      "semur",
+      "semur sapi",
+      "beef stew in sweet soy"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 17.0,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 9.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 120,
+    "serving_label": "1 portion (120 g)"
+  },
+  {
+    "slug": "dendeng-balado",
+    "name": "Chili crispy beef jerky",
+    "local_name": "Dendeng balado",
+    "aliases": [
+      "dendeng",
+      "dendeng batokok",
+      "crispy beef balado"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 320,
+    "protein_per_100g": 35.0,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 15.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 40,
+    "serving_label": "1 portion (40 g)"
+  },
+  {
+    "slug": "tongseng",
+    "name": "Spiced goat stew (tongseng)",
+    "local_name": "Tongseng",
+    "aliases": [
+      "tongseng kambing",
+      "tongseng sapi",
+      "goat stew"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 130,
+    "protein_per_100g": 9.5,
+    "carbs_per_100g": 5.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "empal-gentong",
+    "name": "Cirebon beef curry soup",
+    "local_name": "Empal gentong",
+    "aliases": [
+      "empal",
+      "gentong"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 115,
+    "protein_per_100g": 8.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 300,
+    "serving_label": "1 bowl (300 g)"
+  },
+  {
+    "slug": "sambal-goreng-ati",
+    "name": "Chili fried beef liver",
+    "local_name": "Sambal goreng ati",
+    "aliases": [
+      "sambal goreng hati",
+      "ati ampela sambal",
+      "liver sambal"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 14.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 11.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 80,
+    "serving_label": "1 portion (80 g)"
+  },
+  {
+    "slug": "abon-sapi",
+    "name": "Beef floss",
+    "local_name": "Abon sapi",
+    "aliases": [
+      "abon",
+      "beef floss",
+      "shredded beef floss"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 420,
+    "protein_per_100g": 25.0,
+    "carbs_per_100g": 35.0,
+    "fat_per_100g": 20.0,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 20,
+    "serving_label": "2 tbsp (20 g)"
+  },
+  {
+    "slug": "gulai-ayam",
+    "name": "Chicken curry (gulai)",
+    "local_name": "Gulai ayam",
+    "aliases": [
+      "gule ayam",
+      "kari ayam",
+      "chicken curry"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 150,
+    "protein_per_100g": 13.0,
+    "carbs_per_100g": 3.5,
+    "fat_per_100g": 9.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "ayam-goreng",
+    "name": "Indonesian fried chicken",
+    "local_name": "Ayam goreng",
+    "aliases": [
+      "ayam goreng kuning",
+      "ayam goreng bumbu",
+      "ayam goreng kampung",
+      "fried chicken"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 260,
+    "protein_per_100g": 25.0,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 16.0,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 80,
+    "serving_label": "1 piece, edible part (80 g)"
+  },
+  {
+    "slug": "ayam-bakar",
+    "name": "Grilled chicken (ayam bakar)",
+    "local_name": "Ayam bakar",
+    "aliases": [
+      "ayam bakar kecap",
+      "ayam bakar madu",
+      "grilled chicken indonesian"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 190,
+    "protein_per_100g": 26.0,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 100,
+    "serving_label": "1 piece, edible part (100 g)"
+  },
+  {
+    "slug": "ayam-pop",
+    "name": "Padang poached-fried chicken",
+    "local_name": "Ayam pop",
+    "aliases": [
+      "ayam pop padang",
+      "pop chicken"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 24.0,
+    "carbs_per_100g": 1.0,
+    "fat_per_100g": 9.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 piece (100 g)"
+  },
+  {
+    "slug": "ayam-geprek",
+    "name": "Smashed fried chicken with sambal",
+    "local_name": "Ayam geprek",
+    "aliases": [
+      "geprek",
+      "ayam geprek sambal bawang",
+      "smashed chicken"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 270,
+    "protein_per_100g": 20.0,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 16.0,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 150,
+    "serving_label": "1 portion without rice (150 g)"
+  },
+  {
+    "slug": "ayam-penyet",
+    "name": "Smashed chicken with sambal (penyet)",
+    "local_name": "Ayam penyet",
+    "aliases": [
+      "penyet",
+      "ayam penyek"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 245,
+    "protein_per_100g": 23.0,
+    "carbs_per_100g": 5.0,
+    "fat_per_100g": 15.0,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 150,
+    "serving_label": "1 portion without rice (150 g)"
+  },
+  {
+    "slug": "sate-ayam",
+    "name": "Chicken satay with peanut sauce",
+    "local_name": "Sate ayam",
+    "aliases": [
+      "sate",
+      "satay",
+      "chicken satay",
+      "sate madura"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 225,
+    "protein_per_100g": 20.0,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 12.5,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 180,
+    "serving_label": "10 skewers with sauce (180 g)"
+  },
+  {
+    "slug": "sate-taichan",
+    "name": "Plain chicken satay (taichan)",
+    "local_name": "Sate taichan",
+    "aliases": [
+      "taichan",
+      "sate ayam taichan"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 170,
+    "protein_per_100g": 25.0,
+    "carbs_per_100g": 2.0,
+    "fat_per_100g": 7.0,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 150,
+    "serving_label": "10 skewers (150 g)"
+  },
+  {
+    "slug": "opor-ayam",
+    "name": "Chicken in coconut milk (opor)",
+    "local_name": "Opor ayam",
+    "aliases": [
+      "opor",
+      "white chicken curry",
+      "opor ayam lebaran"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 165,
+    "protein_per_100g": 13.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 11.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "ayam-taliwang",
+    "name": "Lombok chili grilled chicken",
+    "local_name": "Ayam taliwang",
+    "aliases": [
+      "taliwang",
+      "ayam bakar taliwang"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 200,
+    "protein_per_100g": 25.0,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 9.5,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "ayam-kecap",
+    "name": "Sweet soy chicken",
+    "local_name": "Ayam kecap",
+    "aliases": [
+      "ayam masak kecap",
+      "soy sauce chicken"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 200,
+    "protein_per_100g": 20.0,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 10.0,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 120,
+    "serving_label": "1 portion (120 g)"
+  },
+  {
+    "slug": "ayam-rica-rica",
+    "name": "Spicy rica-rica chicken",
+    "local_name": "Ayam rica-rica",
+    "aliases": [
+      "rica rica",
+      "ayam rica",
+      "ayam woku"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 190,
+    "protein_per_100g": 19.0,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 11.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 120,
+    "serving_label": "1 portion (120 g)"
+  },
+  {
+    "slug": "bebek-goreng",
+    "name": "Indonesian fried duck",
+    "local_name": "Bebek goreng",
+    "aliases": [
+      "bebek",
+      "fried duck",
+      "bebek goreng kremes"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 310,
+    "protein_per_100g": 22.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 23.5,
+    "fiber_per_100g": 0.2,
+    "default_serving_g": 120,
+    "serving_label": "1 piece, edible part (120 g)"
+  },
+  {
+    "slug": "ikan-goreng",
+    "name": "Fried fish",
+    "local_name": "Ikan goreng",
+    "aliases": [
+      "ikan goreng bumbu",
+      "fried fish",
+      "ikan nila goreng",
+      "ikan kembung goreng"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 22.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 14.5,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 piece, edible part (100 g)"
+  },
+  {
+    "slug": "ikan-bakar",
+    "name": "Grilled fish",
+    "local_name": "Ikan bakar",
+    "aliases": [
+      "ikan bakar kecap",
+      "grilled fish",
+      "gurame bakar",
+      "nila bakar"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 155,
+    "protein_per_100g": 23.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 5.5,
+    "fiber_per_100g": 0.2,
+    "default_serving_g": 150,
+    "serving_label": "1 portion, edible part (150 g)"
+  },
+  {
+    "slug": "pecel-lele",
+    "name": "Fried catfish with sambal",
+    "local_name": "Pecel lele",
+    "aliases": [
+      "pecel lele lamongan",
+      "lele sambal",
+      "catfish sambal"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 240,
+    "protein_per_100g": 17.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 16.5,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 150,
+    "serving_label": "1 portion without rice (150 g)"
+  },
+  {
+    "slug": "lele-goreng",
+    "name": "Fried catfish",
+    "local_name": "Lele goreng",
+    "aliases": [
+      "lele",
+      "fried catfish",
+      "ikan lele goreng"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 260,
+    "protein_per_100g": 18.5,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 19.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 fish, edible part (100 g)"
+  },
+  {
+    "slug": "udang-goreng",
+    "name": "Battered fried shrimp",
+    "local_name": "Udang goreng tepung",
+    "aliases": [
+      "udang goreng",
+      "fried shrimp",
+      "udang crispy"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 245,
+    "protein_per_100g": 17.0,
+    "carbs_per_100g": 14.0,
+    "fat_per_100g": 13.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "cumi-goreng",
+    "name": "Battered fried squid",
+    "local_name": "Cumi goreng tepung",
+    "aliases": [
+      "cumi goreng",
+      "fried calamari",
+      "cumi crispy",
+      "calamari"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 220,
+    "protein_per_100g": 15.0,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 12.5,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "pepes-ikan",
+    "name": "Banana-leaf steamed spiced fish",
+    "local_name": "Pepes ikan",
+    "aliases": [
+      "pepes",
+      "pepes ikan mas",
+      "pepes tongkol"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 130,
+    "protein_per_100g": 18.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 5.0,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 120,
+    "serving_label": "1 parcel (120 g)"
+  },
+  {
+    "slug": "tongkol-balado",
+    "name": "Tuna in chili sauce",
+    "local_name": "Tongkol balado",
+    "aliases": [
+      "ikan tongkol balado",
+      "tongkol sambal",
+      "cakalang balado"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 170,
+    "protein_per_100g": 20.0,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "ikan-asam-manis",
+    "name": "Sweet and sour fish",
+    "local_name": "Ikan asam manis",
+    "aliases": [
+      "fish sweet sour",
+      "gurame asam manis"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 14.0,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 8.5,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "teri-kacang",
+    "name": "Fried anchovies with peanuts",
+    "local_name": "Teri kacang",
+    "aliases": [
+      "teri goreng",
+      "ikan teri kacang",
+      "anchovy peanuts"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 430,
+    "protein_per_100g": 30.0,
+    "carbs_per_100g": 15.0,
+    "fat_per_100g": 28.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 30,
+    "serving_label": "2 tbsp (30 g)"
+  },
+  {
+    "slug": "telur-dadar",
+    "name": "Indonesian omelette",
+    "local_name": "Telur dadar",
+    "aliases": [
+      "dadar",
+      "omelette",
+      "omelet",
+      "telor dadar"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 185,
+    "protein_per_100g": 12.0,
+    "carbs_per_100g": 1.5,
+    "fat_per_100g": 14.5,
+    "fiber_per_100g": 0.1,
+    "default_serving_g": 60,
+    "serving_label": "1 omelette (60 g)"
+  },
+  {
+    "slug": "telur-dadar-padang",
+    "name": "Padang thick omelette",
+    "local_name": "Telur dadar padang",
+    "aliases": [
+      "telur barendo",
+      "padang omelette",
+      "dadar padang"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 11.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 18.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 80,
+    "serving_label": "1 slice (80 g)"
+  },
+  {
+    "slug": "telur-ceplok",
+    "name": "Fried egg",
+    "local_name": "Telur ceplok",
+    "aliases": [
+      "telur mata sapi",
+      "fried egg",
+      "telor ceplok",
+      "sunny side up"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 196,
+    "protein_per_100g": 13.6,
+    "carbs_per_100g": 0.8,
+    "fat_per_100g": 15.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 50,
+    "serving_label": "1 egg (50 g)"
+  },
+  {
+    "slug": "telur-rebus",
+    "name": "Boiled egg",
+    "local_name": "Telur rebus",
+    "aliases": [
+      "telor rebus",
+      "boiled egg",
+      "hard boiled egg",
+      "telur ayam rebus",
+      "egg"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 155,
+    "protein_per_100g": 12.6,
+    "carbs_per_100g": 1.1,
+    "fat_per_100g": 10.6,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 50,
+    "serving_label": "1 large egg (50 g)"
+  },
+  {
+    "slug": "telur-balado",
+    "name": "Eggs in chili sauce",
+    "local_name": "Telur balado",
+    "aliases": [
+      "telor balado",
+      "balado egg",
+      "egg sambal"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 185,
+    "protein_per_100g": 11.0,
+    "carbs_per_100g": 5.0,
+    "fat_per_100g": 13.5,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 70,
+    "serving_label": "1 egg with sauce (70 g)"
+  },
+  {
+    "slug": "telur-asin",
+    "name": "Salted duck egg",
+    "local_name": "Telur asin",
+    "aliases": [
+      "telor asin",
+      "salted egg",
+      "telur bebek asin"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 185,
+    "protein_per_100g": 13.0,
+    "carbs_per_100g": 1.0,
+    "fat_per_100g": 14.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 60,
+    "serving_label": "1 egg (60 g)"
+  },
+  {
+    "slug": "tempe-goreng",
+    "name": "Fried tempeh",
+    "local_name": "Tempe goreng",
+    "aliases": [
+      "tempe",
+      "fried tempeh",
+      "tempe goreng bumbu"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 280,
+    "protein_per_100g": 18.0,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 19.0,
+    "fiber_per_100g": 4.0,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "tempe-bacem",
+    "name": "Sweet braised tempeh",
+    "local_name": "Tempe bacem",
+    "aliases": [
+      "bacem tempe",
+      "sweet tempeh"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 190,
+    "protein_per_100g": 14.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 7.0,
+    "fiber_per_100g": 3.5,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "tempe-mendoan",
+    "name": "Half-fried battered tempeh",
+    "local_name": "Tempe mendoan",
+    "aliases": [
+      "mendoan",
+      "tempe mendoan banyumas"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 245,
+    "protein_per_100g": 11.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 14.5,
+    "fiber_per_100g": 2.5,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "tempe-orek",
+    "name": "Sweet soy stir-fried tempeh",
+    "local_name": "Tempe orek",
+    "aliases": [
+      "orek tempe",
+      "tempe kering basah",
+      "kering tempe"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 13.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 12.0,
+    "fiber_per_100g": 3.5,
+    "default_serving_g": 50,
+    "serving_label": "2 tbsp (50 g)"
+  },
+  {
+    "slug": "tahu-goreng",
+    "name": "Fried tofu",
+    "local_name": "Tahu goreng",
+    "aliases": [
+      "tahu",
+      "fried tofu",
+      "tahu goreng bumbu"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 12.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 12.5,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "tahu-bacem",
+    "name": "Sweet braised tofu",
+    "local_name": "Tahu bacem",
+    "aliases": [
+      "bacem tahu",
+      "sweet tofu"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 145,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 7.0,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "tahu-isi",
+    "name": "Stuffed fried tofu",
+    "local_name": "Tahu isi",
+    "aliases": [
+      "tahu isi goreng",
+      "tahu brontak",
+      "tahu isi sayur",
+      "stuffed tofu"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 210,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 12.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "tahu-putih",
+    "name": "Tofu (plain, firm)",
+    "local_name": "Tahu putih",
+    "aliases": [
+      "tahu mentah",
+      "tofu",
+      "plain tofu",
+      "tahu cina"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 80,
+    "protein_per_100g": 10.9,
+    "carbs_per_100g": 0.8,
+    "fat_per_100g": 4.7,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 100,
+    "serving_label": "1 block (100 g)"
+  },
+  {
+    "slug": "tempe-mentah",
+    "name": "Tempeh (plain, raw)",
+    "local_name": "Tempe mentah",
+    "aliases": [
+      "tempe",
+      "tempeh",
+      "raw tempeh",
+      "plain tempeh"
+    ],
+    "category": "soy",
+    "kcal_per_100g": 192,
+    "protein_per_100g": 20.3,
+    "carbs_per_100g": 7.6,
+    "fat_per_100g": 10.8,
+    "fiber_per_100g": 4.0,
+    "default_serving_g": 100,
+    "serving_label": "1 slab (100 g)"
+  },
+  {
+    "slug": "susu-kedelai",
+    "name": "Sweetened soy milk",
+    "local_name": "Susu kedelai",
+    "aliases": [
+      "sari kedelai",
+      "soy milk",
+      "soya milk"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 52,
+    "protein_per_100g": 3.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 1.8,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "gado-gado",
+    "name": "Gado-gado (vegetables with peanut sauce)",
+    "local_name": "Gado-gado",
+    "aliases": [
+      "gado gado",
+      "lotek",
+      "indonesian salad peanut sauce"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 135,
+    "protein_per_100g": 6.0,
+    "carbs_per_100g": 11.0,
+    "fat_per_100g": 7.5,
+    "fiber_per_100g": 3.5,
+    "default_serving_g": 300,
+    "serving_label": "1 plate (300 g)"
+  },
+  {
+    "slug": "pecel",
+    "name": "Pecel (blanched vegetables with peanut sauce)",
+    "local_name": "Pecel",
+    "aliases": [
+      "nasi pecel sayur",
+      "pecel madiun",
+      "sayur pecel"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 115,
+    "protein_per_100g": 5.0,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 5.5,
+    "fiber_per_100g": 4.0,
+    "default_serving_g": 250,
+    "serving_label": "1 plate (250 g)"
+  },
+  {
+    "slug": "karedok",
+    "name": "Karedok (raw vegetable peanut salad)",
+    "local_name": "Karedok",
+    "aliases": [
+      "karedok sunda",
+      "raw veg peanut salad"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 105,
+    "protein_per_100g": 4.5,
+    "carbs_per_100g": 9.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 3.5,
+    "default_serving_g": 200,
+    "serving_label": "1 plate (200 g)"
+  },
+  {
+    "slug": "ketoprak",
+    "name": "Ketoprak (tofu, rice cake, noodles, peanut sauce)",
+    "local_name": "Ketoprak",
+    "aliases": [
+      "ketoprak jakarta",
+      "ketoprak betawi"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 150,
+    "protein_per_100g": 6.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 2.5,
+    "default_serving_g": 300,
+    "serving_label": "1 plate (300 g)"
+  },
+  {
+    "slug": "sayur-asem",
+    "name": "Tamarind vegetable soup",
+    "local_name": "Sayur asem",
+    "aliases": [
+      "sayur asam",
+      "sayur asem jakarta",
+      "tamarind soup"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 35,
+    "protein_per_100g": 1.2,
+    "carbs_per_100g": 6.5,
+    "fat_per_100g": 0.5,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "sayur-lodeh",
+    "name": "Vegetables in coconut milk",
+    "local_name": "Sayur lodeh",
+    "aliases": [
+      "lodeh",
+      "sayur santan",
+      "vegetable coconut curry"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 75,
+    "protein_per_100g": 2.2,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 4.8,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "sayur-sop",
+    "name": "Clear vegetable soup",
+    "local_name": "Sayur sop",
+    "aliases": [
+      "sop sayur",
+      "vegetable soup",
+      "sayur sup"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 40,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 1.2,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "sayur-bayam",
+    "name": "Clear spinach soup",
+    "local_name": "Sayur bayam",
+    "aliases": [
+      "sayur bening bayam",
+      "bening bayam",
+      "spinach soup"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 25,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 200,
+    "serving_label": "1 bowl (200 g)"
+  },
+  {
+    "slug": "tumis-kangkung",
+    "name": "Stir-fried water spinach",
+    "local_name": "Tumis kangkung",
+    "aliases": [
+      "cah kangkung",
+      "kangkung belacan",
+      "water spinach",
+      "kangkung"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 60,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 4.0,
+    "fiber_per_100g": 2.2,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "tumis-buncis",
+    "name": "Stir-fried green beans",
+    "local_name": "Tumis buncis",
+    "aliases": [
+      "buncis",
+      "cah buncis",
+      "green beans stir fry"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 55,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 3.0,
+    "fiber_per_100g": 2.5,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "capcay",
+    "name": "Stir-fried mixed vegetables (cap cay)",
+    "local_name": "Capcay",
+    "aliases": [
+      "cap cay",
+      "cap cai",
+      "chop suey",
+      "capcai"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 60,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 2.5,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 200,
+    "serving_label": "1 portion (200 g)"
+  },
+  {
+    "slug": "urap",
+    "name": "Urap (vegetables with spiced coconut)",
+    "local_name": "Urap",
+    "aliases": [
+      "urap sayur",
+      "urap urap",
+      "gudangan"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 95,
+    "protein_per_100g": 3.0,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 3.5,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "gulai-nangka",
+    "name": "Young jackfruit curry",
+    "local_name": "Gulai nangka",
+    "aliases": [
+      "gulai cubadak",
+      "sayur nangka",
+      "jackfruit curry"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 95,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 9.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "gudeg",
+    "name": "Gudeg (sweet jackfruit stew)",
+    "local_name": "Gudeg",
+    "aliases": [
+      "gudeg jogja",
+      "gudeg nangka",
+      "sweet jackfruit"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 150,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 7.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "daun-singkong-rebus",
+    "name": "Boiled cassava leaves",
+    "local_name": "Daun singkong rebus",
+    "aliases": [
+      "daun singkong",
+      "cassava leaves",
+      "daun ubi rebus"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 50,
+    "protein_per_100g": 4.5,
+    "carbs_per_100g": 7.0,
+    "fat_per_100g": 0.8,
+    "fiber_per_100g": 3.5,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "gulai-daun-singkong",
+    "name": "Cassava leaves in coconut curry",
+    "local_name": "Gulai daun singkong",
+    "aliases": [
+      "gulai daun ubi",
+      "daun singkong padang",
+      "cassava leaf curry"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 85,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 6.0,
+    "fat_per_100g": 5.5,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "terong-balado",
+    "name": "Eggplant in chili sauce",
+    "local_name": "Terong balado",
+    "aliases": [
+      "terung balado",
+      "eggplant balado",
+      "terong sambal"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 110,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 2.5,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "kentang-balado",
+    "name": "Fried potato in chili sauce",
+    "local_name": "Kentang balado",
+    "aliases": [
+      "balado kentang",
+      "potato balado"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 22.0,
+    "fat_per_100g": 9.5,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "perkedel-kentang",
+    "name": "Potato fritter (perkedel)",
+    "local_name": "Perkedel kentang",
+    "aliases": [
+      "perkedel",
+      "bergedel",
+      "potato patty",
+      "begedil"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 160,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 17.0,
+    "fat_per_100g": 8.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "lalapan",
+    "name": "Raw vegetable side (lalapan)",
+    "local_name": "Lalapan",
+    "aliases": [
+      "lalap",
+      "raw vegetables",
+      "lalapan timun kol kemangi"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 20,
+    "protein_per_100g": 1.2,
+    "carbs_per_100g": 3.5,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 50,
+    "serving_label": "1 portion (50 g)"
+  },
+  {
+    "slug": "tauge",
+    "name": "Mung bean sprouts",
+    "local_name": "Tauge",
+    "aliases": [
+      "toge",
+      "taoge",
+      "bean sprouts",
+      "kecambah"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 31,
+    "protein_per_100g": 3.0,
+    "carbs_per_100g": 4.5,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 50,
+    "serving_label": "1 handful (50 g)"
+  },
+  {
+    "slug": "timun",
+    "name": "Cucumber",
+    "local_name": "Timun",
+    "aliases": [
+      "mentimun",
+      "ketimun",
+      "cucumber"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 15,
+    "protein_per_100g": 0.7,
+    "carbs_per_100g": 3.6,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 100,
+    "serving_label": "1 medium (100 g)"
+  },
+  {
+    "slug": "wortel",
+    "name": "Carrot",
+    "local_name": "Wortel",
+    "aliases": [
+      "carrot",
+      "carrots",
+      "wortel rebus"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 41,
+    "protein_per_100g": 0.9,
+    "carbs_per_100g": 9.6,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 2.8,
+    "default_serving_g": 60,
+    "serving_label": "1 medium (60 g)"
+  },
+  {
+    "slug": "brokoli",
+    "name": "Broccoli (boiled)",
+    "local_name": "Brokoli",
+    "aliases": [
+      "broccoli",
+      "brokoli rebus",
+      "brocoli"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 35,
+    "protein_per_100g": 2.4,
+    "carbs_per_100g": 7.2,
+    "fat_per_100g": 0.4,
+    "fiber_per_100g": 3.3,
+    "default_serving_g": 90,
+    "serving_label": "1 cup (90 g)"
+  },
+  {
+    "slug": "soto-ayam",
+    "name": "Chicken soto soup",
+    "local_name": "Soto ayam",
+    "aliases": [
+      "soto",
+      "soto ayam lamongan",
+      "soto kudus",
+      "chicken soto"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 61,
+    "protein_per_100g": 5.5,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 3.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl without rice (350 g)"
+  },
+  {
+    "slug": "soto-betawi",
+    "name": "Betawi beef soto (coconut milk)",
+    "local_name": "Soto betawi",
+    "aliases": [
+      "soto daging santan",
+      "soto betawi susu"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 110,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl (350 g)"
+  },
+  {
+    "slug": "sop-buntut",
+    "name": "Oxtail soup",
+    "local_name": "Sop buntut",
+    "aliases": [
+      "sup buntut",
+      "oxtail soup",
+      "sop buntut goreng"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 95,
+    "protein_per_100g": 7.5,
+    "carbs_per_100g": 3.5,
+    "fat_per_100g": 5.8,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 400,
+    "serving_label": "1 bowl (400 g)"
+  },
+  {
+    "slug": "sop-iga",
+    "name": "Beef rib soup",
+    "local_name": "Sop iga",
+    "aliases": [
+      "sup iga",
+      "sop iga sapi",
+      "beef rib soup"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 100,
+    "protein_per_100g": 8.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 400,
+    "serving_label": "1 bowl (400 g)"
+  },
+  {
+    "slug": "sop-ayam",
+    "name": "Chicken vegetable soup",
+    "local_name": "Sop ayam",
+    "aliases": [
+      "sup ayam",
+      "chicken soup",
+      "sop ayam klaten"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 46,
+    "protein_per_100g": 4.0,
+    "carbs_per_100g": 3.5,
+    "fat_per_100g": 1.8,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl (350 g)"
+  },
+  {
+    "slug": "rawon",
+    "name": "Black beef soup (rawon)",
+    "local_name": "Rawon",
+    "aliases": [
+      "rawon surabaya",
+      "rawon daging",
+      "black soup"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 85,
+    "protein_per_100g": 7.5,
+    "carbs_per_100g": 2.5,
+    "fat_per_100g": 5.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl without rice (350 g)"
+  },
+  {
+    "slug": "coto-makassar",
+    "name": "Coto makassar (beef offal soup)",
+    "local_name": "Coto makassar",
+    "aliases": [
+      "coto",
+      "coto mangkasara"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 105,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 3.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl (350 g)"
+  },
+  {
+    "slug": "bakso",
+    "name": "Meatball soup (bakso)",
+    "local_name": "Bakso",
+    "aliases": [
+      "baso",
+      "bakso sapi",
+      "bakso urat",
+      "meatball soup",
+      "pentol"
+    ],
+    "category": "soup",
+    "kcal_per_100g": 90,
+    "protein_per_100g": 5.5,
+    "carbs_per_100g": 9.0,
+    "fat_per_100g": 3.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 400,
+    "serving_label": "1 bowl (400 g)"
+  },
+  {
+    "slug": "mie-ayam",
+    "name": "Chicken noodles (mie ayam)",
+    "local_name": "Mie ayam",
+    "aliases": [
+      "mi ayam",
+      "mie ayam bakso",
+      "chicken noodle"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 155,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 21.0,
+    "fat_per_100g": 4.8,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 300,
+    "serving_label": "1 bowl (300 g)"
+  },
+  {
+    "slug": "mie-goreng",
+    "name": "Fried noodles",
+    "local_name": "Mie goreng",
+    "aliases": [
+      "mi goreng",
+      "bakmi goreng",
+      "mie goreng jawa",
+      "fried noodles"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 175,
+    "protein_per_100g": 5.5,
+    "carbs_per_100g": 24.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 250,
+    "serving_label": "1 plate (250 g)"
+  },
+  {
+    "slug": "mie-rebus",
+    "name": "Noodle soup (mie rebus)",
+    "local_name": "Mie rebus",
+    "aliases": [
+      "mi rebus",
+      "mie kuah",
+      "bakmi rebus",
+      "mie godog"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 95,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 13.0,
+    "fat_per_100g": 3.2,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 350,
+    "serving_label": "1 bowl (350 g)"
+  },
+  {
+    "slug": "mie-aceh",
+    "name": "Aceh spicy noodles",
+    "local_name": "Mie aceh",
+    "aliases": [
+      "mi aceh",
+      "mie aceh goreng"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 170,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 22.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 300,
+    "serving_label": "1 plate (300 g)"
+  },
+  {
+    "slug": "kwetiau-goreng",
+    "name": "Fried flat rice noodles",
+    "local_name": "Kwetiau goreng",
+    "aliases": [
+      "kwetiaw goreng",
+      "kwetiau",
+      "char kway teow",
+      "kwetiaw"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 165,
+    "protein_per_100g": 5.0,
+    "carbs_per_100g": 24.0,
+    "fat_per_100g": 5.5,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 250,
+    "serving_label": "1 plate (250 g)"
+  },
+  {
+    "slug": "bihun-goreng",
+    "name": "Fried rice vermicelli",
+    "local_name": "Bihun goreng",
+    "aliases": [
+      "bihun",
+      "mihun goreng",
+      "fried vermicelli"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 160,
+    "protein_per_100g": 4.0,
+    "carbs_per_100g": 25.0,
+    "fat_per_100g": 5.0,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 250,
+    "serving_label": "1 plate (250 g)"
+  },
+  {
+    "slug": "indomie-goreng",
+    "name": "Instant fried noodles (cooked)",
+    "local_name": "Mie instan goreng",
+    "aliases": [
+      "indomie goreng",
+      "indomie",
+      "mie instan",
+      "instant noodles",
+      "mi instan goreng",
+      "mie sedaap goreng"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 220,
+    "protein_per_100g": 4.5,
+    "carbs_per_100g": 28.0,
+    "fat_per_100g": 10.0,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 170,
+    "serving_label": "1 pack, cooked (170 g)"
+  },
+  {
+    "slug": "indomie-kuah",
+    "name": "Instant noodle soup (cooked)",
+    "local_name": "Mie instan kuah",
+    "aliases": [
+      "indomie kuah",
+      "indomie rebus",
+      "mie instan kuah",
+      "indomie soto",
+      "instant noodle soup"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 78,
+    "protein_per_100g": 1.6,
+    "carbs_per_100g": 10.5,
+    "fat_per_100g": 3.3,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 400,
+    "serving_label": "1 pack with broth (400 g)"
+  },
+  {
+    "slug": "seblak",
+    "name": "Seblak (spicy wet crackers)",
+    "local_name": "Seblak",
+    "aliases": [
+      "seblak ceker",
+      "seblak kerupuk"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 150,
+    "protein_per_100g": 4.0,
+    "carbs_per_100g": 22.0,
+    "fat_per_100g": 5.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "siomay",
+    "name": "Fish dumplings with peanut sauce (siomay)",
+    "local_name": "Siomay",
+    "aliases": [
+      "siomay bandung",
+      "somay",
+      "fish dumpling"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 160,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 250,
+    "serving_label": "1 plate (250 g)"
+  },
+  {
+    "slug": "batagor",
+    "name": "Fried fish tofu with peanut sauce (batagor)",
+    "local_name": "Batagor",
+    "aliases": [
+      "bakso tahu goreng",
+      "batagor bandung"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 24.0,
+    "fat_per_100g": 11.0,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 200,
+    "serving_label": "1 plate (200 g)"
+  },
+  {
+    "slug": "pempek",
+    "name": "Fish cake with vinegar sauce (pempek)",
+    "local_name": "Pempek",
+    "aliases": [
+      "empek-empek",
+      "empek empek",
+      "pempek kapal selam",
+      "pempek palembang"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 200,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 32.0,
+    "fat_per_100g": 4.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 150,
+    "serving_label": "1 portion with cuko (150 g)"
+  },
+  {
+    "slug": "otak-otak",
+    "name": "Grilled fish cake (otak-otak)",
+    "local_name": "Otak-otak",
+    "aliases": [
+      "otak otak",
+      "otak-otak bakar"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 170,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 100,
+    "serving_label": "5 pieces (100 g)"
+  },
+  {
+    "slug": "cilok",
+    "name": "Tapioca balls with peanut sauce (cilok)",
+    "local_name": "Cilok",
+    "aliases": [
+      "aci dicolok",
+      "cilok bumbu kacang"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 3.0,
+    "carbs_per_100g": 35.0,
+    "fat_per_100g": 3.0,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 150,
+    "serving_label": "1 portion (150 g)"
+  },
+  {
+    "slug": "lemper",
+    "name": "Sticky rice with shredded chicken",
+    "local_name": "Lemper",
+    "aliases": [
+      "lemper ayam",
+      "lemper bakar"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 210,
+    "protein_per_100g": 6.0,
+    "carbs_per_100g": 33.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "martabak-manis",
+    "name": "Sweet thick pancake (martabak manis)",
+    "local_name": "Martabak manis",
+    "aliases": [
+      "terang bulan",
+      "martabak bangka",
+      "kue bandung",
+      "apam balik"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 330,
+    "protein_per_100g": 6.5,
+    "carbs_per_100g": 45.0,
+    "fat_per_100g": 14.0,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 100,
+    "serving_label": "2 slices (100 g)"
+  },
+  {
+    "slug": "martabak-telur",
+    "name": "Savory stuffed egg pancake (martabak telur)",
+    "local_name": "Martabak telur",
+    "aliases": [
+      "martabak asin",
+      "martabak mesir",
+      "martabak daging"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 260,
+    "protein_per_100g": 11.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 15.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 100,
+    "serving_label": "2 slices (100 g)"
+  },
+  {
+    "slug": "lumpia",
+    "name": "Fried spring roll",
+    "local_name": "Lumpia",
+    "aliases": [
+      "lumpia semarang",
+      "spring roll",
+      "loenpia",
+      "lumpia goreng"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 240,
+    "protein_per_100g": 6.0,
+    "carbs_per_100g": 26.0,
+    "fat_per_100g": 12.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "risoles",
+    "name": "Risoles (crumbed savory crepe roll)",
+    "local_name": "Risoles",
+    "aliases": [
+      "risol",
+      "risol mayo",
+      "risoles ragout"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 260,
+    "protein_per_100g": 6.5,
+    "carbs_per_100g": 28.0,
+    "fat_per_100g": 13.5,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "pastel",
+    "name": "Fried savory pastry (pastel)",
+    "local_name": "Pastel",
+    "aliases": [
+      "pastel goreng",
+      "curry puff",
+      "panada"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 290,
+    "protein_per_100g": 6.0,
+    "carbs_per_100g": 30.0,
+    "fat_per_100g": 16.0,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "pisang-goreng",
+    "name": "Banana fritter",
+    "local_name": "Pisang goreng",
+    "aliases": [
+      "pisgor",
+      "banana fritter",
+      "goreng pisang",
+      "pisang molen"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 233,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 36.0,
+    "fat_per_100g": 9.0,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 70,
+    "serving_label": "1 piece (70 g)"
+  },
+  {
+    "slug": "bakwan",
+    "name": "Vegetable fritter (bakwan)",
+    "local_name": "Bakwan",
+    "aliases": [
+      "bala-bala",
+      "bakwan sayur",
+      "ote-ote",
+      "heci",
+      "vegetable fritter"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 280,
+    "protein_per_100g": 5.0,
+    "carbs_per_100g": 28.0,
+    "fat_per_100g": 16.5,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "tempe-goreng-tepung",
+    "name": "Battered fried tempeh",
+    "local_name": "Tempe goreng tepung",
+    "aliases": [
+      "tempe tepung",
+      "tempe kriuk",
+      "tempe crispy"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 290,
+    "protein_per_100g": 12.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 18.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "cireng",
+    "name": "Fried tapioca fritter (cireng)",
+    "local_name": "Cireng",
+    "aliases": [
+      "aci digoreng",
+      "cireng isi",
+      "cireng rujak"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 280,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 40.0,
+    "fat_per_100g": 13.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 40,
+    "serving_label": "1 piece (40 g)"
+  },
+  {
+    "slug": "singkong-goreng",
+    "name": "Fried cassava",
+    "local_name": "Singkong goreng",
+    "aliases": [
+      "singkong goreng merekah",
+      "fried cassava",
+      "ubi goreng",
+      "ketela goreng"
+    ],
+    "category": "fried_snack",
+    "kcal_per_100g": 282,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 42.0,
+    "fat_per_100g": 12.0,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 100,
+    "serving_label": "3 pieces (100 g)"
+  },
+  {
+    "slug": "kerupuk",
+    "name": "Prawn crackers (fried)",
+    "local_name": "Kerupuk",
+    "aliases": [
+      "krupuk",
+      "kerupuk udang",
+      "prawn crackers",
+      "kerupuk putih",
+      "kerupuk bawang"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 505,
+    "protein_per_100g": 5.0,
+    "carbs_per_100g": 65.0,
+    "fat_per_100g": 25.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 15,
+    "serving_label": "3 pieces (15 g)"
+  },
+  {
+    "slug": "kerupuk-kulit",
+    "name": "Cow skin crackers",
+    "local_name": "Kerupuk kulit",
+    "aliases": [
+      "rambak",
+      "krecek",
+      "kerupuk rambak"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 530,
+    "protein_per_100g": 60.0,
+    "carbs_per_100g": 0.5,
+    "fat_per_100g": 32.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 15,
+    "serving_label": "1 handful (15 g)"
+  },
+  {
+    "slug": "emping",
+    "name": "Melinjo nut crackers (emping)",
+    "local_name": "Emping",
+    "aliases": [
+      "emping melinjo",
+      "melinjo crackers"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 477,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 63.0,
+    "fat_per_100g": 21.0,
+    "fiber_per_100g": 5.0,
+    "default_serving_g": 15,
+    "serving_label": "1 handful (15 g)"
+  },
+  {
+    "slug": "rempeyek",
+    "name": "Peanut brittle cracker (rempeyek)",
+    "local_name": "Rempeyek",
+    "aliases": [
+      "peyek",
+      "peyek kacang",
+      "rempeyek kacang",
+      "rempeyek teri"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 500,
+    "protein_per_100g": 13.0,
+    "carbs_per_100g": 45.0,
+    "fat_per_100g": 30.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 20,
+    "serving_label": "1 piece (20 g)"
+  },
+  {
+    "slug": "sambal-terasi",
+    "name": "Shrimp paste chili sambal",
+    "local_name": "Sambal terasi",
+    "aliases": [
+      "sambel terasi",
+      "sambal",
+      "sambel",
+      "chili paste"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 120,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 8.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "sambal-ijo",
+    "name": "Green chili sambal",
+    "local_name": "Sambal ijo",
+    "aliases": [
+      "sambal hijau",
+      "sambal lado mudo",
+      "sambel ijo",
+      "green sambal"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 110,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 7.0,
+    "fat_per_100g": 8.5,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "sambal-matah",
+    "name": "Balinese raw shallot sambal",
+    "local_name": "Sambal matah",
+    "aliases": [
+      "sambel matah",
+      "sambal bali"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 92,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 7.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "kecap-manis",
+    "name": "Sweet soy sauce",
+    "local_name": "Kecap manis",
+    "aliases": [
+      "kecap",
+      "sweet soy sauce",
+      "ketjap manis"
+    ],
+    "category": "sauce",
+    "kcal_per_100g": 255,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 60.0,
+    "fat_per_100g": 0.5,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "kecap-asin",
+    "name": "Soy sauce (salty)",
+    "local_name": "Kecap asin",
+    "aliases": [
+      "soy sauce",
+      "shoyu",
+      "light soy sauce"
+    ],
+    "category": "sauce",
+    "kcal_per_100g": 53,
+    "protein_per_100g": 8.1,
+    "carbs_per_100g": 4.9,
+    "fat_per_100g": 0.6,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "santan",
+    "name": "Coconut milk",
+    "local_name": "Santan",
+    "aliases": [
+      "coconut milk",
+      "santan kental",
+      "coconut cream"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 2.3,
+    "carbs_per_100g": 5.5,
+    "fat_per_100g": 23.8,
+    "fiber_per_100g": 2.2,
+    "default_serving_g": 50,
+    "serving_label": "1/4 cup (50 g)"
+  },
+  {
+    "slug": "minyak-goreng",
+    "name": "Cooking oil (palm)",
+    "local_name": "Minyak goreng",
+    "aliases": [
+      "minyak sawit",
+      "palm oil",
+      "vegetable oil",
+      "cooking oil",
+      "minyak"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 884,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 100.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 14,
+    "serving_label": "1 tbsp (14 g)"
+  },
+  {
+    "slug": "gula-pasir",
+    "name": "Sugar (granulated)",
+    "local_name": "Gula pasir",
+    "aliases": [
+      "gula",
+      "sugar",
+      "white sugar"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 387,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 100.0,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 12,
+    "serving_label": "1 tbsp (12 g)"
+  },
+  {
+    "slug": "gula-aren",
+    "name": "Palm sugar",
+    "local_name": "Gula aren",
+    "aliases": [
+      "gula merah",
+      "gula jawa",
+      "palm sugar",
+      "brown palm sugar"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 375,
+    "protein_per_100g": 0.5,
+    "carbs_per_100g": 92.0,
+    "fat_per_100g": 0.5,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "susu-kental-manis",
+    "name": "Sweetened condensed milk",
+    "local_name": "Susu kental manis",
+    "aliases": [
+      "skm",
+      "kental manis",
+      "condensed milk"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 321,
+    "protein_per_100g": 7.9,
+    "carbs_per_100g": 54.4,
+    "fat_per_100g": 8.7,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 20,
+    "serving_label": "1 tbsp (20 g)"
+  },
+  {
+    "slug": "kue-lapis",
+    "name": "Layered steamed cake (kue lapis)",
+    "local_name": "Kue lapis",
+    "aliases": [
+      "lapis",
+      "kue lapis sagu",
+      "layer cake"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 230,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 40.0,
+    "fat_per_100g": 7.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "klepon",
+    "name": "Palm sugar rice balls (klepon)",
+    "local_name": "Klepon",
+    "aliases": [
+      "kelepon",
+      "onde onde ketan",
+      "kue klepon"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 223,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 42.0,
+    "fat_per_100g": 5.0,
+    "fiber_per_100g": 1.2,
+    "default_serving_g": 40,
+    "serving_label": "4 pieces (40 g)"
+  },
+  {
+    "slug": "onde-onde",
+    "name": "Sesame balls with mung bean filling",
+    "local_name": "Onde-onde",
+    "aliases": [
+      "onde onde",
+      "sesame ball",
+      "jian dui"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 330,
+    "protein_per_100g": 6.0,
+    "carbs_per_100g": 42.0,
+    "fat_per_100g": 15.5,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "serabi",
+    "name": "Coconut rice pancake (serabi)",
+    "local_name": "Serabi",
+    "aliases": [
+      "surabi",
+      "serabi solo",
+      "serabi kuah kinca"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 200,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 32.0,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 60,
+    "serving_label": "1 piece (60 g)"
+  },
+  {
+    "slug": "getuk",
+    "name": "Sweet cassava cake (getuk)",
+    "local_name": "Getuk",
+    "aliases": [
+      "gethuk",
+      "getuk lindri",
+      "cassava cake"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 180,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 38.0,
+    "fat_per_100g": 2.5,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 80,
+    "serving_label": "2 pieces (80 g)"
+  },
+  {
+    "slug": "dadar-gulung",
+    "name": "Pandan crepe with coconut filling",
+    "local_name": "Dadar gulung",
+    "aliases": [
+      "kue dadar",
+      "dadar unti",
+      "pandan crepe"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 210,
+    "protein_per_100g": 3.0,
+    "carbs_per_100g": 36.0,
+    "fat_per_100g": 6.0,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 50,
+    "serving_label": "1 piece (50 g)"
+  },
+  {
+    "slug": "bakpia",
+    "name": "Mung bean pastry (bakpia)",
+    "local_name": "Bakpia",
+    "aliases": [
+      "bakpia pathok",
+      "bakpia kacang hijau"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 358,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 60.0,
+    "fat_per_100g": 10.0,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 40,
+    "serving_label": "1 piece (40 g)"
+  },
+  {
+    "slug": "bubur-sumsum",
+    "name": "Rice flour pudding with palm syrup",
+    "local_name": "Bubur sumsum",
+    "aliases": [
+      "sumsum",
+      "rice flour porridge"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 110,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 4.0,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 200,
+    "serving_label": "1 bowl (200 g)"
+  },
+  {
+    "slug": "bubur-kacang-hijau",
+    "name": "Mung bean porridge",
+    "local_name": "Bubur kacang hijau",
+    "aliases": [
+      "burjo",
+      "bubur kacang ijo",
+      "mung bean porridge",
+      "kacang hijau"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 125,
+    "protein_per_100g": 4.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 3.5,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "kolak-pisang",
+    "name": "Banana in coconut palm-sugar soup",
+    "local_name": "Kolak pisang",
+    "aliases": [
+      "kolak",
+      "kolak ubi",
+      "banana compote"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 135,
+    "protein_per_100g": 1.2,
+    "carbs_per_100g": 24.0,
+    "fat_per_100g": 4.0,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 250,
+    "serving_label": "1 bowl (250 g)"
+  },
+  {
+    "slug": "tape-singkong",
+    "name": "Fermented cassava (tape)",
+    "local_name": "Tape singkong",
+    "aliases": [
+      "tapai",
+      "peuyeum",
+      "tape"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 170,
+    "protein_per_100g": 0.5,
+    "carbs_per_100g": 42.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 100,
+    "serving_label": "1 piece (100 g)"
+  },
+  {
+    "slug": "roti-tawar",
+    "name": "White sandwich bread",
+    "local_name": "Roti tawar",
+    "aliases": [
+      "roti",
+      "white bread",
+      "sandwich bread",
+      "roti putih"
+    ],
+    "category": "bread",
+    "kcal_per_100g": 265,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 49.0,
+    "fat_per_100g": 3.2,
+    "fiber_per_100g": 2.7,
+    "default_serving_g": 30,
+    "serving_label": "1 slice (30 g)"
+  },
+  {
+    "slug": "roti-bakar",
+    "name": "Toasted bread with sweet filling",
+    "local_name": "Roti bakar",
+    "aliases": [
+      "roti bakar coklat keju",
+      "roti bakar bandung",
+      "toast"
+    ],
+    "category": "bread",
+    "kcal_per_100g": 330,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 47.0,
+    "fat_per_100g": 13.0,
+    "fiber_per_100g": 2.0,
+    "default_serving_g": 120,
+    "serving_label": "1 serving, 2 thick slices (120 g)"
+  },
+  {
+    "slug": "es-teh-manis",
+    "name": "Sweet iced tea",
+    "local_name": "Es teh manis",
+    "aliases": [
+      "es teh",
+      "teh manis",
+      "sweet iced tea",
+      "esteh"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 40,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "teh-tawar",
+    "name": "Plain tea (unsweetened)",
+    "local_name": "Teh tawar",
+    "aliases": [
+      "teh",
+      "tea",
+      "teh tanpa gula",
+      "es teh tawar"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 1,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 0.3,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "teh-botol",
+    "name": "Bottled sweet jasmine tea",
+    "local_name": "Teh botol",
+    "aliases": [
+      "teh kemasan",
+      "bottled tea",
+      "teh botol sosro",
+      "teh pucuk"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 32,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 350,
+    "serving_label": "1 bottle (350 ml)"
+  },
+  {
+    "slug": "teh-tarik",
+    "name": "Pulled milk tea",
+    "local_name": "Teh tarik",
+    "aliases": [
+      "milk tea",
+      "teh susu"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 85,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 13.0,
+    "fat_per_100g": 2.8,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "kopi-hitam",
+    "name": "Black coffee (unsweetened)",
+    "local_name": "Kopi hitam",
+    "aliases": [
+      "kopi",
+      "black coffee",
+      "kopi tubruk",
+      "americano",
+      "kopi tanpa gula"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 2,
+    "protein_per_100g": 0.1,
+    "carbs_per_100g": 0.3,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 200,
+    "serving_label": "1 cup (200 ml)"
+  },
+  {
+    "slug": "kopi-susu-gula-aren",
+    "name": "Iced coffee with milk and palm sugar",
+    "local_name": "Es kopi susu gula aren",
+    "aliases": [
+      "kopi susu",
+      "es kopi susu",
+      "kopsu",
+      "kopi gula aren"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 75,
+    "protein_per_100g": 1.8,
+    "carbs_per_100g": 11.5,
+    "fat_per_100g": 2.5,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 cup (250 ml)"
+  },
+  {
+    "slug": "es-jeruk",
+    "name": "Sweet orange drink",
+    "local_name": "Es jeruk",
+    "aliases": [
+      "jeruk peras",
+      "es jeruk manis",
+      "orange ice drink"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 46,
+    "protein_per_100g": 0.3,
+    "carbs_per_100g": 11.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 0.1,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "jus-alpukat",
+    "name": "Avocado juice with chocolate milk",
+    "local_name": "Jus alpukat",
+    "aliases": [
+      "juice alpukat",
+      "avocado juice",
+      "es alpukat"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 133,
+    "protein_per_100g": 1.8,
+    "carbs_per_100g": 15.0,
+    "fat_per_100g": 7.5,
+    "fiber_per_100g": 2.5,
+    "default_serving_g": 300,
+    "serving_label": "1 glass (300 ml)"
+  },
+  {
+    "slug": "es-cendol",
+    "name": "Cendol (pandan jelly coconut drink)",
+    "local_name": "Es cendol",
+    "aliases": [
+      "cendol",
+      "dawet",
+      "es dawet"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 122,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 4.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 300,
+    "serving_label": "1 glass (300 ml)"
+  },
+  {
+    "slug": "es-campur",
+    "name": "Mixed shaved-ice dessert drink",
+    "local_name": "Es campur",
+    "aliases": [
+      "es teler",
+      "es buah",
+      "mixed ice"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 95,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 18.0,
+    "fat_per_100g": 2.2,
+    "fiber_per_100g": 0.8,
+    "default_serving_g": 300,
+    "serving_label": "1 bowl (300 ml)"
+  },
+  {
+    "slug": "es-kelapa-muda",
+    "name": "Young coconut drink with flesh",
+    "local_name": "Es kelapa muda",
+    "aliases": [
+      "es degan",
+      "kelapa muda",
+      "young coconut"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 46,
+    "protein_per_100g": 0.4,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 0.5,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 300,
+    "serving_label": "1 glass (300 ml)"
+  },
+  {
+    "slug": "air-kelapa",
+    "name": "Coconut water",
+    "local_name": "Air kelapa",
+    "aliases": [
+      "coconut water",
+      "air degan"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 19,
+    "protein_per_100g": 0.7,
+    "carbs_per_100g": 3.7,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 1.1,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "wedang-jahe",
+    "name": "Sweet ginger drink",
+    "local_name": "Wedang jahe",
+    "aliases": [
+      "jahe hangat",
+      "ginger tea",
+      "bandrek"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 36,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 9.0,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 200,
+    "serving_label": "1 cup (200 ml)"
+  },
+  {
+    "slug": "jamu-kunyit-asam",
+    "name": "Turmeric tamarind herbal drink",
+    "local_name": "Jamu kunyit asam",
+    "aliases": [
+      "kunyit asam",
+      "jamu",
+      "turmeric drink"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 40,
+    "protein_per_100g": 0.2,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.2,
+    "default_serving_g": 200,
+    "serving_label": "1 glass (200 ml)"
+  },
+  {
+    "slug": "pisang",
+    "name": "Banana",
+    "local_name": "Pisang",
+    "aliases": [
+      "banana",
+      "pisang ambon",
+      "pisang raja",
+      "pisang kepok"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 89,
+    "protein_per_100g": 1.1,
+    "carbs_per_100g": 22.8,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 2.6,
+    "default_serving_g": 100,
+    "serving_label": "1 medium, peeled (100 g)"
+  },
+  {
+    "slug": "pepaya",
+    "name": "Papaya",
+    "local_name": "Pepaya",
+    "aliases": [
+      "papaya",
+      "kates",
+      "betik"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 43,
+    "protein_per_100g": 0.5,
+    "carbs_per_100g": 10.8,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 1.7,
+    "default_serving_g": 150,
+    "serving_label": "1 slice (150 g)"
+  },
+  {
+    "slug": "mangga",
+    "name": "Mango",
+    "local_name": "Mangga",
+    "aliases": [
+      "mango",
+      "mangga harum manis",
+      "mangga arumanis"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 60,
+    "protein_per_100g": 0.8,
+    "carbs_per_100g": 15.0,
+    "fat_per_100g": 0.4,
+    "fiber_per_100g": 1.6,
+    "default_serving_g": 200,
+    "serving_label": "1 medium, flesh (200 g)"
+  },
+  {
+    "slug": "semangka",
+    "name": "Watermelon",
+    "local_name": "Semangka",
+    "aliases": [
+      "watermelon",
+      "tembikai"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 30,
+    "protein_per_100g": 0.6,
+    "carbs_per_100g": 7.2,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 200,
+    "serving_label": "1 slice (200 g)"
+  },
+  {
+    "slug": "jeruk",
+    "name": "Orange",
+    "local_name": "Jeruk",
+    "aliases": [
+      "orange",
+      "jeruk manis",
+      "jeruk medan",
+      "jeruk pontianak",
+      "tangerine"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 47,
+    "protein_per_100g": 0.9,
+    "carbs_per_100g": 11.8,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 2.4,
+    "default_serving_g": 130,
+    "serving_label": "1 medium (130 g)"
+  },
+  {
+    "slug": "apel",
+    "name": "Apple",
+    "local_name": "Apel",
+    "aliases": [
+      "apple",
+      "apel malang",
+      "apel fuji"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 52,
+    "protein_per_100g": 0.3,
+    "carbs_per_100g": 13.8,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 2.4,
+    "default_serving_g": 180,
+    "serving_label": "1 medium (180 g)"
+  },
+  {
+    "slug": "salak",
+    "name": "Snake fruit (salak)",
+    "local_name": "Salak",
+    "aliases": [
+      "salak pondoh",
+      "snake fruit",
+      "salak bali"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 77,
+    "protein_per_100g": 0.4,
+    "carbs_per_100g": 20.9,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.4,
+    "default_serving_g": 80,
+    "serving_label": "2 fruits, flesh (80 g)"
+  },
+  {
+    "slug": "rambutan",
+    "name": "Rambutan",
+    "local_name": "Rambutan",
+    "aliases": [
+      "rambutan binjai",
+      "rambutan aceh"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 82,
+    "protein_per_100g": 0.7,
+    "carbs_per_100g": 20.9,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.9,
+    "default_serving_g": 100,
+    "serving_label": "6 fruits, flesh (100 g)"
+  },
+  {
+    "slug": "durian",
+    "name": "Durian",
+    "local_name": "Durian",
+    "aliases": [
+      "duren",
+      "durian montong",
+      "durian medan"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 147,
+    "protein_per_100g": 1.5,
+    "carbs_per_100g": 27.0,
+    "fat_per_100g": 5.3,
+    "fiber_per_100g": 3.8,
+    "default_serving_g": 100,
+    "serving_label": "4 pods, flesh (100 g)"
+  },
+  {
+    "slug": "nanas",
+    "name": "Pineapple",
+    "local_name": "Nanas",
+    "aliases": [
+      "nenas",
+      "pineapple",
+      "ananas"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 50,
+    "protein_per_100g": 0.5,
+    "carbs_per_100g": 13.1,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 1.4,
+    "default_serving_g": 150,
+    "serving_label": "1 cup chunks (150 g)"
+  },
+  {
+    "slug": "buah-naga",
+    "name": "Dragon fruit",
+    "local_name": "Buah naga",
+    "aliases": [
+      "dragon fruit",
+      "pitaya",
+      "buah naga merah"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 60,
+    "protein_per_100g": 1.2,
+    "carbs_per_100g": 13.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 200,
+    "serving_label": "1/2 fruit (200 g)"
+  },
+  {
+    "slug": "alpukat",
+    "name": "Avocado",
+    "local_name": "Alpukat",
+    "aliases": [
+      "avocado",
+      "avokad",
+      "apokat"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 160,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 8.5,
+    "fat_per_100g": 14.7,
+    "fiber_per_100g": 6.7,
+    "default_serving_g": 100,
+    "serving_label": "1/2 fruit (100 g)"
+  },
+  {
+    "slug": "berries-mixed",
+    "name": "Mixed berries",
+    "local_name": "",
+    "aliases": [
+      "berries",
+      "strawberry",
+      "blueberry",
+      "stroberi",
+      "raspberry"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 50,
+    "protein_per_100g": 0.8,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 150,
+    "serving_label": "1 cup (150 g)"
+  },
+  {
+    "slug": "anggur",
+    "name": "Grapes",
+    "local_name": "Anggur",
+    "aliases": [
+      "grapes",
+      "anggur merah",
+      "anggur hijau"
+    ],
+    "category": "fruit",
+    "kcal_per_100g": 69,
+    "protein_per_100g": 0.7,
+    "carbs_per_100g": 18.1,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.9,
+    "default_serving_g": 100,
+    "serving_label": "1 bunch (100 g)"
+  },
+  {
+    "slug": "kacang-tanah",
+    "name": "Peanuts (roasted)",
+    "local_name": "Kacang tanah",
+    "aliases": [
+      "kacang",
+      "peanuts",
+      "kacang goreng",
+      "kacang sangrai"
+    ],
+    "category": "nuts",
+    "kcal_per_100g": 585,
+    "protein_per_100g": 24.0,
+    "carbs_per_100g": 21.0,
+    "fat_per_100g": 49.7,
+    "fiber_per_100g": 8.0,
+    "default_serving_g": 30,
+    "serving_label": "1 handful (30 g)"
+  },
+  {
+    "slug": "kacang-mete",
+    "name": "Cashew nuts (roasted)",
+    "local_name": "Kacang mete",
+    "aliases": [
+      "mete",
+      "cashew",
+      "cashews",
+      "kacang mede"
+    ],
+    "category": "nuts",
+    "kcal_per_100g": 574,
+    "protein_per_100g": 15.3,
+    "carbs_per_100g": 32.7,
+    "fat_per_100g": 46.4,
+    "fiber_per_100g": 3.0,
+    "default_serving_g": 30,
+    "serving_label": "1 handful (30 g)"
+  },
+  {
+    "slug": "almonds",
+    "name": "Almonds",
+    "local_name": "",
+    "aliases": [
+      "almond",
+      "kacang almond",
+      "almonds raw"
+    ],
+    "category": "nuts",
+    "kcal_per_100g": 579,
+    "protein_per_100g": 21.2,
+    "carbs_per_100g": 21.6,
+    "fat_per_100g": 49.9,
+    "fiber_per_100g": 12.5,
+    "default_serving_g": 28,
+    "serving_label": "1 handful, 23 nuts (28 g)"
+  },
+  {
+    "slug": "walnuts",
+    "name": "Walnuts",
+    "local_name": "",
+    "aliases": [
+      "walnut",
+      "kenari",
+      "kacang walnut"
+    ],
+    "category": "nuts",
+    "kcal_per_100g": 654,
+    "protein_per_100g": 15.2,
+    "carbs_per_100g": 13.7,
+    "fat_per_100g": 65.2,
+    "fiber_per_100g": 6.7,
+    "default_serving_g": 28,
+    "serving_label": "1 handful (28 g)"
+  },
+  {
+    "slug": "chia-seeds",
+    "name": "Chia seeds",
+    "local_name": "",
+    "aliases": [
+      "chia",
+      "biji chia",
+      "chia seed"
+    ],
+    "category": "nuts",
+    "kcal_per_100g": 486,
+    "protein_per_100g": 16.5,
+    "carbs_per_100g": 42.1,
+    "fat_per_100g": 30.7,
+    "fiber_per_100g": 34.4,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "peanut-butter",
+    "name": "Peanut butter",
+    "local_name": "",
+    "aliases": [
+      "selai kacang",
+      "peanut butter",
+      "pb"
+    ],
+    "category": "nuts",
+    "kcal_per_100g": 588,
+    "protein_per_100g": 25.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 50.0,
+    "fiber_per_100g": 6.0,
+    "default_serving_g": 32,
+    "serving_label": "2 tbsp (32 g)"
+  },
+  {
+    "slug": "lentils-cooked",
+    "name": "Lentils (cooked)",
+    "local_name": "",
+    "aliases": [
+      "lentil",
+      "lentils",
+      "kacang lentil",
+      "dal"
+    ],
+    "category": "legume",
+    "kcal_per_100g": 116,
+    "protein_per_100g": 9.0,
+    "carbs_per_100g": 20.1,
+    "fat_per_100g": 0.4,
+    "fiber_per_100g": 7.9,
+    "default_serving_g": 150,
+    "serving_label": "3/4 cup (150 g)"
+  },
+  {
+    "slug": "chickpeas-cooked",
+    "name": "Chickpeas (cooked)",
+    "local_name": "",
+    "aliases": [
+      "chickpea",
+      "garbanzo",
+      "kacang arab",
+      "chickpeas"
+    ],
+    "category": "legume",
+    "kcal_per_100g": 164,
+    "protein_per_100g": 8.9,
+    "carbs_per_100g": 27.4,
+    "fat_per_100g": 2.6,
+    "fiber_per_100g": 7.6,
+    "default_serving_g": 150,
+    "serving_label": "3/4 cup (150 g)"
+  },
+  {
+    "slug": "hummus",
+    "name": "Hummus",
+    "local_name": "",
+    "aliases": [
+      "humus",
+      "chickpea dip"
+    ],
+    "category": "legume",
+    "kcal_per_100g": 166,
+    "protein_per_100g": 7.9,
+    "carbs_per_100g": 14.3,
+    "fat_per_100g": 9.6,
+    "fiber_per_100g": 6.0,
+    "default_serving_g": 30,
+    "serving_label": "2 tbsp (30 g)"
+  },
+  {
+    "slug": "brown-rice",
+    "name": "Brown rice (cooked)",
+    "local_name": "",
+    "aliases": [
+      "brown rice",
+      "beras coklat",
+      "nasi beras coklat"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 123,
+    "protein_per_100g": 2.7,
+    "carbs_per_100g": 25.6,
+    "fat_per_100g": 1.0,
+    "fiber_per_100g": 1.6,
+    "default_serving_g": 150,
+    "serving_label": "1 cup (150 g)"
+  },
+  {
+    "slug": "oats-cooked",
+    "name": "Oatmeal (cooked with water)",
+    "local_name": "",
+    "aliases": [
+      "oatmeal",
+      "bubur oat",
+      "porridge",
+      "oats"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 71,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 12.0,
+    "fat_per_100g": 1.5,
+    "fiber_per_100g": 1.7,
+    "default_serving_g": 240,
+    "serving_label": "1 bowl (240 g)"
+  },
+  {
+    "slug": "rolled-oats-dry",
+    "name": "Rolled oats (dry)",
+    "local_name": "",
+    "aliases": [
+      "oat",
+      "oats",
+      "oatmeal dry",
+      "havermout",
+      "quaker oats"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 379,
+    "protein_per_100g": 13.2,
+    "carbs_per_100g": 67.7,
+    "fat_per_100g": 6.5,
+    "fiber_per_100g": 10.1,
+    "default_serving_g": 40,
+    "serving_label": "1/2 cup (40 g)"
+  },
+  {
+    "slug": "quinoa-cooked",
+    "name": "Quinoa (cooked)",
+    "local_name": "",
+    "aliases": [
+      "quinoa",
+      "kinoa"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 120,
+    "protein_per_100g": 4.4,
+    "carbs_per_100g": 21.3,
+    "fat_per_100g": 1.9,
+    "fiber_per_100g": 2.8,
+    "default_serving_g": 185,
+    "serving_label": "1 cup (185 g)"
+  },
+  {
+    "slug": "whole-wheat-bread",
+    "name": "Whole wheat bread",
+    "local_name": "",
+    "aliases": [
+      "roti gandum",
+      "wholemeal bread",
+      "brown bread",
+      "roti gandum utuh"
+    ],
+    "category": "bread",
+    "kcal_per_100g": 252,
+    "protein_per_100g": 12.4,
+    "carbs_per_100g": 43.0,
+    "fat_per_100g": 3.5,
+    "fiber_per_100g": 6.0,
+    "default_serving_g": 32,
+    "serving_label": "1 slice (32 g)"
+  },
+  {
+    "slug": "croissant",
+    "name": "Butter croissant",
+    "local_name": "",
+    "aliases": [
+      "croissant",
+      "kroisan",
+      "croisant"
+    ],
+    "category": "bread",
+    "kcal_per_100g": 406,
+    "protein_per_100g": 8.2,
+    "carbs_per_100g": 45.8,
+    "fat_per_100g": 21.0,
+    "fiber_per_100g": 2.6,
+    "default_serving_g": 60,
+    "serving_label": "1 medium (60 g)"
+  },
+  {
+    "slug": "pasta-cooked",
+    "name": "Pasta (cooked, plain)",
+    "local_name": "",
+    "aliases": [
+      "pasta",
+      "spaghetti",
+      "penne",
+      "macaroni",
+      "makaroni"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 158,
+    "protein_per_100g": 5.8,
+    "carbs_per_100g": 30.9,
+    "fat_per_100g": 0.9,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 140,
+    "serving_label": "1 cup (140 g)"
+  },
+  {
+    "slug": "sweet-potato-baked",
+    "name": "Sweet potato (baked)",
+    "local_name": "",
+    "aliases": [
+      "sweet potato",
+      "ubi panggang",
+      "baked sweet potato"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 90,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 20.7,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 3.3,
+    "default_serving_g": 150,
+    "serving_label": "1 medium (150 g)"
+  },
+  {
+    "slug": "baked-potato",
+    "name": "Potato (baked, with skin)",
+    "local_name": "",
+    "aliases": [
+      "potato",
+      "jacket potato",
+      "kentang panggang"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 93,
+    "protein_per_100g": 2.5,
+    "carbs_per_100g": 21.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 2.2,
+    "default_serving_g": 170,
+    "serving_label": "1 medium (170 g)"
+  },
+  {
+    "slug": "mashed-potato",
+    "name": "Mashed potatoes",
+    "local_name": "",
+    "aliases": [
+      "mashed potato",
+      "kentang tumbuk",
+      "pure kentang"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 110,
+    "protein_per_100g": 2.0,
+    "carbs_per_100g": 15.0,
+    "fat_per_100g": 4.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 150,
+    "serving_label": "1 cup (150 g)"
+  },
+  {
+    "slug": "cereal-corn-flakes",
+    "name": "Breakfast cereal (corn flakes)",
+    "local_name": "",
+    "aliases": [
+      "cereal",
+      "sereal",
+      "corn flakes",
+      "cornflakes"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 357,
+    "protein_per_100g": 7.5,
+    "carbs_per_100g": 84.0,
+    "fat_per_100g": 0.4,
+    "fiber_per_100g": 3.3,
+    "default_serving_g": 30,
+    "serving_label": "1 cup (30 g)"
+  },
+  {
+    "slug": "granola",
+    "name": "Granola",
+    "local_name": "",
+    "aliases": [
+      "granola",
+      "muesli panggang"
+    ],
+    "category": "staple",
+    "kcal_per_100g": 471,
+    "protein_per_100g": 10.0,
+    "carbs_per_100g": 64.0,
+    "fat_per_100g": 20.0,
+    "fiber_per_100g": 7.0,
+    "default_serving_g": 50,
+    "serving_label": "1/2 cup (50 g)"
+  },
+  {
+    "slug": "pancakes",
+    "name": "Pancakes",
+    "local_name": "",
+    "aliases": [
+      "pancake",
+      "panekuk",
+      "hotcakes"
+    ],
+    "category": "bread",
+    "kcal_per_100g": 227,
+    "protein_per_100g": 6.4,
+    "carbs_per_100g": 28.0,
+    "fat_per_100g": 9.7,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 120,
+    "serving_label": "3 small pancakes (120 g)"
+  },
+  {
+    "slug": "chicken-breast-grilled",
+    "name": "Chicken breast (grilled, skinless)",
+    "local_name": "",
+    "aliases": [
+      "dada ayam",
+      "chicken breast",
+      "dada ayam panggang",
+      "grilled chicken breast"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 165,
+    "protein_per_100g": 31.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 3.6,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 120,
+    "serving_label": "1 fillet (120 g)"
+  },
+  {
+    "slug": "chicken-thigh-roasted",
+    "name": "Chicken thigh (roasted, skinless)",
+    "local_name": "",
+    "aliases": [
+      "paha ayam",
+      "chicken thigh",
+      "paha ayam panggang"
+    ],
+    "category": "poultry",
+    "kcal_per_100g": 209,
+    "protein_per_100g": 26.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 10.9,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 thigh, edible (100 g)"
+  },
+  {
+    "slug": "salmon-cooked",
+    "name": "Salmon (baked)",
+    "local_name": "",
+    "aliases": [
+      "salmon",
+      "ikan salmon",
+      "salmon fillet"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 206,
+    "protein_per_100g": 22.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 12.4,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 120,
+    "serving_label": "1 fillet (120 g)"
+  },
+  {
+    "slug": "tuna-canned",
+    "name": "Tuna (canned in water, drained)",
+    "local_name": "",
+    "aliases": [
+      "tuna kaleng",
+      "canned tuna",
+      "tuna",
+      "tuna in water"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 116,
+    "protein_per_100g": 25.5,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 0.8,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 can, drained (100 g)"
+  },
+  {
+    "slug": "sardines-canned",
+    "name": "Sardines in tomato sauce (canned)",
+    "local_name": "",
+    "aliases": [
+      "sarden",
+      "sarden kaleng",
+      "sardines",
+      "sardine"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 185,
+    "protein_per_100g": 18.0,
+    "carbs_per_100g": 4.0,
+    "fat_per_100g": 11.0,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 100,
+    "serving_label": "1/2 can (100 g)"
+  },
+  {
+    "slug": "shrimp-boiled",
+    "name": "Shrimp (boiled)",
+    "local_name": "",
+    "aliases": [
+      "udang rebus",
+      "shrimp",
+      "prawns",
+      "udang"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 99,
+    "protein_per_100g": 24.0,
+    "carbs_per_100g": 0.2,
+    "fat_per_100g": 0.3,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "tilapia-baked",
+    "name": "Tilapia (baked)",
+    "local_name": "",
+    "aliases": [
+      "tilapia",
+      "ikan nila",
+      "nila panggang"
+    ],
+    "category": "seafood",
+    "kcal_per_100g": 128,
+    "protein_per_100g": 26.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 2.7,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 120,
+    "serving_label": "1 fillet (120 g)"
+  },
+  {
+    "slug": "beef-steak",
+    "name": "Beef sirloin steak (grilled)",
+    "local_name": "",
+    "aliases": [
+      "steak",
+      "beef steak",
+      "sirloin",
+      "bistik",
+      "daging sapi panggang"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 218,
+    "protein_per_100g": 28.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 11.5,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 150,
+    "serving_label": "1 steak (150 g)"
+  },
+  {
+    "slug": "ground-beef-cooked",
+    "name": "Ground beef 85% lean (cooked)",
+    "local_name": "",
+    "aliases": [
+      "daging giling",
+      "minced beef",
+      "ground beef",
+      "beef mince"
+    ],
+    "category": "meat",
+    "kcal_per_100g": 250,
+    "protein_per_100g": 25.9,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 15.4,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 100,
+    "serving_label": "1 portion (100 g)"
+  },
+  {
+    "slug": "egg-white",
+    "name": "Egg white (cooked)",
+    "local_name": "",
+    "aliases": [
+      "putih telur",
+      "egg whites",
+      "egg white"
+    ],
+    "category": "egg",
+    "kcal_per_100g": 52,
+    "protein_per_100g": 10.9,
+    "carbs_per_100g": 0.7,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 99,
+    "serving_label": "3 large whites (99 g)"
+  },
+  {
+    "slug": "whey-protein-powder",
+    "name": "Whey protein powder",
+    "local_name": "",
+    "aliases": [
+      "whey",
+      "protein shake",
+      "susu protein",
+      "whey protein",
+      "protein powder"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 380,
+    "protein_per_100g": 78.0,
+    "carbs_per_100g": 8.0,
+    "fat_per_100g": 5.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 30,
+    "serving_label": "1 scoop (30 g)"
+  },
+  {
+    "slug": "protein-bar",
+    "name": "Protein bar",
+    "local_name": "",
+    "aliases": [
+      "protein bar",
+      "bar protein"
+    ],
+    "category": "snack",
+    "kcal_per_100g": 380,
+    "protein_per_100g": 30.0,
+    "carbs_per_100g": 40.0,
+    "fat_per_100g": 12.0,
+    "fiber_per_100g": 8.0,
+    "default_serving_g": 60,
+    "serving_label": "1 bar (60 g)"
+  },
+  {
+    "slug": "milk-whole",
+    "name": "Whole milk",
+    "local_name": "",
+    "aliases": [
+      "susu full cream",
+      "susu sapi",
+      "susu",
+      "whole milk",
+      "milk"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 61,
+    "protein_per_100g": 3.2,
+    "carbs_per_100g": 4.8,
+    "fat_per_100g": 3.3,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "skim-milk",
+    "name": "Skim milk",
+    "local_name": "",
+    "aliases": [
+      "susu skim",
+      "susu rendah lemak",
+      "nonfat milk",
+      "skim milk"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 34,
+    "protein_per_100g": 3.4,
+    "carbs_per_100g": 5.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "greek-yogurt",
+    "name": "Greek yogurt (plain, nonfat)",
+    "local_name": "",
+    "aliases": [
+      "yogurt",
+      "yoghurt",
+      "greek yoghurt",
+      "yogurt yunani"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 59,
+    "protein_per_100g": 10.2,
+    "carbs_per_100g": 3.6,
+    "fat_per_100g": 0.4,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 170,
+    "serving_label": "1 cup (170 g)"
+  },
+  {
+    "slug": "cheddar-cheese",
+    "name": "Cheddar cheese",
+    "local_name": "",
+    "aliases": [
+      "keju",
+      "cheddar",
+      "keju cheddar",
+      "cheese"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 403,
+    "protein_per_100g": 24.9,
+    "carbs_per_100g": 1.3,
+    "fat_per_100g": 33.1,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 20,
+    "serving_label": "1 slice (20 g)"
+  },
+  {
+    "slug": "cottage-cheese",
+    "name": "Cottage cheese (2% fat)",
+    "local_name": "",
+    "aliases": [
+      "cottage cheese",
+      "keju cottage"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 98,
+    "protein_per_100g": 11.1,
+    "carbs_per_100g": 3.4,
+    "fat_per_100g": 4.3,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 113,
+    "serving_label": "1/2 cup (113 g)"
+  },
+  {
+    "slug": "butter",
+    "name": "Butter",
+    "local_name": "",
+    "aliases": [
+      "mentega",
+      "butter",
+      "unsalted butter"
+    ],
+    "category": "dairy",
+    "kcal_per_100g": 717,
+    "protein_per_100g": 0.9,
+    "carbs_per_100g": 0.1,
+    "fat_per_100g": 81.1,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 10,
+    "serving_label": "1 pat (10 g)"
+  },
+  {
+    "slug": "ice-cream",
+    "name": "Vanilla ice cream",
+    "local_name": "",
+    "aliases": [
+      "es krim",
+      "ice cream",
+      "es krim vanila"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 207,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 23.6,
+    "fat_per_100g": 11.0,
+    "fiber_per_100g": 0.7,
+    "default_serving_g": 70,
+    "serving_label": "1 scoop (70 g)"
+  },
+  {
+    "slug": "spinach-raw",
+    "name": "Spinach (raw)",
+    "local_name": "",
+    "aliases": [
+      "bayam",
+      "spinach",
+      "baby spinach"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 23,
+    "protein_per_100g": 2.9,
+    "carbs_per_100g": 3.6,
+    "fat_per_100g": 0.4,
+    "fiber_per_100g": 2.2,
+    "default_serving_g": 30,
+    "serving_label": "1 cup (30 g)"
+  },
+  {
+    "slug": "green-salad",
+    "name": "Green salad (no dressing)",
+    "local_name": "",
+    "aliases": [
+      "salad",
+      "salad sayur",
+      "garden salad",
+      "lettuce"
+    ],
+    "category": "vegetable",
+    "kcal_per_100g": 20,
+    "protein_per_100g": 1.3,
+    "carbs_per_100g": 3.3,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 1.8,
+    "default_serving_g": 100,
+    "serving_label": "1 bowl (100 g)"
+  },
+  {
+    "slug": "olive-oil",
+    "name": "Olive oil",
+    "local_name": "",
+    "aliases": [
+      "minyak zaitun",
+      "olive oil",
+      "extra virgin olive oil"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 884,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 0.0,
+    "fat_per_100g": 100.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 14,
+    "serving_label": "1 tbsp (14 g)"
+  },
+  {
+    "slug": "honey",
+    "name": "Honey",
+    "local_name": "",
+    "aliases": [
+      "madu",
+      "honey"
+    ],
+    "category": "condiment",
+    "kcal_per_100g": 304,
+    "protein_per_100g": 0.3,
+    "carbs_per_100g": 82.4,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.2,
+    "default_serving_g": 21,
+    "serving_label": "1 tbsp (21 g)"
+  },
+  {
+    "slug": "mayonnaise",
+    "name": "Mayonnaise",
+    "local_name": "",
+    "aliases": [
+      "mayo",
+      "mayones",
+      "mayonaise"
+    ],
+    "category": "sauce",
+    "kcal_per_100g": 680,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 0.6,
+    "fat_per_100g": 75.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 14,
+    "serving_label": "1 tbsp (14 g)"
+  },
+  {
+    "slug": "ketchup",
+    "name": "Tomato ketchup",
+    "local_name": "",
+    "aliases": [
+      "saus tomat",
+      "ketchup",
+      "catsup"
+    ],
+    "category": "sauce",
+    "kcal_per_100g": 101,
+    "protein_per_100g": 1.0,
+    "carbs_per_100g": 27.0,
+    "fat_per_100g": 0.1,
+    "fiber_per_100g": 0.3,
+    "default_serving_g": 15,
+    "serving_label": "1 tbsp (15 g)"
+  },
+  {
+    "slug": "spaghetti-bolognese",
+    "name": "Spaghetti bolognese",
+    "local_name": "",
+    "aliases": [
+      "spaghetti",
+      "bolognese",
+      "spageti",
+      "pasta bolognese"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 134,
+    "protein_per_100g": 7.0,
+    "carbs_per_100g": 17.0,
+    "fat_per_100g": 4.2,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 350,
+    "serving_label": "1 plate (350 g)"
+  },
+  {
+    "slug": "pizza",
+    "name": "Cheese pizza",
+    "local_name": "",
+    "aliases": [
+      "pizza",
+      "piza",
+      "pizza keju",
+      "pepperoni pizza"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 266,
+    "protein_per_100g": 11.4,
+    "carbs_per_100g": 33.0,
+    "fat_per_100g": 10.0,
+    "fiber_per_100g": 2.3,
+    "default_serving_g": 107,
+    "serving_label": "1 slice (107 g)"
+  },
+  {
+    "slug": "hamburger",
+    "name": "Hamburger",
+    "local_name": "",
+    "aliases": [
+      "burger",
+      "beef burger",
+      "cheeseburger",
+      "burger daging"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 250,
+    "protein_per_100g": 13.0,
+    "carbs_per_100g": 29.0,
+    "fat_per_100g": 9.5,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 110,
+    "serving_label": "1 burger (110 g)"
+  },
+  {
+    "slug": "french-fries",
+    "name": "French fries",
+    "local_name": "",
+    "aliases": [
+      "kentang goreng",
+      "fries",
+      "french fries",
+      "chips"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 312,
+    "protein_per_100g": 3.4,
+    "carbs_per_100g": 41.0,
+    "fat_per_100g": 15.0,
+    "fiber_per_100g": 3.8,
+    "default_serving_g": 117,
+    "serving_label": "1 medium (117 g)"
+  },
+  {
+    "slug": "fried-chicken-fast-food",
+    "name": "Fast-food fried chicken (breaded)",
+    "local_name": "",
+    "aliases": [
+      "ayam goreng tepung",
+      "ayam crispy",
+      "kfc",
+      "fried chicken",
+      "ayam goreng krispi"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 290,
+    "protein_per_100g": 21.0,
+    "carbs_per_100g": 10.0,
+    "fat_per_100g": 18.5,
+    "fiber_per_100g": 0.5,
+    "default_serving_g": 120,
+    "serving_label": "1 piece, edible part (120 g)"
+  },
+  {
+    "slug": "chicken-nuggets",
+    "name": "Chicken nuggets",
+    "local_name": "",
+    "aliases": [
+      "nugget",
+      "nugget ayam",
+      "chicken nuggets"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 296,
+    "protein_per_100g": 15.0,
+    "carbs_per_100g": 16.0,
+    "fat_per_100g": 19.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 96,
+    "serving_label": "6 pieces (96 g)"
+  },
+  {
+    "slug": "hot-dog",
+    "name": "Hot dog in bun",
+    "local_name": "",
+    "aliases": [
+      "hotdog",
+      "sosis roti",
+      "hot dog"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 290,
+    "protein_per_100g": 10.5,
+    "carbs_per_100g": 24.0,
+    "fat_per_100g": 17.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 100,
+    "serving_label": "1 hot dog (100 g)"
+  },
+  {
+    "slug": "kebab",
+    "name": "Doner kebab wrap",
+    "local_name": "",
+    "aliases": [
+      "kebab",
+      "kebab turki",
+      "doner",
+      "shawarma",
+      "kebab baba rafi"
+    ],
+    "category": "fast_food",
+    "kcal_per_100g": 214,
+    "protein_per_100g": 11.0,
+    "carbs_per_100g": 20.0,
+    "fat_per_100g": 10.0,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 250,
+    "serving_label": "1 wrap (250 g)"
+  },
+  {
+    "slug": "sushi-roll",
+    "name": "Sushi roll (California roll)",
+    "local_name": "",
+    "aliases": [
+      "sushi",
+      "california roll",
+      "maki",
+      "sushi roll"
+    ],
+    "category": "rice_dish",
+    "kcal_per_100g": 145,
+    "protein_per_100g": 3.5,
+    "carbs_per_100g": 26.0,
+    "fat_per_100g": 3.0,
+    "fiber_per_100g": 1.0,
+    "default_serving_g": 180,
+    "serving_label": "8 pieces (180 g)"
+  },
+  {
+    "slug": "ramen",
+    "name": "Ramen (tonkotsu, with noodles)",
+    "local_name": "",
+    "aliases": [
+      "ramen",
+      "ramen jepang",
+      "tonkotsu",
+      "shoyu ramen"
+    ],
+    "category": "noodle",
+    "kcal_per_100g": 95,
+    "protein_per_100g": 4.5,
+    "carbs_per_100g": 11.0,
+    "fat_per_100g": 3.7,
+    "fiber_per_100g": 0.6,
+    "default_serving_g": 500,
+    "serving_label": "1 bowl (500 g)"
+  },
+  {
+    "slug": "donut",
+    "name": "Glazed donut",
+    "local_name": "",
+    "aliases": [
+      "donat",
+      "doughnut",
+      "donut",
+      "donat gula"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 421,
+    "protein_per_100g": 4.9,
+    "carbs_per_100g": 49.0,
+    "fat_per_100g": 23.0,
+    "fiber_per_100g": 1.5,
+    "default_serving_g": 60,
+    "serving_label": "1 donut (60 g)"
+  },
+  {
+    "slug": "chocolate-bar",
+    "name": "Milk chocolate bar",
+    "local_name": "",
+    "aliases": [
+      "coklat",
+      "cokelat",
+      "chocolate",
+      "milk chocolate"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 535,
+    "protein_per_100g": 7.7,
+    "carbs_per_100g": 59.4,
+    "fat_per_100g": 29.7,
+    "fiber_per_100g": 3.4,
+    "default_serving_g": 40,
+    "serving_label": "1 bar (40 g)"
+  },
+  {
+    "slug": "dark-chocolate",
+    "name": "Dark chocolate (70-85%)",
+    "local_name": "",
+    "aliases": [
+      "dark chocolate",
+      "coklat hitam",
+      "cokelat pekat"
+    ],
+    "category": "dessert",
+    "kcal_per_100g": 598,
+    "protein_per_100g": 7.8,
+    "carbs_per_100g": 45.9,
+    "fat_per_100g": 42.6,
+    "fiber_per_100g": 10.9,
+    "default_serving_g": 20,
+    "serving_label": "2 squares (20 g)"
+  },
+  {
+    "slug": "cola",
+    "name": "Cola soft drink",
+    "local_name": "",
+    "aliases": [
+      "coca cola",
+      "coke",
+      "soda",
+      "minuman bersoda",
+      "pepsi"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 42,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 10.6,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 330,
+    "serving_label": "1 can (330 ml)"
+  },
+  {
+    "slug": "orange-juice",
+    "name": "Orange juice (100%)",
+    "local_name": "",
+    "aliases": [
+      "jus jeruk",
+      "orange juice",
+      "oj"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 45,
+    "protein_per_100g": 0.7,
+    "carbs_per_100g": 10.4,
+    "fat_per_100g": 0.2,
+    "fiber_per_100g": 0.2,
+    "default_serving_g": 250,
+    "serving_label": "1 glass (250 ml)"
+  },
+  {
+    "slug": "latte",
+    "name": "Caffe latte (whole milk)",
+    "local_name": "",
+    "aliases": [
+      "latte",
+      "cafe latte",
+      "caffe latte",
+      "kopi latte"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 54,
+    "protein_per_100g": 2.9,
+    "carbs_per_100g": 4.4,
+    "fat_per_100g": 2.8,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 350,
+    "serving_label": "1 grande cup (350 ml)"
+  },
+  {
+    "slug": "cappuccino",
+    "name": "Cappuccino (whole milk)",
+    "local_name": "",
+    "aliases": [
+      "cappuccino",
+      "kapucino",
+      "capucino"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 40,
+    "protein_per_100g": 2.2,
+    "carbs_per_100g": 3.4,
+    "fat_per_100g": 2.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 cup (250 ml)"
+  },
+  {
+    "slug": "bubble-tea",
+    "name": "Brown sugar boba milk tea",
+    "local_name": "",
+    "aliases": [
+      "boba",
+      "bubble tea",
+      "boba milk tea",
+      "brown sugar boba",
+      "es boba"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 85,
+    "protein_per_100g": 1.2,
+    "carbs_per_100g": 15.5,
+    "fat_per_100g": 2.2,
+    "fiber_per_100g": 0.2,
+    "default_serving_g": 500,
+    "serving_label": "1 cup (500 ml)"
+  },
+  {
+    "slug": "energy-drink",
+    "name": "Energy drink",
+    "local_name": "",
+    "aliases": [
+      "minuman energi",
+      "energy drink",
+      "red bull",
+      "kratingdaeng"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 45,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 11.0,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 250,
+    "serving_label": "1 can (250 ml)"
+  },
+  {
+    "slug": "sports-drink",
+    "name": "Isotonic sports drink",
+    "local_name": "",
+    "aliases": [
+      "minuman isotonik",
+      "pocari",
+      "isotonic",
+      "sports drink"
+    ],
+    "category": "beverage",
+    "kcal_per_100g": 26,
+    "protein_per_100g": 0.0,
+    "carbs_per_100g": 6.4,
+    "fat_per_100g": 0.0,
+    "fiber_per_100g": 0.0,
+    "default_serving_g": 500,
+    "serving_label": "1 bottle (500 ml)"
+  }
+]

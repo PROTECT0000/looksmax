@@ -1,0 +1,7 @@
+Your previous reply could not be used: {{.Error}}
+
+Reply again with ONLY a single JSON object that validates against the JSON Schema{{if .SchemaName}} "{{.SchemaName}}"{{end}} below. Keep the same content and intent as before, fix only what the error describes, do not add fields the schema does not allow, and do not wrap the JSON in Markdown code fences or add any prose.
+
+<json_schema>
+{{.Schema}}
+</json_schema>

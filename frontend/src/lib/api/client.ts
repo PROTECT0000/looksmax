@@ -34,7 +34,10 @@ export async function refreshSession(): Promise<TokenResponse | null> {
 	if (!refreshing) {
 		refreshing = (async () => {
 			try {
-				const res = await fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' });
+				const res =
+					import.meta.env.VITE_MOCK === '1'
+						? await (await import('./mock.js')).mockFetch('/auth/refresh', 'POST', undefined)
+						: await fetch('/api/auth/refresh', { method: 'POST', credentials: 'include' });
 				if (!res.ok) {
 					accessToken = null;
 					listeners.forEach((l) => l(null));
@@ -64,6 +67,12 @@ async function raw(path: string, opts: Opts = {}, retry = true): Promise<Respons
 		body = JSON.stringify(opts.body);
 	}
 	if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`);
+	if (import.meta.env.VITE_MOCK === '1') {
+		// Dev-only mock backend (see mock.ts). Statically false in production builds, so it is tree-shaken.
+		const { mockFetch } = await import('./mock.js');
+		const q = opts.query ? `?${new URLSearchParams(Object.entries(opts.query).filter(([, v]) => v !== undefined).map(([k, v]) => [k, String(v)]))}` : '';
+		return mockFetch(`${path}${q}`, opts.method ?? 'GET', opts.body);
+	}
 	let url = path.startsWith('/api') ? path : `/api${path}`;
 	if (opts.query) {
 		const q = new URLSearchParams();

@@ -1,0 +1,76 @@
+# Alert rules. There is no Alertmanager in dev: alerts are visible at http://localhost:9091/alerts.
+groups:
+  - name: looksmax-api
+    rules:
+      - alert: APIHighErrorRate
+        expr: looksmax:http_error_ratio:rate5m > 0.05 and looksmax:http_requests_total:rate5m > 0.05
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "API 5xx ratio above 5%"
+          description: "{{ $value | humanizePercentage }} of API requests failed over the last 5 minutes."
+
+      - alert: APIHighLatencyP95
+        expr: looksmax:http_latency_all:p95_5m > 2
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "API p95 latency above 2s"
+          description: "p95 latency is {{ $value | humanizeDuration }} (SSE streaming routes excluded); see per-route panels on Backend Overview."
+
+      - alert: ProcessMemoryHigh
+        expr: |
+          max by (instance) (process_resident_memory_bytes{job="looksmax-api"})
+            / on() group_left() looksmax:api_memory_limit_bytes > 0.85
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "API resident memory above 85% of its budget"
+          description: "RSS is {{ $value | humanizePercentage }} of looksmax:api_memory_limit_bytes (see rules/recording.yml)."
+
+  - name: looksmax-ai
+    rules:
+      - alert: LLMHighErrorRate
+        expr: looksmax:llm_error_ratio:rate5m > 0.10 and sum(rate(looksmax_llm_requests_total[5m])) > 0.01
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "LLM error ratio above 10%"
+          description: "{{ $value | humanizePercentage }} of LLM calls are failing."
+
+  - name: looksmax-jobs
+    rules:
+      - alert: JobQueueBacklog
+        expr: looksmax:jobs_queued > 100
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Job queue backlog above 100"
+          description: "{{ $value }} jobs have been queued for 10 minutes; workers may be stuck or under-provisioned."
+
+  - name: looksmax-infra
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Scrape target {{ $labels.job }} is down"
+          description: "{{ $labels.instance }} ({{ $labels.job }}) has been unreachable for 2 minutes."
+
+      - alert: ContainerMemoryHigh
+        expr: |
+          (container_memory_working_set_bytes{name!=""} / (container_spec_memory_limit_bytes{name!=""} > 0)) > 0.85
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Container {{ $labels.name }} above 85% of its memory limit"
+          description: "Working set is {{ $value | humanizePercentage }} of the container memory limit."
+
+      - alert: HostMemoryHigh
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 0.9
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "Host memory usage above 90%"
+          description: "Host (Docker VM on macOS) memory usage is {{ $value | humanizePercentage }}."

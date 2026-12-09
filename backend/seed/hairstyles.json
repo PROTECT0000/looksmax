@@ -1,0 +1,1512 @@
+[
+  {
+    "slug": "buzz-cut",
+    "name": "Buzz Cut",
+    "description": "An even all-over clipper cut that shows off the head shape and jawline. It reads clean and masculine and costs almost nothing to maintain. Works especially well when hair is thinning because there is no contrast between dense and sparse areas.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "diamond",
+      "oblong"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "buzz"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Even clipper cut all over at one length.",
+      "top": "Clipper #2 (6 mm) all over, cut against the grain.",
+      "sides": "Same #2 as the top, no blending needed.",
+      "back": "Same #2, keep the natural nape shape.",
+      "fade": "None — single length all over.",
+      "clipper_guard": "#2 (6 mm) all over; go #1 (3 mm) for a sharper look or #3 (10 mm) for softer coverage.",
+      "finish": "Square the neckline lightly, clean around the ears with trimmers, line up the temples without pushing the hairline back.",
+      "ask_for": "\"Number 2 all over, natural tapered neckline, clean up around the ears, don't push my hairline back.\""
+    },
+    "styling": "No product needed. Optionally a pea-sized amount of matte moisturizer or SPF on the scalp to reduce shine.",
+    "tags": [
+      "classic",
+      "low_maintenance",
+      "thinning_friendly",
+      "receding_friendly",
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "buzz-cut-skin-fade",
+    "name": "Buzz Cut with Skin Fade",
+    "description": "A short buzzed top blended down to bare skin on the sides and back. The fade adds sharpness and makes the head look leaner, while the uniform top hides thinning. Great for a disciplined, athletic look.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "diamond",
+      "oblong",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "buzz"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Short buzzed top faded down to skin on the sides.",
+      "top": "Clipper #2 or #3 on top, cut against the grain.",
+      "sides": "Mid skin fade: foil shaver at the bottom, #0.5 then #1 up to the parietal ridge, blend into the top.",
+      "back": "Match the side fade height around the back, skin at the nape.",
+      "fade": "Mid skin fade, starting about 2 cm above the ear.",
+      "clipper_guard": "#3 (10 mm) top, #1 (3 mm) mid, #0.5 (1.5 mm) and foil shaver at the bottom.",
+      "finish": "Crisp line-up at the temples and around the ears; rounded or natural neckline.",
+      "ask_for": "\"Number 3 on top with a mid skin fade blended up to the top, natural neckline, don't push the hairline back.\""
+    },
+    "styling": "Nothing needed. A light matte moisturizer keeps the scalp from looking shiny. Refresh the fade every 2–3 weeks.",
+    "tags": [
+      "fade",
+      "low_maintenance",
+      "thinning_friendly",
+      "receding_friendly",
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "crew-cut",
+    "name": "Crew Cut",
+    "description": "A timeless short cut with a slightly longer top that tapers down the sides and back. It looks tidy in any setting and suits almost every face shape. Easy to style in under a minute.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "round",
+      "diamond",
+      "oblong",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Short tapered cut, top slightly longer at the front.",
+      "top": "Scissor-over-comb or clipper #4 (13 mm), leaving the front 3–4 cm and tapering to 2 cm at the crown.",
+      "sides": "Clipper #2 (6 mm) on the sides, tapered to #1 at the bottom.",
+      "back": "Taper the back from #2 to #1 at the nape.",
+      "fade": "Classic low taper — no skin.",
+      "clipper_guard": "#4 on top, #2 sides, #1 at the edges.",
+      "finish": "Natural tapered neckline, clean around the ears, light texture at the front.",
+      "ask_for": "\"Classic crew cut: about 3–4 cm on the front, shorter towards the crown, number 2 sides tapered down, tapered neckline.\""
+    },
+    "styling": "Rub a small amount of matte clay or cream between your palms and push the front up and slightly to the side with your fingers.",
+    "tags": [
+      "classic",
+      "professional",
+      "low_maintenance",
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "crew-cut-thinning",
+    "name": "Short Crew Cut (Thinning-Friendly)",
+    "description": "A tighter version of the crew cut designed to minimize contrast between thin and dense areas. Keeping the top short and textured makes thinning at the crown or temples far less visible. Clean and confident without trying to hide anything.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "round",
+      "diamond",
+      "oblong"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "buzz"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Very short textured crew cut that reduces scalp contrast.",
+      "top": "Clipper #3–#4 (10–13 mm) on top, point-cut the front so it sits forward slightly.",
+      "sides": "Clipper #1.5 (4.5 mm) on the sides blended into the top with no visible line.",
+      "back": "Taper #1.5 to #1 at the nape.",
+      "fade": "Low taper, no skin, to keep the sides close in density to the top.",
+      "clipper_guard": "#4 top, #1.5 sides, #1 nape.",
+      "finish": "Leave the temples natural, don't line them up; soft rounded neckline.",
+      "ask_for": "\"Short crew cut for thinning hair: number 3 or 4 on top with texture, number 1.5 on the sides, low taper, don't line up my temples.\""
+    },
+    "styling": "Use a matte, fiber-free clay or texture powder, push hair forward and up slightly. Avoid shiny products, which make the scalp more visible.",
+    "tags": [
+      "classic",
+      "low_maintenance",
+      "thinning_friendly",
+      "receding_friendly",
+      "professional"
+    ]
+  },
+  {
+    "slug": "french-crop",
+    "name": "French Crop",
+    "description": "A short top pushed forward into a blunt or textured fringe with short faded sides. The forward fringe covers a receding hairline and adds strong horizontal lines. One of the most popular low-maintenance modern cuts.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "diamond",
+      "heart",
+      "square"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Short textured top brushed forward to a fringe, faded sides.",
+      "top": "Leave 3–5 cm on top, point-cut for texture, blunt or slightly choppy fringe at mid-forehead.",
+      "sides": "High or mid fade from #0.5 to #2 up to the parietal ridge.",
+      "back": "Match the fade around the back, tapered neckline.",
+      "fade": "Mid or high skin fade.",
+      "clipper_guard": "#0.5/#1 bottom, #2 at the ridge; scissor top.",
+      "finish": "Sharp straight fringe line or slightly jagged texture; clean line-up around ears.",
+      "ask_for": "\"French crop: 3–5 cm on top with texture, fringe cut straight across mid-forehead, mid skin fade on the sides.\""
+    },
+    "styling": "Towel-dry, rub matte clay or sea salt spray through, then push everything forward with fingers to create a textured fringe.",
+    "tags": [
+      "textured",
+      "fade",
+      "low_maintenance",
+      "receding_friendly",
+      "thinning_friendly",
+      "asian_hair"
+    ]
+  },
+  {
+    "slug": "textured-crop",
+    "name": "Textured Crop",
+    "description": "A messier, choppier crop with heavy point-cut texture and a short fringe. The movement on top adds perceived thickness, making it a strong choice for fine or slightly thinning hair. Pairs well with a fade and a beard.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "diamond",
+      "square",
+      "heart",
+      "round"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Choppy textured top with a short messy fringe and faded sides.",
+      "top": "Leave 4–6 cm, deep point-cut and texturize with thinning shears for separation, fringe left uneven.",
+      "sides": "Mid or high fade from #0 to #2.",
+      "back": "Fade carried around the back, natural or tapered neckline.",
+      "fade": "Mid skin fade or drop fade.",
+      "clipper_guard": "#0/#0.5 bottom, #1 mid, #2 top of the fade; scissors on top.",
+      "finish": "Remove bulk from the crown so it lies flat; soft, choppy fringe.",
+      "ask_for": "\"Textured crop: 4–6 cm on top, lots of point-cutting for texture, messy fringe, mid skin fade.\""
+    },
+    "styling": "Apply sea salt spray to damp hair, rough-dry with fingers, then work a small amount of matte paste or texture powder through and pinch pieces forward.",
+    "tags": [
+      "textured",
+      "fade",
+      "volume",
+      "thinning_friendly",
+      "receding_friendly",
+      "low_maintenance",
+      "beard_friendly",
+      "asian_hair"
+    ]
+  },
+  {
+    "slug": "ivy-league",
+    "name": "Ivy League",
+    "description": "A longer crew cut with enough length on top to part and sweep to the side. It looks polished in the office yet relaxed on the weekend. Suits men who want a classic, professional look without heavy styling.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Long crew cut with a side part and tapered sides.",
+      "top": "Leave 4–6 cm at the front tapering to 3 cm at the crown, scissor-cut and lightly texturized.",
+      "sides": "Scissor-over-comb or clipper #3 (10 mm) tapered to #2 at the bottom.",
+      "back": "Taper the back #3 to #2, tapered neckline.",
+      "fade": "Classic taper, no skin.",
+      "clipper_guard": "#3 sides, #2 at the edges; scissors on top.",
+      "finish": "Soft part line (no shaved part), clean around the ears.",
+      "ask_for": "\"Ivy League: about 5 cm on the front so I can side-part it, shorter towards the crown, number 3 tapered sides, scissor finish.\""
+    },
+    "styling": "Blow-dry hair to the side with a brush, then apply a light cream or matte pomade and comb a natural side part.",
+    "tags": [
+      "classic",
+      "professional",
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "side-part",
+    "name": "Classic Side Part",
+    "description": "A gentleman's cut with a clear side part, medium-length top and neatly tapered sides. It creates structure and elongates the face. Ideal for formal settings and straight or wavy hair.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Tapered sides with 6–8 cm on top combed to a side part.",
+      "top": "Leave 6–8 cm on top, scissor-cut with layers so it falls to one side.",
+      "sides": "Clipper #2–#3 tapered up into the top; part side slightly shorter.",
+      "back": "Taper #3 to #1 at the nape.",
+      "fade": "Low taper or low fade.",
+      "clipper_guard": "#3 upper sides, #1 bottom; optional hard part with a trimmer.",
+      "finish": "Natural or shaved hard part on the side of the natural crown swirl.",
+      "ask_for": "\"Side part: 6–8 cm on top, number 3 tapered sides with a low fade, part on my natural side, optional hard part.\""
+    },
+    "styling": "Blow-dry hair to the side with a vent brush, then apply a medium-shine pomade and comb into place with a fine-tooth comb.",
+    "tags": [
+      "classic",
+      "professional"
+    ]
+  },
+  {
+    "slug": "comb-over-fade",
+    "name": "Comb Over with Fade",
+    "description": "A side-parted comb over paired with a crisp fade for a modern twist. The fade sharpens the silhouette while the top keeps a polished, business-ready look. Popular with professionals who like contrast.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Side-swept top with a mid fade and optional hard part.",
+      "top": "Leave 6–9 cm, layered so it sweeps across; more length at the front.",
+      "sides": "Mid fade from #0.5 to #2 up to the parietal ridge.",
+      "back": "Carry the fade around the back to the same height.",
+      "fade": "Mid skin fade or mid taper.",
+      "clipper_guard": "#0.5 at the bottom, #1 middle, #2 at the ridge.",
+      "finish": "Hard part shaved in with a trimmer if wanted; line up the temples.",
+      "ask_for": "\"Comb over with a mid skin fade: 6–9 cm on top, hard part on my natural side, clean line-up.\""
+    },
+    "styling": "Blow-dry hair over to the side, then apply pomade (shine) or clay (matte) and comb into place, finishing with fingers for a softer look.",
+    "tags": [
+      "classic",
+      "professional",
+      "fade"
+    ]
+  },
+  {
+    "slug": "quiff",
+    "name": "Quiff",
+    "description": "A voluminous front that is swept up and back with shorter sides. It adds height, which lengthens round or square faces. Requires a few minutes of blow-drying each morning.",
+    "face_shapes": [
+      "round",
+      "square",
+      "oval",
+      "heart",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "high",
+    "barber_instructions": {
+      "summary": "Longer front swept up and back, short sides.",
+      "top": "Leave 7–10 cm at the front, graduating to 4–5 cm at the crown; point-cut to remove weight.",
+      "sides": "Clipper #2 tapered to #1, or a mid fade.",
+      "back": "Taper the back to match the sides.",
+      "fade": "Low or mid fade.",
+      "clipper_guard": "#1–#2 sides; scissors on top.",
+      "finish": "Keep the front heavy enough to hold height; clean neckline.",
+      "ask_for": "\"Quiff: 7–10 cm at the front, shorter towards the crown, number 2 sides with a low fade.\""
+    },
+    "styling": "Apply pre-styler, blow-dry the front up and back using a round brush, then finish with a strong-hold matte clay or pomade.",
+    "tags": [
+      "classic",
+      "volume"
+    ]
+  },
+  {
+    "slug": "textured-quiff",
+    "name": "Textured Quiff",
+    "description": "A messier, more natural take on the quiff with choppy texture instead of a sleek finish. The texture adds volume to fine hair and hides minor irregularities. Feels modern and relaxed.",
+    "face_shapes": [
+      "round",
+      "square",
+      "oval",
+      "heart",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Textured front lifted up with short faded sides.",
+      "top": "Leave 6–8 cm at the front, point-cut and slide-cut for heavy texture.",
+      "sides": "Mid fade, #0.5 to #2.",
+      "back": "Blend fade around the back, tapered neckline.",
+      "fade": "Mid skin fade or taper fade.",
+      "clipper_guard": "#0.5 bottom, #2 top of the fade.",
+      "finish": "Choppy front, debulk the crown.",
+      "ask_for": "\"Textured quiff: 6–8 cm on the front with lots of texture, mid skin fade.\""
+    },
+    "styling": "Spritz sea salt spray, blow-dry upwards with fingers, then work matte paste through and twist small pieces for separation.",
+    "tags": [
+      "textured",
+      "volume",
+      "fade"
+    ]
+  },
+  {
+    "slug": "pompadour",
+    "name": "Pompadour",
+    "description": "A bold retro style with a high, rounded front swept back. It makes a strong statement and adds significant height. Best for thick straight or wavy hair and those willing to style daily.",
+    "face_shapes": [
+      "round",
+      "square",
+      "oval",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "high",
+    "barber_instructions": {
+      "summary": "Long, high front swept back, tight sides.",
+      "top": "Leave 10–13 cm at the front tapering to 6 cm at the crown; keep weight for height.",
+      "sides": "Undercut or high fade, #1–#2.",
+      "back": "Taper the back, keep crown length to blend.",
+      "fade": "High fade or undercut.",
+      "clipper_guard": "#1 or #2 sides; scissors on top.",
+      "finish": "Clean neckline, sharp edges.",
+      "ask_for": "\"Pompadour: 10–13 cm on the front, tapering back, high fade or undercut on the sides.\""
+    },
+    "styling": "Blow-dry the front up and back with a round brush, then apply a high-hold pomade and comb back, shaping the front into a curved roll.",
+    "tags": [
+      "classic",
+      "volume"
+    ]
+  },
+  {
+    "slug": "slick-back",
+    "name": "Slick Back",
+    "description": "Hair combed straight back with a sleek or semi-matte finish. Projects confidence and works in formal settings. Best on straight or slightly wavy hair with a healthy hairline.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Longer top combed straight back, shorter sides.",
+      "top": "Leave 8–12 cm on top with long layers so it lies back without sticking up.",
+      "sides": "Scissor-over-comb or undercut #2, or a low taper.",
+      "back": "Taper the back, leave enough at the crown to cover.",
+      "fade": "Low taper or undercut.",
+      "clipper_guard": "#2–#3 sides if clipped.",
+      "finish": "Clean around ears, natural neckline.",
+      "ask_for": "\"Slick back: 8–12 cm on top layered to lie back, tapered or undercut sides.\""
+    },
+    "styling": "Apply water-based pomade to damp hair and comb straight back; for a modern look use a matte cream and run fingers through instead of a comb.",
+    "tags": [
+      "classic",
+      "professional"
+    ]
+  },
+  {
+    "slug": "undercut",
+    "name": "Undercut",
+    "description": "A disconnected style with very short sides and a much longer top. The strong contrast frames the face and can be styled back, to the side, or messy. Works great for thick hair.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "heart",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Disconnected cut: long top, uniformly short sides.",
+      "top": "Leave 8–12 cm on top, layered for movement.",
+      "sides": "Clipper #1–#2 all the way up to the parietal ridge, no blending into the top.",
+      "back": "Same guard up the back to the occipital bone.",
+      "fade": "No fade by default; ask for a fade inside the undercut if preferred.",
+      "clipper_guard": "#1 or #2 on sides and back.",
+      "finish": "Clean, hard disconnection line; tidy neckline.",
+      "ask_for": "\"Disconnected undercut: number 2 sides and back up to the ridge, 8–12 cm on top, no blending.\""
+    },
+    "styling": "Blow-dry the top back or to the side and use a pomade or cream for control.",
+    "tags": [
+      "undercut",
+      "volume"
+    ]
+  },
+  {
+    "slug": "two-block",
+    "name": "Two Block (Korean)",
+    "description": "A Korean-style cut with short clipped sides hidden under a longer top that drapes over them. It gives a soft, youthful look and suits straight Asian hair especially well. The top can be worn down, parted, or swept.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "heart",
+      "oblong",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Short clipped underside with a longer top that falls over it.",
+      "top": "Leave 8–12 cm on top, layered and thinned so it drapes; fringe to the eyebrows.",
+      "sides": "Clipper #2–#3 (6–10 mm) on the lower sides up to about the temple line, disconnected.",
+      "back": "Same guard on the lower back; top layer covers the line.",
+      "fade": "No fade — disconnected block.",
+      "clipper_guard": "#2 or #3 underneath.",
+      "finish": "Thin out the top with texturizing shears so it doesn't puff; soft fringe.",
+      "ask_for": "\"Korean two block: number 2–3 on the lower sides and back, 8–12 cm on top that falls over the sides, fringe at the brows, thinned out so it lies flat.\""
+    },
+    "styling": "Blow-dry the fringe down and slightly to the side, then apply a light matte wax or styling cream; finish with a light-hold spray.",
+    "tags": [
+      "asian_hair",
+      "undercut",
+      "textured"
+    ]
+  },
+  {
+    "slug": "comma-hair",
+    "name": "Comma Hair",
+    "description": "A K-pop-inspired style where the fringe curls inward like a comma at the front. It softens the face and adds a fashionable touch. Needs daily blow-drying or a curling iron.",
+    "face_shapes": [
+      "oval",
+      "heart",
+      "oblong",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "high",
+    "barber_instructions": {
+      "summary": "Long fringe that curves inward into a comma shape, tapered sides.",
+      "top": "Leave 10–14 cm at the fringe, layered top, fringe cut to below the eyebrows.",
+      "sides": "Scissor-cut sides or two block #3 underneath.",
+      "back": "Layered to the nape, tapered.",
+      "fade": "None — scissor finish or hidden two block.",
+      "clipper_guard": "#3 underneath if two block.",
+      "finish": "Long, softly layered fringe with weight left at the ends to curl.",
+      "ask_for": "\"Comma hair: long fringe past the brows, layered on top, two block sides at number 3.\""
+    },
+    "styling": "Blow-dry the fringe with a round brush curling it inward, or use a 25 mm curling iron, then set with a light wax and hairspray.",
+    "tags": [
+      "asian_hair",
+      "textured"
+    ]
+  },
+  {
+    "slug": "curtain-middle-part",
+    "name": "Curtain Hair (Middle Part)",
+    "description": "A centre-parted fringe that falls to either side of the face like curtains. It looks relaxed and youthful and balances longer face shapes. Suits straight and wavy hair.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "square",
+      "diamond",
+      "triangle"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Centre-parted fringe falling to both sides, scissor-cut all over.",
+      "top": "Leave 10–15 cm at the front, layered to frame the face, longest at the cheekbones.",
+      "sides": "Scissor-cut to 5–7 cm, or a hidden two block #3 underneath.",
+      "back": "Layered to the nape.",
+      "fade": "No fade, or a very low taper at the neckline.",
+      "clipper_guard": "Scissors only; optional #3 underneath.",
+      "finish": "Face-framing layers, soft texture on the ends.",
+      "ask_for": "\"Curtains: middle part, fringe to the cheekbones, layered on top, scissor-cut sides.\""
+    },
+    "styling": "Blow-dry the fringe forward then split it at the centre and push each side out with a round brush; finish with light sea salt spray or cream.",
+    "tags": [
+      "textured",
+      "asian_hair"
+    ]
+  },
+  {
+    "slug": "wolf-cut",
+    "name": "Wolf Cut",
+    "description": "A shaggy hybrid of the mullet and shag with heavy layers on top and length at the back. It has lots of movement and a wild, fashion-forward vibe. Best on wavy or curly hair, or straight hair with texture spray.",
+    "face_shapes": [
+      "oval",
+      "heart",
+      "diamond",
+      "oblong",
+      "square"
+    ],
+    "hair_textures": [
+      "wavy",
+      "curly",
+      "straight"
+    ],
+    "lengths": [
+      "medium",
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Choppy layered shag top with longer length at the back.",
+      "top": "Heavy layers, 8–12 cm, razor- or point-cut for choppy texture; curtain fringe.",
+      "sides": "Layered and tapered, connecting into the back length.",
+      "back": "Keep 12–18 cm at the back, textured.",
+      "fade": "None, or a light taper around the ears.",
+      "clipper_guard": "Scissors and razor only.",
+      "finish": "Choppy ends, lots of internal layering for volume at the crown.",
+      "ask_for": "\"Wolf cut: heavy choppy layers on top, curtain fringe, length left at the back, razor texture.\""
+    },
+    "styling": "Scrunch curl cream or sea salt spray into damp hair and diffuse or air-dry; tousle with fingers.",
+    "tags": [
+      "textured",
+      "volume",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "modern-mullet",
+    "name": "Modern Mullet",
+    "description": "Short at the front and sides with longer length at the back, updated with texture and often a fade. It is bold and trendy without looking dated. Works well with wavy and curly hair.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "diamond",
+      "heart",
+      "square"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Textured top, faded or short sides, longer back.",
+      "top": "Leave 5–8 cm on top, textured fringe.",
+      "sides": "Burst fade or low taper around the ear, #0.5 to #2.",
+      "back": "Leave 8–15 cm at the back, textured ends.",
+      "fade": "Burst fade around the ear.",
+      "clipper_guard": "#0.5 to #2 in the burst.",
+      "finish": "Textured, slightly choppy back; don't make it too blunt.",
+      "ask_for": "\"Modern mullet: burst fade around the ears, textured top and fringe, keep the back long with texture.\""
+    },
+    "styling": "Use sea salt spray or curl cream, rough-dry or diffuse, then a little matte paste to separate the top.",
+    "tags": [
+      "textured",
+      "fade",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "taper-fade-curls",
+    "name": "Curly Top with Taper Fade",
+    "description": "Natural curls kept on top with a clean taper fade on the sides and back. It showcases curl definition while keeping the silhouette tidy. Easy to maintain with the right products.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "diamond",
+      "heart",
+      "oblong"
+    ],
+    "hair_textures": [
+      "curly",
+      "coily",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Defined curls on top with a tapered fade.",
+      "top": "Leave 5–10 cm of curls, shape dry so curls stack evenly; remove bulk from the sides of the top.",
+      "sides": "Low or mid taper from #0.5 to #2.",
+      "back": "Taper the neckline down to skin.",
+      "fade": "Low or mid taper fade.",
+      "clipper_guard": "#0.5 bottom, #1 mid, #2 top of taper.",
+      "finish": "Shape curls dry, line up temples and neckline.",
+      "ask_for": "\"Keep my curls 5–10 cm on top shaped dry, low taper fade on the sides and back, clean line-up.\""
+    },
+    "styling": "Apply leave-in conditioner and curl cream to soaking wet hair, scrunch, then diffuse or air-dry without touching.",
+    "tags": [
+      "curly_friendly",
+      "fade",
+      "textured",
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "high-top",
+    "name": "High Top Fade",
+    "description": "A tall, flat-topped shape built from coily hair with tight faded sides. Iconic and expressive, it adds significant height. Requires regular shaping by a skilled barber.",
+    "face_shapes": [
+      "round",
+      "oval",
+      "square",
+      "diamond"
+    ],
+    "hair_textures": [
+      "coily",
+      "curly"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "high",
+    "barber_instructions": {
+      "summary": "Tall flat-top shape with a high fade.",
+      "top": "Pick out hair and shape a 7–12 cm block with a flat top using clippers over a comb.",
+      "sides": "High fade from skin to #1.",
+      "back": "High fade matching the sides.",
+      "fade": "High skin fade.",
+      "clipper_guard": "Shaver/#0 bottom, #0.5, #1 at the top of the fade.",
+      "finish": "Crisp edges on the block; sharp line-up.",
+      "ask_for": "\"High top: pick it out and shape it square and flat at about 10 cm, high skin fade, sharp line-up.\""
+    },
+    "styling": "Moisturize with a leave-in, pick out with an afro comb, then pat into shape and lightly spritz with holding spray.",
+    "tags": [
+      "volume",
+      "fade",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "afro-taper",
+    "name": "Afro with Taper",
+    "description": "A rounded natural afro kept full on top with a neat taper at the temples and neckline. It celebrates natural texture while staying sharp. Medium maintenance with a moisture routine.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "heart",
+      "diamond",
+      "square"
+    ],
+    "hair_textures": [
+      "coily",
+      "curly"
+    ],
+    "lengths": [
+      "medium",
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Rounded afro with tapered temples and neckline.",
+      "top": "Pick out and shape into a round or slightly oval silhouette, 6–15 cm.",
+      "sides": "Temple taper only, #0.5 to #2, leave the rest of the side full.",
+      "back": "Neckline taper to skin.",
+      "fade": "Temple and neckline taper.",
+      "clipper_guard": "#0.5–#2 in the taper.",
+      "finish": "Even round shape, crisp line-up.",
+      "ask_for": "\"Shape my afro round, temple taper and neckline taper, sharp line-up.\""
+    },
+    "styling": "Spray with water, apply leave-in and a light oil, then pick out from the roots and pat into a round shape.",
+    "tags": [
+      "curly_friendly",
+      "volume"
+    ]
+  },
+  {
+    "slug": "twists",
+    "name": "Two-Strand Twists",
+    "description": "Hair sectioned and twisted into rope-like strands, often with a taper on the sides. It protects coily hair, reduces daily styling, and looks bold. Retwist every 2–4 weeks.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "heart",
+      "diamond",
+      "square"
+    ],
+    "hair_textures": [
+      "coily",
+      "curly"
+    ],
+    "lengths": [
+      "medium",
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Two-strand twists on top with tapered sides.",
+      "top": "Leave at least 5–8 cm; section into 2–3 cm squares and twist.",
+      "sides": "Low or mid taper #0.5 to #2.",
+      "back": "Taper the nape.",
+      "fade": "Low or mid taper.",
+      "clipper_guard": "#0.5–#2.",
+      "finish": "Even sections; crisp line-up.",
+      "ask_for": "\"Two-strand twists on top, small even parts, low taper on the sides, line-up.\""
+    },
+    "styling": "Twist on damp, moisturized hair with twisting cream; sleep in a durag or satin bonnet and refresh with a light oil.",
+    "tags": [
+      "curly_friendly",
+      "textured",
+      "low_maintenance"
+    ]
+  },
+  {
+    "slug": "caesar-cut",
+    "name": "Caesar Cut",
+    "description": "A short cut with a straight, horizontal fringe brushed forward. The fringe hides a receding hairline and makes it a classic choice for thinning hair. Very easy to maintain.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "short",
+      "buzz"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Short even top brushed forward to a straight fringe.",
+      "top": "Clipper #3–#4 or 2–4 cm scissor-cut, fringe cut straight across the forehead.",
+      "sides": "Clipper #2 or a low fade.",
+      "back": "#2 tapered to #1.",
+      "fade": "Low taper or optional skin fade.",
+      "clipper_guard": "#3–#4 top, #2 sides.",
+      "finish": "Blunt horizontal fringe, rounded neckline.",
+      "ask_for": "\"Caesar: 2–4 cm on top brushed forward, straight fringe, number 2 sides with a low fade.\""
+    },
+    "styling": "Brush forward while damp; a little matte cream adds texture. For coily hair, use a soft brush and a light pomade.",
+    "tags": [
+      "classic",
+      "low_maintenance",
+      "thinning_friendly",
+      "receding_friendly"
+    ]
+  },
+  {
+    "slug": "messy-fringe",
+    "name": "Messy Fringe",
+    "description": "A textured forward fringe with short sides that looks effortlessly undone. It softens the forehead and hides a high or receding hairline. Popular with straight Asian hair.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "heart",
+      "diamond",
+      "square"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Textured top with a messy forward fringe and short sides.",
+      "top": "Leave 6–9 cm, point-cut and slide-cut; fringe to the eyebrows with uneven texture.",
+      "sides": "Low fade or #2 taper.",
+      "back": "Tapered neckline.",
+      "fade": "Low fade or taper.",
+      "clipper_guard": "#1–#2 on sides.",
+      "finish": "Choppy fringe, debulked crown.",
+      "ask_for": "\"Messy textured fringe: 6–9 cm on top, fringe to the brows, choppy, low fade on the sides.\""
+    },
+    "styling": "Apply sea salt spray, blow-dry forward with fingers, then pinch a matte paste through the fringe.",
+    "tags": [
+      "textured",
+      "asian_hair",
+      "receding_friendly",
+      "low_maintenance"
+    ]
+  },
+  {
+    "slug": "long-layered-men",
+    "name": "Long Layered (Men)",
+    "description": "Shoulder-adjacent length with layers that remove weight and add movement. It works for men growing their hair out and suits wavy or straight hair. Needs good hair care to keep ends healthy.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Long hair with internal layers for movement.",
+      "top": "Leave 15–25 cm, long layers starting at the cheekbones.",
+      "sides": "Layered to blend into the length.",
+      "back": "Leave length, trim ends 1–2 cm.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Remove bulk with internal layering; dust split ends.",
+      "ask_for": "\"Long layers: keep the length, trim 1–2 cm off the ends, add internal layers starting around the cheekbones.\""
+    },
+    "styling": "Apply leave-in conditioner and a light cream to damp hair; air-dry or rough-dry tucked behind the ears.",
+    "tags": [
+      "textured",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "man-bun",
+    "name": "Man Bun",
+    "description": "Long hair tied back into a bun at the crown or back of the head. Practical for the gym and keeps hair out of the face. Can be paired with an undercut for a sharper look.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Long enough top to tie back into a bun.",
+      "top": "Keep at least 15–20 cm on top so it reaches the crown.",
+      "sides": "Leave long, or undercut #2 for a top-knot variation.",
+      "back": "Leave length or match the undercut.",
+      "fade": "None, or an undercut.",
+      "clipper_guard": "#2 if undercut.",
+      "finish": "Trim ends only; keep weight.",
+      "ask_for": "\"Keep my length for a bun, trim the ends only; optional number 2 undercut on the sides and back.\""
+    },
+    "styling": "Brush back, tie with a no-crease hair tie, loop into a bun. Use a light cream to smooth flyaways.",
+    "tags": [
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "shoulder-length-flow",
+    "name": "Shoulder-Length Flow",
+    "description": "Hair grown to shoulder length with soft layers that move freely. It is relaxed and confident and works well with a beard. Needs patience to grow and regular trims.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "square",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Shoulder-length hair with soft long layers.",
+      "top": "Leave 20–30 cm, long layers.",
+      "sides": "Layered to blend into the length.",
+      "back": "Leave length, square off the ends lightly.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Light dusting of ends.",
+      "ask_for": "\"Shoulder-length layered: trim the ends lightly, keep it even, add long layers.\""
+    },
+    "styling": "Use conditioner and leave-in, air-dry, and finish with a little sea salt spray or light oil.",
+    "tags": [
+      "beard_friendly",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "bro-flow",
+    "name": "Bro Flow",
+    "description": "Medium-length hair swept back so it flows behind the ears. Classic sporty look associated with hockey and lacrosse culture. Works with straight or wavy hair.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium",
+      "long"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Medium-length hair pushed back to flow past the ears.",
+      "top": "Leave 10–15 cm, long layers to encourage flow.",
+      "sides": "Long enough to tuck behind the ears.",
+      "back": "Leave to the collar or slightly below.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Remove bulk so it flips at the back.",
+      "ask_for": "\"Bro flow: keep it long enough to push back behind my ears, layered to flip at the collar.\""
+    },
+    "styling": "Air-dry pushed back, then use a light cream or sea salt spray to keep it back.",
+    "tags": [
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "faux-hawk",
+    "name": "Faux Hawk",
+    "description": "A strip of longer hair down the centre of the head with shorter sides, styled upwards. Edgier than a quiff but still wearable. Adds height to rounder faces.",
+    "face_shapes": [
+      "round",
+      "oval",
+      "square",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Longer centre strip styled up, short sides.",
+      "top": "Leave 5–8 cm through the centre strip, shorter towards the back.",
+      "sides": "Mid fade #0.5 to #2 or tapered #2.",
+      "back": "Taper the back, strip narrowing towards the crown.",
+      "fade": "Mid fade.",
+      "clipper_guard": "#0.5 to #2.",
+      "finish": "Point-cut for texture.",
+      "ask_for": "\"Faux hawk: 5–8 cm through the centre, mid fade sides, textured.\""
+    },
+    "styling": "Use strong-hold clay, push the sides towards the centre and pinch up to a peak.",
+    "tags": [
+      "textured",
+      "volume",
+      "fade"
+    ]
+  },
+  {
+    "slug": "burst-fade",
+    "name": "Burst Fade",
+    "description": "A semicircular fade that curves around the ear and leaves length at the neckline. It pairs well with mohawks, mullets, and curly tops. Eye-catching and modern.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "diamond",
+      "heart"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Curved fade bursting around the ear, length kept at the back.",
+      "top": "Leave 5–10 cm depending on style.",
+      "sides": "Fade from skin above the ear in a semicircle up to #2.",
+      "back": "Leave length at the nape; do not fade the whole back.",
+      "fade": "Burst fade.",
+      "clipper_guard": "Shaver/#0, #0.5, #1, #2.",
+      "finish": "Sharp line-up around the ear.",
+      "ask_for": "\"Burst fade around the ears, keep length at the back of the neck, texture on top.\""
+    },
+    "styling": "Texture spray or curl cream on top; keep the fade clean every 2–3 weeks.",
+    "tags": [
+      "fade",
+      "curly_friendly",
+      "textured"
+    ]
+  },
+  {
+    "slug": "drop-fade",
+    "name": "Drop Fade",
+    "description": "A fade that dips down behind the ear to follow the head shape. It gives a contoured, flowing silhouette that looks clean from every angle. Works with most tops.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "heart",
+      "diamond",
+      "oblong"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "short",
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Fade that drops lower behind the ear towards the nape.",
+      "top": "Leave any length; commonly 4–8 cm textured.",
+      "sides": "Fade from skin to #2, arcing down behind the ear.",
+      "back": "Low at the nape, following the occipital curve.",
+      "fade": "Drop fade.",
+      "clipper_guard": "Shaver/#0, #0.5, #1, #2.",
+      "finish": "Crisp contour around ears; rounded neckline.",
+      "ask_for": "\"Drop fade that dips behind the ear, starting from skin, blend into a textured top.\""
+    },
+    "styling": "Style the top with matte paste or curl cream; keep fade clean every 2–3 weeks.",
+    "tags": [
+      "fade",
+      "textured",
+      "beard_friendly"
+    ]
+  },
+  {
+    "slug": "flat-top",
+    "name": "Flat Top",
+    "description": "A retro short cut with a flat, level top and tight sides. Strong geometric lines create a bold, military-inspired look. Suits thick straight or coily hair.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "oblong",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "coily",
+      "curly"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "high",
+    "barber_instructions": {
+      "summary": "Flat level top with tight sides.",
+      "top": "Cut flat with clippers over comb, 2–5 cm, level from front to back.",
+      "sides": "Clipper #0.5–#1 high taper.",
+      "back": "High taper.",
+      "fade": "High taper or skin fade.",
+      "clipper_guard": "#0.5–#1 sides.",
+      "finish": "Square corners, crisp line-up.",
+      "ask_for": "\"Flat top: 3–5 cm on top cut flat and level, high skin fade, sharp line-up.\""
+    },
+    "styling": "Brush the top up, apply a strong-hold wax, and use a blow-dryer to set flat.",
+    "tags": [
+      "classic",
+      "fade"
+    ]
+  },
+  {
+    "slug": "short-spiky",
+    "name": "Short Spiky",
+    "description": "Short hair styled into choppy upward spikes. It adds texture and height with minimal length, which can make fine or thinning hair look fuller. Quick to style.",
+    "face_shapes": [
+      "round",
+      "oval",
+      "square",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Short textured top styled into spikes.",
+      "top": "Leave 3–5 cm, heavily point-cut.",
+      "sides": "Clipper #2 or low fade.",
+      "back": "Tapered nape.",
+      "fade": "Low fade.",
+      "clipper_guard": "#1–#2 sides.",
+      "finish": "Choppy texture on top.",
+      "ask_for": "\"Short spiky: 3–5 cm on top with heavy texturizing, low fade on the sides.\""
+    },
+    "styling": "Apply a matte paste or fiber with fingertips and pinch upwards for spikes.",
+    "tags": [
+      "textured",
+      "volume",
+      "thinning_friendly",
+      "low_maintenance"
+    ]
+  },
+  {
+    "slug": "high-and-tight",
+    "name": "High and Tight",
+    "description": "A military-inspired cut with very short or shaved sides high up the head and a short top. Extremely low maintenance and very clean. Good for thinning hair and hot climates.",
+    "face_shapes": [
+      "oval",
+      "square",
+      "oblong",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "buzz",
+      "short"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Very short top with high skin fade.",
+      "top": "Clipper #3–#4 (10–13 mm) on top.",
+      "sides": "High skin fade from shaver to #1 up to the top of the head.",
+      "back": "High skin fade.",
+      "fade": "High skin fade.",
+      "clipper_guard": "Shaver, #0.5, #1; #3–#4 top.",
+      "finish": "Line-up and rounded neckline.",
+      "ask_for": "\"High and tight: number 3 on top, high skin fade, line-up.\""
+    },
+    "styling": "No product needed; a light matte cream for texture if desired.",
+    "tags": [
+      "low_maintenance",
+      "thinning_friendly",
+      "receding_friendly",
+      "fade"
+    ]
+  },
+  {
+    "slug": "pixie-cut",
+    "name": "Pixie Cut",
+    "description": "A very short feminine cut with soft texture and wispy edges. It highlights the eyes and cheekbones and is easy to style. Best for oval and heart faces.",
+    "face_shapes": [
+      "oval",
+      "heart",
+      "diamond",
+      "oblong"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "short"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Short textured pixie with wispy fringe.",
+      "top": "Leave 4–8 cm on top, soft side-swept fringe.",
+      "sides": "Scissor-cut close around the ears, 1–3 cm.",
+      "back": "Tapered nape, 1–2 cm.",
+      "fade": "None, or a soft taper at the nape.",
+      "clipper_guard": "#2–#3 at the nape if clipped.",
+      "finish": "Point-cut for wispy edges.",
+      "ask_for": "\"Textured pixie, side-swept fringe, soft wispy edges, tapered nape.\""
+    },
+    "styling": "Apply a light texture paste or pomade and tousle with fingertips; blow-dry fringe to the side.",
+    "tags": [
+      "textured",
+      "low_maintenance"
+    ]
+  },
+  {
+    "slug": "bob",
+    "name": "Classic Bob",
+    "description": "A chin-length cut with a clean perimeter that frames the face. It can be blunt or softly layered. Timeless and easy to maintain.",
+    "face_shapes": [
+      "oval",
+      "heart",
+      "oblong",
+      "square"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Chin-length bob with a clean perimeter.",
+      "top": "Leave length at chin level, minimal layering.",
+      "sides": "Cut to the jawline.",
+      "back": "Slightly shorter at the nape, graduated.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Blunt or softly textured ends.",
+      "ask_for": "\"Chin-length bob, blunt perimeter, slightly graduated at the back.\""
+    },
+    "styling": "Blow-dry with a round brush to smooth and add volume; finish with light serum.",
+    "tags": [
+      "classic"
+    ]
+  },
+  {
+    "slug": "long-layers",
+    "name": "Long Layers",
+    "description": "Long hair with layers that add movement and remove bulk. It flatters most face shapes and gives volume. A versatile choice.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "heart",
+      "diamond",
+      "oblong",
+      "triangle"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy",
+      "curly",
+      "coily"
+    ],
+    "lengths": [
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Long hair with face-framing layers.",
+      "top": "Long layers starting at the chin.",
+      "sides": "Face-framing layers.",
+      "back": "Keep length, trim 2–3 cm.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Soft, feathery ends.",
+      "ask_for": "\"Long layers starting at the chin, keep length, face-framing pieces.\""
+    },
+    "styling": "Blow-dry with a round brush, or air-dry with a leave-in cream for natural movement.",
+    "tags": [
+      "volume",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "curtain-bangs",
+    "name": "Curtain Bangs",
+    "description": "A centre-parted fringe that sweeps to either side of the face. It softens the forehead and frames the eyes. Pairs with any length.",
+    "face_shapes": [
+      "oval",
+      "oblong",
+      "square",
+      "heart",
+      "diamond"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium",
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Centre-parted fringe sweeping to either side.",
+      "top": "Fringe cut longest at the cheekbones, shortest at the centre.",
+      "sides": "Blend fringe into face-framing layers.",
+      "back": "Unchanged length.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Soft, feathered edges.",
+      "ask_for": "\"Curtain bangs, shortest at the centre parting, blending to the cheekbones.\""
+    },
+    "styling": "Blow-dry bangs with a round brush, curving each side outward.",
+    "tags": [
+      "textured"
+    ]
+  },
+  {
+    "slug": "shag",
+    "name": "Shag Cut",
+    "description": "A heavily layered, choppy cut with volume at the crown and texture throughout. It has a retro, effortless feel. Best for wavy and curly hair.",
+    "face_shapes": [
+      "oval",
+      "heart",
+      "oblong",
+      "diamond",
+      "square"
+    ],
+    "hair_textures": [
+      "wavy",
+      "curly",
+      "straight"
+    ],
+    "lengths": [
+      "medium",
+      "long"
+    ],
+    "maintenance": "medium",
+    "barber_instructions": {
+      "summary": "Choppy layers with crown volume.",
+      "top": "Short layers at the crown.",
+      "sides": "Heavy layering to frame the face.",
+      "back": "Longer, textured ends.",
+      "fade": "None.",
+      "clipper_guard": "Scissors and razor.",
+      "finish": "Choppy, textured ends.",
+      "ask_for": "\"Shag cut: short crown layers, curtain fringe, razor texture through the ends.\""
+    },
+    "styling": "Scrunch texture spray into damp hair and diffuse or air-dry.",
+    "tags": [
+      "textured",
+      "volume",
+      "curly_friendly"
+    ]
+  },
+  {
+    "slug": "lob",
+    "name": "Lob (Long Bob)",
+    "description": "A shoulder-grazing bob longer than a classic bob. It is versatile, easy to style, and flatters most face shapes. Works straight or with waves.",
+    "face_shapes": [
+      "oval",
+      "round",
+      "square",
+      "heart",
+      "oblong"
+    ],
+    "hair_textures": [
+      "straight",
+      "wavy"
+    ],
+    "lengths": [
+      "medium"
+    ],
+    "maintenance": "low",
+    "barber_instructions": {
+      "summary": "Shoulder-grazing bob.",
+      "top": "Light layers to add movement.",
+      "sides": "Length at the collarbone.",
+      "back": "Slightly shorter at the back.",
+      "fade": "None.",
+      "clipper_guard": "Scissors only.",
+      "finish": "Soft or blunt ends.",
+      "ask_for": "\"Lob: collarbone length, soft layers, slightly shorter at the back.\""
+    },
+    "styling": "Air-dry with sea salt spray, or blow-dry smooth with a round brush.",
+    "tags": [
+      "classic",
+      "low_maintenance"
+    ]
+  }
+]
