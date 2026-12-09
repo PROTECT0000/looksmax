@@ -1,7 +1,8 @@
 <script lang="ts">
 	// Toast host. Mounted once in the root layout; sits above the tab bar.
 	import { fly } from 'svelte/transition';
-	import { CircleAlert, CircleCheck, Zap } from '@lucide/svelte';
+	import { CircleAlert, CircleCheck, X, Zap } from '@lucide/svelte';
+	import { t } from '#lib/i18n/i18n.svelte.js';
 	import { toast } from './toast.svelte.js';
 </script>
 
@@ -12,7 +13,7 @@
 >
 	{#each toast.items as item (item.id)}
 		<div
-			class="pointer-events-auto flex min-h-12 w-full items-center gap-3 rounded-2xl bg-inverse py-2 pr-2 pl-4 text-[14px] font-medium text-inverse-text shadow-xl"
+			class="pointer-events-auto flex min-h-12 w-full items-center gap-2 rounded-2xl bg-inverse py-1.5 pr-1.5 pl-4 text-[14px] font-medium text-inverse-text shadow-xl"
 			in:fly={{ y: 16, duration: 220 }}
 			out:fly={{ y: 8, duration: 160 }}
 		>
@@ -34,6 +35,14 @@
 					}}>{item.action.label}</button
 				>
 			{/if}
+			<button
+				type="button"
+				class="grid size-9 shrink-0 place-items-center rounded-full opacity-60 transition-opacity hover:opacity-100 active:opacity-100"
+				aria-label={t('common.close')}
+				onclick={() => toast.dismiss(item.id)}
+			>
+				<X size={16} strokeWidth={2.4} />
+			</button>
 		</div>
 	{/each}
 </div>
