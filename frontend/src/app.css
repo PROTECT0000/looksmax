@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/*
+ * Design tokens. Neutral, data-dense, dark-first. Color is reserved for data (charts, rings, badges).
+ * Components use the Tailwind utilities generated from @theme (bg-bg, bg-surface, text-muted, text-energy, ...).
+ */
+@theme {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+	--color-bg: var(--lm-bg);
+	--color-surface: var(--lm-surface);
+	--color-surface-2: var(--lm-surface-2);
+	--color-surface-3: var(--lm-surface-3);
+	--color-border: var(--lm-border);
+	--color-text: var(--lm-text);
+	--color-muted: var(--lm-muted);
+	--color-subtle: var(--lm-subtle);
+	--color-inverse: var(--lm-inverse);
+	--color-inverse-text: var(--lm-inverse-text);
+
+	/* Data colors */
+	--color-energy: var(--lm-energy);
+	--color-trend: var(--lm-trend);
+	--color-data: var(--lm-data);
+	--color-protein: var(--lm-protein);
+	--color-fat: var(--lm-fat);
+	--color-carbs: var(--lm-carbs);
+	--color-positive: var(--lm-positive);
+	--color-negative: var(--lm-negative);
+	--color-warning: var(--lm-warning);
+
+	--radius-card: 22px;
+	--radius-sheet: 28px;
+}
+
+:root,
+[data-theme='dark'] {
+	--lm-bg: #0b0b0c;
+	--lm-surface: #161618;
+	--lm-surface-2: #1e1e21;
+	--lm-surface-3: #28282c;
+	--lm-border: #2a2a2e;
+	--lm-text: #f4f4f5;
+	--lm-muted: #8b8b92;
+	--lm-subtle: #5c5c63;
+	--lm-inverse: #f4f4f5;
+	--lm-inverse-text: #0b0b0c;
+	--lm-backdrop: #050506;
+
+	--lm-energy: #ff7a59;
+	--lm-trend: #9c7cff;
+	--lm-data: #5b8def;
+	--lm-protein: #3ccb7f;
+	--lm-fat: #f2b544;
+	--lm-carbs: #f0605d;
+	--lm-positive: #3ccb7f;
+	--lm-negative: #f0605d;
+	--lm-warning: #f2b544;
+	color-scheme: dark;
+}
+
+[data-theme='light'] {
+	--lm-bg: #f5f5f3;
+	--lm-surface: #ffffff;
+	--lm-surface-2: #efefec;
+	--lm-surface-3: #e4e4e0;
+	--lm-border: #e2e2de;
+	--lm-text: #121214;
+	--lm-muted: #6b6b72;
+	--lm-subtle: #a1a1a8;
+	--lm-inverse: #121214;
+	--lm-inverse-text: #ffffff;
+	--lm-backdrop: #e9e9e6;
+
+	--lm-energy: #e8613f;
+	--lm-trend: #7a5af0;
+	--lm-data: #3a6fd8;
+	--lm-protein: #1f9e5c;
+	--lm-fat: #c98a12;
+	--lm-carbs: #d6453f;
+	--lm-positive: #1f9e5c;
+	--lm-negative: #d6453f;
+	--lm-warning: #c98a12;
+	color-scheme: light;
+}
+
+html,
+body {
+	background: var(--lm-backdrop);
+	color: var(--lm-text);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Numbers line up in tables, tiles and charts. */
+.num {
+	font-variant-numeric: tabular-nums;
+	font-feature-settings: 'tnum' 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
