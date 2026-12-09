@@ -76,11 +76,12 @@ func ValidateEstimate(e Per100Estimate, grams float64) error {
 }
 
 type parsedItem struct {
-	Name       string         `json:"name" jsonschema:"description=Canonical English food name\\, e.g. Fried rice"`
-	LocalName  string         `json:"local_name" jsonschema:"description=Indonesian name when applicable (e.g. nasi goreng)\\, otherwise empty"`
-	Quantity   string         `json:"quantity" jsonschema:"description=Quantity as the user wrote it\\, e.g. 2 skewers"`
-	Grams      float64        `json:"grams" jsonschema:"description=Estimated edible weight in grams for the stated quantity"`
-	EstPer100g Per100Estimate `json:"est_per_100g" jsonschema:"description=Fallback nutrition estimate per 100 g\\, used only if the catalog has no match"`
+	DisplayName string         `json:"display_name" jsonschema:"description=Short everyday name in the user's language"`
+	Name        string         `json:"name" jsonschema:"description=Canonical English food name\\, e.g. Fried rice"`
+	LocalName   string         `json:"local_name" jsonschema:"description=Indonesian name when applicable (e.g. nasi goreng)\\, otherwise empty"`
+	Quantity    string         `json:"quantity" jsonschema:"description=Quantity as the user wrote it\\, e.g. 2 skewers"`
+	Grams       float64        `json:"grams" jsonschema:"description=Estimated edible weight in grams for the stated quantity"`
+	EstPer100g  Per100Estimate `json:"est_per_100g" jsonschema:"description=Fallback nutrition estimate per 100 g\\, used only if the catalog has no match"`
 }
 
 type parsedText struct {
@@ -138,9 +139,13 @@ func (s *Service) resolveParsed(ctx context.Context, tx pgx.Tx, it parsedItem) (
 	if err != nil {
 		return ResolvedItem{}, err
 	}
-	name := it.Name
-	if it.LocalName != "" && !strings.EqualFold(it.LocalName, it.Name) {
-		name = it.Name + " (" + it.LocalName + ")"
+	// The diary shows the name in the user's language; older outputs without display_name fall back to "Name (local)".
+	name := strings.TrimSpace(it.DisplayName)
+	if name == "" {
+		name = it.Name
+		if it.LocalName != "" && !strings.EqualFold(it.LocalName, it.Name) {
+			name = it.Name + " (" + it.LocalName + ")"
+		}
 	}
 	ai := map[string]any{"name": it.Name, "local_name": it.LocalName, "quantity": it.Quantity, "grams": it.Grams,
 		"est_per_100g": it.EstPer100g}

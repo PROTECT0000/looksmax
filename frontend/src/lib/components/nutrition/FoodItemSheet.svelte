@@ -127,10 +127,10 @@
 						<Pencil size={16} class="shrink-0 text-muted" aria-hidden="true" />
 					</button>
 				{/if}
-				{#if item.estimated || (item.local_name && item.local_name !== item.name)}
+				{#if item.estimated || (item.local_name && item.local_name.toLowerCase() !== item.name.toLowerCase())}
 					<div class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 px-1">
 						{#if item.estimated}<Badge tone="warning">{t('common.estimated')}</Badge>{/if}
-						{#if item.local_name && item.local_name !== item.name}<span class="text-[13px] text-muted">{item.local_name}</span>{/if}
+						{#if item.local_name && item.local_name.toLowerCase() !== item.name.toLowerCase()}<span class="text-[13px] text-muted">{item.local_name}</span>{/if}
 					</div>
 				{/if}
 			</section>

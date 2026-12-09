@@ -44,8 +44,11 @@ type Service struct {
 
 // Item is a FoodLensItem in API shape.
 type Item struct {
-	ID              string           `json:"id"`
+	ID string `json:"id"`
+	// Name is shown to the user, in their language (e.g. "Kerupuk udang"); CanonicalName is the model's English
+	// name, used for catalog matching.
 	Name            string           `json:"name"`
+	CanonicalName   string           `json:"canonical_name,omitempty"`
 	LocalName       string           `json:"local_name,omitempty"`
 	Box             []float64        `json:"box"`
 	Grams           float64          `json:"grams"`
@@ -107,6 +110,7 @@ type Scan struct {
 // ---------------------------------------------------------------------------
 
 type detectItem struct {
+	DisplayName    string                   `json:"display_name" jsonschema:"description=Short everyday name in the user's language"`
 	Name           string                   `json:"name" jsonschema:"description=Canonical English food name"`
 	LocalName      string                   `json:"local_name" jsonschema:"description=Indonesian name if the dish is Indonesian\\, else empty"`
 	Box            []float64                `json:"box" jsonschema:"description=Bounding box [x1\\, y1\\, x2\\, y2] in the coordinate system described in the instructions"`
@@ -210,14 +214,22 @@ func (s *Service) detect(ctx context.Context, locale string, img llm.Image, task
 	return out, res, err
 }
 
+// displayName is the user-facing name: the model's display_name, else its canonical English name.
+func displayName(d detectItem) string {
+	if n := strings.TrimSpace(d.DisplayName); n != "" {
+		return n
+	}
+	return strings.TrimSpace(d.Name)
+}
+
 // resolveItem matches a detected item to the catalog and computes its nutrition in Go.
 func (s *Service) resolveItem(ctx context.Context, tx pgx.Tx, d detectItem, box []float64) (storedItem, error) {
 	it := storedItem{Item: Item{
-		ID: uuid.NewString(), Name: strings.TrimSpace(d.Name), LocalName: strings.TrimSpace(d.LocalName), Box: box,
+		ID: uuid.NewString(), Name: displayName(d), CanonicalName: strings.TrimSpace(d.Name), LocalName: strings.TrimSpace(d.LocalName), Box: box,
 		Grams: kit.Round1(d.Grams), Household: d.Household, Cooking: d.Cooking, HiddenCalories: nonNil(d.HiddenCalories),
 		Confidence: kit.Round2(d.Confidence),
 	}, AIEstPer100g: d.EstPer100g.Macros()}
-	m, err := nutrition.MatchFood(ctx, tx, s.Search, it.Name, it.LocalName)
+	m, err := nutrition.MatchFood(ctx, tx, s.Search, it.CanonicalName, it.LocalName)
 	if err != nil {
 		return it, err
 	}
@@ -234,7 +246,7 @@ func (s *Service) resolveItem(ctx context.Context, tx pgx.Tx, d detectItem, box 
 		it.Per100g = it.AIEstPer100g
 	}
 	it.Nutrition = it.Per100g.ForGrams(it.Grams)
-	it.AIOriginal = &AIOriginal{Name: it.Name, LocalName: it.LocalName, Grams: it.Grams, FoodID: it.FoodID, Macros: it.Nutrition, Box: box}
+	it.AIOriginal = &AIOriginal{Name: it.CanonicalName, LocalName: it.LocalName, Grams: it.Grams, FoodID: it.FoodID, Macros: it.Nutrition, Box: box}
 	return it, nil
 }
 
