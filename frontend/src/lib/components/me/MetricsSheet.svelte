@@ -2,6 +2,7 @@
 	import BottomSheet from '#lib/components/ui/BottomSheet.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import FormField from '#lib/components/ui/FormField.svelte';
+	import DateField from '#lib/components/ui/DateField.svelte';
 	import { api } from '#lib/api/client.js';
 	import { t } from '#lib/i18n/i18n.svelte.js';
 	import { isoDate } from '#lib/util/date.js';
@@ -42,7 +43,7 @@
 <BottomSheet bind:open title={t('me.progress.add_metrics')}>
 	<form class="flex flex-col gap-4 pt-2" onsubmit={save}>
 		<FormField label={t('me.progress.date')} id="m-date">
-			<input id="m-date" class="field" type="date" bind:value={date} max={isoDate()} required />
+			<DateField id="m-date" label={t('me.progress.date')} bind:value={date} min="2015-01-01" max={isoDate()} mode="inline" />
 		</FormField>
 		<div class="grid grid-cols-2 gap-3">
 			<FormField label="{t('me.progress.weight')} ({t('unit.kg')})" id="m-weight">

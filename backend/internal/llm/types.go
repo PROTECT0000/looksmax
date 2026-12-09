@@ -39,6 +39,8 @@ type Block struct {
 	ToolUse    *ToolUse    `json:"tool_use,omitempty"`
 	ToolResult *ToolResult `json:"tool_result,omitempty"`
 	Opaque     *Opaque     `json:"opaque,omitempty"`
+	// Citations are the sources a text block cites (e.g. web search results). Text blocks only.
+	Citations []Citation `json:"citations,omitempty"`
 }
 
 // Image is sent inline (base64). When persisted, Data is dropped and StorageKey is used to reload it.
@@ -141,6 +143,11 @@ type Request struct {
 	ResponseSchema *Schema
 	// CacheSystem marks the system prompt + tools as a stable, cacheable prefix (Anthropic prompt caching).
 	CacheSystem bool
+	// ServerTools are provider-executed tools (e.g. Anthropic web search). Adapters without support ignore them.
+	ServerTools []ServerTool
+	// Container is the provider container id to reuse (server tools with code execution / dynamic
+	// filtering); pass Response.Container from the previous call of the same turn.
+	Container string
 }
 
 type StopReason string
@@ -150,6 +157,9 @@ const (
 	StopToolUse   StopReason = "tool_use"
 	StopMaxTokens StopReason = "max_tokens"
 	StopRefusal   StopReason = "refusal"
+	// StopPauseTurn: a server-tool loop paused; re-send the conversation including the paused assistant
+	// message (no new user message) to let the provider resume.
+	StopPauseTurn StopReason = "pause_turn"
 	StopOther     StopReason = "other"
 )
 
@@ -158,6 +168,8 @@ type Usage struct {
 	OutputTokens     int `json:"output_tokens"`
 	CacheReadTokens  int `json:"cache_read_tokens"`
 	CacheWriteTokens int `json:"cache_write_tokens"`
+	// WebSearchRequests counts server-side web searches (billed per search).
+	WebSearchRequests int `json:"web_search_requests,omitempty"`
 }
 
 func (u *Usage) Add(o Usage) {
@@ -165,6 +177,7 @@ func (u *Usage) Add(o Usage) {
 	u.OutputTokens += o.OutputTokens
 	u.CacheReadTokens += o.CacheReadTokens
 	u.CacheWriteTokens += o.CacheWriteTokens
+	u.WebSearchRequests += o.WebSearchRequests
 }
 
 type Response struct {
@@ -173,6 +186,8 @@ type Response struct {
 	Usage      Usage      `json:"usage"`
 	Provider   string     `json:"provider"`
 	Model      string     `json:"model"`
+	// Container is the provider container id used by server tools, if any (see Request.Container).
+	Container string `json:"container,omitempty"`
 }
 
 func (r *Response) Text() string       { return r.Message.Text() }
@@ -184,12 +199,19 @@ const (
 	EventTextDelta    EventType = "text_delta"
 	EventToolUseStart EventType = "tool_use_start" // ToolUse has ID and Name
 	EventToolUseStop  EventType = "tool_use_stop"  // ToolUse is complete (Input set)
+	// EventServerToolUse: a provider-executed tool call is complete (ServerTool: ID, Name, Input).
+	EventServerToolUse EventType = "server_tool_use"
+	// EventServerToolResult: a provider-executed tool returned (ServerTool: ID = tool use id, Name,
+	// Results or ErrorCode).
+	EventServerToolResult EventType = "server_tool_result"
 )
 
 type StreamEvent struct {
 	Type    EventType
 	Text    string
 	ToolUse *ToolUse
+	// ServerTool is set for EventServerToolUse / EventServerToolResult.
+	ServerTool *ServerToolEvent
 }
 
 // Client talks to one chat model provider.

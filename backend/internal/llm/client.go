@@ -150,9 +150,10 @@ func isOfficialAnthropic(baseURL string) bool {
 
 // EstimateCostUSD estimates the cost of a call from per-million-token prices. Cache reads are billed at
 // 10% and cache writes at 125% of the input price (Anthropic pricing; a fair approximation elsewhere).
+// Server-side web searches add WebSearchCostUSD each.
 func EstimateCostUSD(u Usage, inputPerMTok, outputPerMTok float64) float64 {
 	in := float64(u.InputTokens) + 0.1*float64(u.CacheReadTokens) + 1.25*float64(u.CacheWriteTokens)
-	return (in*inputPerMTok + float64(u.OutputTokens)*outputPerMTok) / 1e6
+	return (in*inputPerMTok+float64(u.OutputTokens)*outputPerMTok)/1e6 + float64(u.WebSearchRequests)*WebSearchCostUSD
 }
 
 // splitDataURL is a tiny helper shared by tests: it returns the media type and base64 payload of a data URL.

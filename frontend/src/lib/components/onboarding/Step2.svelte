@@ -8,6 +8,7 @@
 	import ListGroup from '#lib/components/ui/ListGroup.svelte';
 	import Radio from '#lib/components/ui/Radio.svelte';
 	import Stepper from '#lib/components/ui/Stepper.svelte';
+	import DateField from '#lib/components/ui/DateField.svelte';
 	import { t } from '#lib/i18n/i18n.svelte.js';
 	import type { ActivityLevel } from '#lib/api/types.js';
 	import { ageOn, numOr, pick, saveError, saveStep, str, type OnNext } from './util.js';
@@ -58,7 +59,7 @@
 	</Section>
 
 	<Section label={t('onboarding.s2.birth_date')}>
-		<input type="date" class="field num" aria-label={t('onboarding.s2.birth_date')} max={maxDate} min="1920-01-01" bind:value={birth} />
+		<DateField label={t('onboarding.s2.birth_date')} bind:value={birth} min="1920-01-01" max={maxDate} fallback="2000-01-01" invalid={!!birthError} />
 		{#if birthError}<p class="-mt-1 px-1 text-[13px] text-negative" role="alert">{birthError}</p>{/if}
 	</Section>
 

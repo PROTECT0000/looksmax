@@ -129,6 +129,9 @@ func (i *instrumented) do(ctx context.Context, req Request, stream bool, call fu
 			metrics.LLMTokens.WithLabelValues(provider, model, task, dir).Add(float64(n))
 		}
 	}
+	if usage.WebSearchRequests > 0 {
+		LLMWebSearches.WithLabelValues(model, task).Add(float64(usage.WebSearchRequests))
+	}
 	if cost > 0 {
 		metrics.LLMCostUSD.WithLabelValues(provider, model, task).Add(cost)
 	}

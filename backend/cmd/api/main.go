@@ -16,14 +16,20 @@ import (
 
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/httprate"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
+	"looksmax/internal/agent"
 	"looksmax/internal/analytics"
+	"looksmax/internal/app"
 	"looksmax/internal/auth"
 	"looksmax/internal/config"
 	"looksmax/internal/db"
 	"looksmax/internal/httpx"
+	"looksmax/internal/llm"
 	"looksmax/internal/metrics"
+	"looksmax/internal/storage"
+	"looksmax/internal/web"
 )
 
 func main() {
@@ -56,15 +62,67 @@ func main() {
 }
 
 func serve(ctx context.Context, cfg config.Config) error {
+	logger := slog.Default()
 	database, err := db.Open(ctx, cfg.DatabaseURL)
 	if err != nil {
 		return err
 	}
 	defer database.Close()
+	metrics.RegisterPoolCollector(database.Pool)
+
+	store, err := storage.NewS3(ctx, storage.S3Config{
+		Endpoint: cfg.S3Endpoint, AccessKey: cfg.S3AccessKey, SecretKey: cfg.S3SecretKey,
+		Bucket: cfg.S3Bucket, Region: cfg.S3Region, UseSSL: cfg.S3UseSSL,
+	})
+	if err != nil {
+		return err
+	}
+
+	baseLLM, err := llm.New(cfg.LLM)
+	if err != nil {
+		return err
+	}
+	client := llm.Instrument(baseLLM, llm.InstrumentOptions{
+		DB: database, DailyQuota: cfg.AIDailyQuota,
+		InputPricePerMTok: cfg.LLM.InputPricePerMTok, OutputPricePerMTok: cfg.LLM.OutputPricePerMTok,
+		Logger: logger, ModelFor: cfg.LLM.ModelFor,
+	})
+	embedder, err := llm.NewEmbedder(cfg.Embedding)
+	if err != nil {
+		return err
+	}
+	if embedder == nil {
+		logger.Warn("embeddings disabled (EMBEDDING_API_KEY empty): search uses full-text + trigram only")
+	}
+
+	tracker := analytics.NewPgTracker(database, logger)
+	tracker.Start(ctx)
+	defer tracker.Close()
+	analytics.StartRefresher(ctx, database, 0)
+
+	// Agent harness: tools from every module, then the runner that uses them.
+	reg := agent.NewRegistry()
+	deps := &app.Deps{
+		Cfg: cfg, DB: database, Store: store, LLM: client, Tracker: tracker, Registry: reg, Logger: logger,
+	}
+	if embedder != nil {
+		deps.Embedder = embedder
+	}
+	app.RegisterTools(reg, deps)
+	deps.Runner = agent.NewRunner(agent.RunnerDeps{
+		LLM: client, DB: database, Registry: reg, Profiles: app.Profiles(),
+		LoadImage: deps.Services().Media.LoadImage, Logger: logger,
+		InputPricePerMTok: cfg.LLM.InputPricePerMTok, OutputPricePerMTok: cfg.LLM.OutputPricePerMTok,
+	})
+	if cfg.WorkerEnabled {
+		if err := app.StartWorkers(ctx, deps); err != nil {
+			return err
+		}
+	}
 
 	tokens := auth.NewTokens(cfg.JWTSecret, cfg.AccessTokenTTL)
-	var tracker analytics.Tracker = analytics.Noop{}
 	authH := &auth.Handler{DB: database, Tokens: tokens, RefreshTTL: cfg.RefreshTokenTTL, Secure: cfg.IsProduction(), Tracker: tracker}
+	analyticsH := &analytics.Handler{DB: database, Tracker: tracker}
 
 	r := chi.NewRouter()
 	r.Use(middleware.RequestID, middleware.RealIP, httpx.Recoverer, httpx.Metrics, httpx.Logger)
@@ -76,20 +134,30 @@ func serve(ctx context.Context, cfg config.Config) error {
 		httpx.JSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
 	r.Route("/api", func(api chi.Router) {
-		authH.PublicRoutes(api)
+		api.Use(httprate.LimitByIP(300, time.Minute))
+		api.Group(func(pub chi.Router) {
+			pub.Use(httprate.LimitByIP(20, time.Minute)) // brute-force protection for auth
+			authH.PublicRoutes(pub)
+		})
 		api.Group(func(p chi.Router) {
 			p.Use(httpx.RequireAuth(tokens))
 			authH.Routes(p)
+			analyticsH.Routes(p)
+			app.Mount(p, deps)
 		})
 	})
+	if spa := web.Handler(); spa != nil {
+		r.Handle("/*", spa)
+	}
 
-	srv := &http.Server{Addr: cfg.HTTPAddr, Handler: r, ReadHeaderTimeout: 10 * time.Second}
+	// No WriteTimeout: SSE streams (coach, Food Lens) can run for minutes.
+	srv := &http.Server{Addr: cfg.HTTPAddr, Handler: r, ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute}
 	metricsSrv := &http.Server{Addr: cfg.MetricsAddr, Handler: promhttp.HandlerFor(metrics.Registry, promhttp.HandlerOpts{}), ReadHeaderTimeout: 5 * time.Second}
 
 	errCh := make(chan error, 2)
 	go func() { errCh <- metricsSrv.ListenAndServe() }()
 	go func() {
-		slog.Info("api listening", "addr", cfg.HTTPAddr, "metrics", cfg.MetricsAddr)
+		logger.Info("api listening", "addr", cfg.HTTPAddr, "metrics", cfg.MetricsAddr, "llm_provider", cfg.LLM.Provider, "llm_model", cfg.LLM.Model)
 		errCh <- srv.ListenAndServe()
 	}()
 
