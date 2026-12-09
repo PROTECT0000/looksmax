@@ -42,13 +42,13 @@
 						class="grid size-7 shrink-0 place-items-center rounded-full transition-colors {state === 'done'
 							? 'bg-inverse text-inverse-text'
 							: state === 'active'
-								? 'bg-surface-3'
+								? ''
 								: 'bg-surface-2'}"
 					>
 						{#if state === 'done'}
 							<Check size={15} strokeWidth={3} />
 						{:else if state === 'active'}
-							<span class="size-3.5 animate-spin rounded-full border-2 border-text border-t-transparent"></span>
+							<span class="size-5 animate-spin rounded-full border-[2.5px] border-text border-t-transparent"></span>
 						{/if}
 					</span>
 					<span class="text-[15px] {state === 'todo' ? 'text-subtle' : state === 'active' ? 'font-semibold' : 'text-muted'}">{s.label}</span>
