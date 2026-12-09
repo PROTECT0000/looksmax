@@ -53,11 +53,16 @@ type LLMConfig struct {
 }
 
 type EmbeddingConfig struct {
-	BaseURL string // OpenAI-compatible /v1 base, e.g. http://localhost:11435/v1 for Ollama
-	APIKey  string
+	BaseURL string // OpenAI-compatible /v1 base (OpenAI, Voyage, ...)
+	APIKey  string // empty disables embeddings: search falls back to full-text + trigram
 	Model   string
 	Dim     int
+	// SendDimensions sends the "dimensions" request field (OpenAI text-embedding-3 can shorten to 1024).
+	SendDimensions bool
 }
+
+// Enabled reports whether an embedding provider is configured.
+func (c EmbeddingConfig) Enabled() bool { return c.APIKey != "" && c.BaseURL != "" }
 
 // ModelFor returns the model configured for a task, falling back to the default model.
 func (c LLMConfig) ModelFor(task string) string {
@@ -98,10 +103,11 @@ func Load() (Config, error) {
 			OutputPricePerMTok: envFloat("LLM_OUTPUT_PRICE_PER_MTOK", 20.0),
 		},
 		Embedding: EmbeddingConfig{
-			BaseURL: env("EMBEDDING_BASE_URL", "http://localhost:11435/v1"),
-			APIKey:  env("EMBEDDING_API_KEY", "ollama"),
-			Model:   env("EMBEDDING_MODEL", "bge-m3"),
-			Dim:     envInt("EMBEDDING_DIM", 1024),
+			BaseURL:        env("EMBEDDING_BASE_URL", "https://api.openai.com/v1"),
+			APIKey:         env("EMBEDDING_API_KEY", ""),
+			Model:          env("EMBEDDING_MODEL", "text-embedding-3-small"),
+			Dim:            envInt("EMBEDDING_DIM", 1024),
+			SendDimensions: envBool("EMBEDDING_SEND_DIMENSIONS", true),
 		},
 		AIDailyQuota:  envInt("AI_DAILY_QUOTA", 200),
 		WorkerCount:   envInt("WORKER_COUNT", 4),

@@ -1,16 +1,13 @@
 # Note: if your shell exports a stale GOROOT, the targets below unset it.
 GO := env -u GOROOT go
 
-.PHONY: up down migrate seed dev api web test check build embed-model
+.PHONY: up down migrate seed dev api web test check build
 
 up:            ## start infrastructure
 	docker compose up -d
 
 down:
 	docker compose down
-
-embed-model:   ## pull the default embedding model into the Ollama container
-	docker compose exec ollama ollama pull bge-m3
 
 migrate:
 	cd backend && $(GO) run ./cmd/api migrate

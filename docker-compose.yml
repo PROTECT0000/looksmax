@@ -30,11 +30,6 @@ services:
     volumes: [rustfsdata:/data]
     command: ["/data"]
 
-  ollama:
-    image: ollama/ollama:latest
-    ports: ["127.0.0.1:11435:11434"]
-    volumes: [ollamadata:/root/.ollama]
-
   prometheus:
     image: prom/prometheus:latest
     command:
@@ -86,6 +81,5 @@ services:
 volumes:
   pgdata:
   rustfsdata:
-  ollamadata:
   promdata:
   grafanadata:
