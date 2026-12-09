@@ -1,8 +1,9 @@
 <script lang="ts">
+	import ModePicker from '#lib/components/coach/ModePicker.svelte';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { tick } from 'svelte';
-	import { ArrowUp, ChevronLeft, ImagePlus, Square, X, Zap } from '@lucide/svelte';
+	import { ArrowUp, ChevronLeft, ImagePlus, Square, X } from '@lucide/svelte';
 	import Skeleton from '#lib/components/ui/Skeleton.svelte';
 	import ErrorState from '#lib/components/ui/ErrorState.svelte';
 	import MessageView from '#lib/components/coach/MessageView.svelte';
@@ -96,19 +97,9 @@
 		<ChevronLeft size={24} />
 	</a>
 	<div class="min-w-0 flex-1">
-		<h1 class="text-[17px] font-semibold">{t('coach.title')}</h1>
-		{#if chat.streaming}<p class="text-xs text-muted">{t('coach.typing')}</p>{/if}
+		<ModePicker instant={chat.instant} onchange={(v) => chat.setInstant(v)} />
+		{#if chat.streaming}<p class="-mt-1 px-1 text-xs text-muted">{t('coach.typing')}</p>{/if}
 	</div>
-	<button
-		type="button"
-		class="mr-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors {chat.instant
-			? 'bg-inverse text-inverse-text'
-			: 'bg-surface-2 text-muted'}"
-		aria-pressed={chat.instant}
-		onclick={() => chat.setInstant(!chat.instant)}
-	>
-		<Zap size={14} fill={chat.instant ? 'currentColor' : 'none'} />{t('coach.instant')}
-	</button>
 </div>
 
 <div class="flex flex-col gap-5 pb-36" aria-live="polite">

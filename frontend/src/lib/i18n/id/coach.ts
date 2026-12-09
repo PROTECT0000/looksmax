@@ -52,6 +52,9 @@ export const coach: Record<keyof typeof en, string> = {
 	'coach.safety.body':
 		'Sebagian hal ini lebih baik dibahas bersama dokter atau tenaga profesional kesehatan mental. Kalau kamu sedang merasa berat, ceritakan ke orang yang kamu percaya. Dalam keadaan darurat, hubungi nomor darurat setempat.',
 	'coach.search_results': 'Hasil pencarian web',
-	'coach.instant': 'Instan',
+	'coach.mode.standard': 'Standard',
+	'coach.mode.standard_desc': 'Mikir lebih dalam dan bisa cari di web.',
+	'coach.mode.instant': 'Instant',
+	'coach.mode.instant_desc': 'Jawab cepat. Tanpa cari di web.',
 	'coach.sources': 'Sumber',
 };
