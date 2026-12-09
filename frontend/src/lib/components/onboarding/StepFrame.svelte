@@ -52,7 +52,7 @@
 <div class="flex min-h-[calc(100dvh-max(env(safe-area-inset-top),16px)-max(env(safe-area-inset-bottom),16px))] flex-col">
 	<div class="flex h-11 items-center gap-3">
 		{#if step > 1 || onBack}
-			<IconButton label={t('common.back')} variant="ghost" class="-ml-2" onclick={() => (onBack ? onBack() : goto(`/onboarding/${step - 1}`))}>
+			<IconButton label={t('common.back')} variant="ghost" class="-ml-2" onclick={() => (onBack ? onBack() : goto(step === 8 ? '/onboarding/7?back=1' : `/onboarding/${step - 1}`))}>
 				<ChevronLeft size={24} />
 			</IconButton>
 		{:else}

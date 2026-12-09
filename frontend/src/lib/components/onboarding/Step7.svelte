@@ -2,6 +2,7 @@
 	// Step 7: face photos as separate screens (shown as onboarding steps 7–9): rules → front → side → 45° (optional).
 	// The footer drives the camera: "Take photo" first, then "Retake" + "Continue".
 	import { onMount, untrack } from 'svelte';
+	import { page } from '$app/state';
 	import StepFrame from './StepFrame.svelte';
 	import PhotoRules from './PhotoRules.svelte';
 	import { Camera, ImagePlus, RotateCcw } from '@lucide/svelte';
@@ -28,9 +29,9 @@
 	let busy = $state(false);
 	let capture: ReturnType<typeof PhotoCapture> | undefined = $state();
 
-	// -1 = photo rules, 0..2 = shots. Resuming users (photos already saved) skip the rules.
-	const resuming = untrack(() => !!pick(d, 'photos.front'));
-	let phase = $state(resuming || sessionStorage.getItem('lm_photo_rules_seen') === '1' ? 0 : -1);
+	// -1 = photo rules, 0..2 = shots. The rules always come first, except when the user comes back from the next step.
+	const returning = page.url.searchParams.get('back') === '1';
+	let phase = $state(returning ? 0 : -1);
 	const shot = $derived(shots[Math.max(0, phase)]);
 	const photo = $derived(photos[shot.key]);
 
@@ -47,12 +48,11 @@
 				}
 			})
 		);
-		// Resume at the first required shot that is still missing (or the optional one).
-		if (phase >= 0) phase = photos.front ? (photos.side ? 2 : 1) : 0;
+		// Coming back from the next step: land on the last photo screen they reached.
+		if (returning) phase = photos.front ? (photos.side ? 2 : 1) : 0;
 	});
 
 	function startCapture() {
-		sessionStorage.setItem('lm_photo_rules_seen', '1');
 		phase = 0;
 	}
 
@@ -99,7 +99,7 @@
 			title={t(`onboarding.s7.${shot.key}_label`)}
 			subtitle={t(`onboarding.s7.${shot.key}_hint`)}
 			{error}
-			onBack={phase > 0 || !resuming ? back : undefined}
+			onBack={back}
 		>
 			<PhotoCapture
 				bind:this={capture}
