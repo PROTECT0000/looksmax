@@ -146,7 +146,7 @@
 			{/if}
 		</section>
 
-		<ScoreGrid scores={a.scores} />
+		<ScoreGrid scores={a.scores} tier={a.result.tier} />
 
 		<section class="rounded-[var(--radius-card)] bg-surface p-4">
 			<div class="flex items-center justify-between gap-3">

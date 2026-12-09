@@ -2,10 +2,11 @@
 	// Overall + potential as hero numbers, every sub-score as a tile with a /10 meter.
 	import Ring from '#lib/components/charts/Ring.svelte';
 	import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
-	import type { Scores } from '#lib/api/types.js';
+	import TierCard from './TierCard.svelte';
+	import type { Scores, TierInfo } from '#lib/api/types.js';
 	import { fmt, t } from '#lib/i18n/i18n.svelte.js';
 
-	let { scores, delta }: { scores: Scores; delta?: Partial<Scores> | null } = $props();
+	let { scores, delta, tier }: { scores: Scores; delta?: Partial<Scores> | null; tier?: TierInfo | null } = $props();
 	const keys = ['skin', 'jawline', 'hair', 'grooming', 'facial_leanness', 'symmetry'] as const;
 
 	function d(k: keyof Scores) {
@@ -45,6 +46,7 @@
 			</div>
 		</div>
 	</div>
+	{#if tier}<TierCard {tier} overall={scores.overall} potential={scores.potential} />{/if}
 	<div class="grid grid-cols-2 gap-3">
 		{#each keys as k (k)}
 			<div class="rounded-[20px] bg-surface p-4">

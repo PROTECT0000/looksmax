@@ -208,7 +208,7 @@
 					<h2 class="text-[17px] font-semibold">{t('me.progress.score_change')}</h2>
 					<p class="text-[13px] text-muted">{t('me.progress.score_change_sub', { from: fmtDate(compare.a.created_at), to: fmtDate(compare.b.created_at) })}</p>
 				</div>
-				<ScoreGrid scores={compare.b.scores} delta={compare.delta} />
+				<ScoreGrid scores={compare.b.scores} delta={compare.delta} tier={compare.b.result?.tier} />
 			</section>
 		{/if}
 

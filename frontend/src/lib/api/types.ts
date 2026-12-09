@@ -148,6 +148,7 @@ export interface Analysis {
 		improvements: Improvement[];
 		quick_wins: string[];
 		thirds: { upper: number; middle: number; lower: number };
+		tier?: TierInfo;
 	};
 	annotations: Record<string, Annotation[]>;
 }
@@ -560,4 +561,18 @@ export interface SearchHit {
 	snippet: string;
 	occurred_at: string;
 	score: number;
+}
+
+/** Looksmaxxing-style tier computed by the backend from the honest overall score (internal/analysis/tier.go). */
+export interface Tier {
+	code: string;
+	label: string;
+	rank: number;
+	min: number;
+	max: number;
+}
+export interface TierInfo {
+	current: Tier;
+	potential: Tier;
+	ladder: Tier[];
 }

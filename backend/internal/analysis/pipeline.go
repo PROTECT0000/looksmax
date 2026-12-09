@@ -136,7 +136,7 @@ type Improvement struct {
 }
 
 type reviewOut struct {
-	Scores       Scores        `json:"scores" jsonschema:"description=1-10 with one decimal; potential is the realistic score after the improvements"`
+	Scores       Scores        `json:"scores" jsonschema:"description=Honest 1.0-10.0 with one decimal against the general adult population of the same sex (5.0 = median); potential is the realistic score after the improvements"`
 	Summary      string        `json:"summary"`
 	Strengths    []Strength    `json:"strengths"`
 	Improvements []Improvement `json:"improvements"`
@@ -210,6 +210,7 @@ type Report struct {
 	Improvements []Improvement `json:"improvements"`
 	QuickWins    []string      `json:"quick_wins"`
 	Thirds       *Thirds       `json:"thirds,omitempty"`
+	Tier         *TierInfo     `json:"tier,omitempty"`
 	Observations *Observations `json:"observations,omitempty"`
 	Reason       string        `json:"reason,omitempty"`
 }
@@ -461,13 +462,15 @@ func (s *Service) Run(ctx context.Context, uid uuid.UUID, locale string, aid uui
 	}
 	report := Report{FaceShape: obs.FaceShape, Summary: rv.Summary, PhotoQuality: PhotoQuality{OK: true, Issues: issues},
 		Strengths: rv.Strengths, Improvements: rv.Improvements, QuickWins: rv.QuickWins, Thirds: thirds, Observations: &obs.Observations}
+	tier := BuildTierInfo(rv.Scores, p.Sex)
+	report.Tier = &tier
 	err = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
 		if _, err := tx.Exec(ctx, `UPDATE analyses SET status = 'succeeded', result = $2, scores = $3, annotations = $4, prompt_version = $5, model = $6,
 			completed_at = now(), error = NULL WHERE id = $1`, aid, kit.JSONB(report), kit.JSONB(rv.Scores), kit.JSONB(annotations), res.PromptVersion, res.Model); err != nil {
 			return err
 		}
-		doc := fmt.Sprintf("Face analysis: overall %.1f, potential %.1f, skin %.1f. Face shape %s. %s Improvements: %s.",
-			rv.Scores.Overall, rv.Scores.Potential, rv.Scores.Skin, obs.FaceShape, rv.Summary, improvementTitles(rv.Improvements))
+		doc := fmt.Sprintf("Face analysis: overall %.1f (%s), potential %.1f (%s), skin %.1f. Face shape %s. %s Improvements: %s.",
+			rv.Scores.Overall, tier.Current.Label, rv.Scores.Potential, tier.Potential.Label, rv.Scores.Skin, obs.FaceShape, rv.Summary, improvementTitles(rv.Improvements))
 		return vectorsearch.UpsertDocument(ctx, tx, uid, "analysis", aid, doc, time.Now())
 	})
 	if err != nil {

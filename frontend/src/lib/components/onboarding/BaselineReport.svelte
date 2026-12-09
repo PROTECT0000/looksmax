@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TierCard from '#lib/components/me/TierCard.svelte';
 	// Baseline report summary shown at the end of onboarding.
 	import { ThumbsUp, Zap } from '@lucide/svelte';
 	import Card from '#lib/components/ui/Card.svelte';
@@ -41,6 +42,10 @@
 			</div>
 		</div>
 	</Card>
+
+	{#if analysis.result.tier}
+		<TierCard tier={analysis.result.tier} overall={analysis.scores.overall} potential={analysis.scores.potential} />
+	{/if}
 
 	{#if front}
 		<VisionOverlay
