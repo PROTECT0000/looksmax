@@ -48,5 +48,7 @@ export const coach = {
 	'coach.undo.undone': 'Undone',
 	'coach.safety.title': 'Let’s take care with this one',
 	'coach.safety.body':
-		'Some of this is better handled with a doctor or a mental health professional. If you’re struggling, talk to someone you trust. In an emergency, call your local emergency number.'
+		'Some of this is better handled with a doctor or a mental health professional. If you’re struggling, talk to someone you trust. In an emergency, call your local emergency number.',
+	'coach.search_results': 'Searched on the web',
+	'coach.sources': 'Sources',
 };

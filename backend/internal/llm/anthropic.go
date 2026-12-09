@@ -115,6 +115,9 @@ func (a *anthropicClient) Stream(ctx context.Context, req Request, onEvent func(
 				}
 			}
 		case "content_block_stop":
+			if int(ev.Index) < len(msg.Content) {
+				emitServerToolEvent(msg.Content[ev.Index], onEvent)
+			}
 			b, ok := partial[ev.Index]
 			if !ok {
 				continue
@@ -167,6 +170,35 @@ func (a *anthropicClient) buildParams(req Request) (anthropic.MessageNewParams, 
 		}
 		p.System = []anthropic.TextBlockParam{blk}
 	}
+	// Server tools first, then client tools; the cache breakpoint goes on the very last tool so the whole
+	// tool list (and the system prompt after it) is one cached prefix.
+	for _, st := range req.ServerTools {
+		if st.Type != ServerToolWebSearch {
+			continue
+		}
+		ws := anthropic.WebSearchTool20260318Param{AllowedDomains: st.AllowedDomains, BlockedDomains: st.BlockedDomains}
+		if st.MaxUses > 0 {
+			ws.MaxUses = anthropic.Int(int64(st.MaxUses))
+		}
+		if loc := st.UserLocation; loc != nil {
+			if loc.City != "" {
+				ws.UserLocation.City = anthropic.String(loc.City)
+			}
+			if loc.Region != "" {
+				ws.UserLocation.Region = anthropic.String(loc.Region)
+			}
+			if loc.Country != "" {
+				ws.UserLocation.Country = anthropic.String(loc.Country)
+			}
+			if loc.Timezone != "" {
+				ws.UserLocation.Timezone = anthropic.String(loc.Timezone)
+			}
+		}
+		if req.CacheSystem && len(req.Tools) == 0 {
+			ws.CacheControl = anthropic.NewCacheControlEphemeralParam()
+		}
+		p.Tools = append(p.Tools, anthropic.ToolUnionParam{OfWebSearchTool20260318: &ws})
+	}
 	for i, t := range req.Tools {
 		tp := anthropic.ToolParam{
 			Name:        t.Name,
@@ -179,6 +211,9 @@ func (a *anthropicClient) buildParams(req Request) (anthropic.MessageNewParams, 
 			tp.CacheControl = anthropic.NewCacheControlEphemeralParam()
 		}
 		p.Tools = append(p.Tools, anthropic.ToolUnionParam{OfTool: &tp})
+	}
+	if req.Container != "" {
+		p.Container = anthropic.MessageCreateParamsContainerUnion{OfString: anthropic.String(req.Container)}
 	}
 	for _, m := range req.Messages {
 		blocks, err := toAnthropicBlocks(m)
@@ -213,7 +248,13 @@ func toAnthropicBlocks(m Message) ([]anthropic.ContentBlockParamUnion, error) {
 			if strings.TrimSpace(b.Text) == "" {
 				continue // the API rejects empty text blocks
 			}
-			out = append(out, anthropic.NewTextBlock(b.Text))
+			tb := anthropic.TextBlockParam{Text: b.Text}
+			for _, c := range b.Citations {
+				if len(c.Raw) > 0 { // replay the provider's citation (incl. encrypted index) unchanged
+					tb.Citations = append(tb.Citations, param.Override[anthropic.TextCitationParamUnion](c.Raw))
+				}
+			}
+			out = append(out, anthropic.ContentBlockParamUnion{OfText: &tb})
 		case BlockImage:
 			if b.Image == nil || len(b.Image.Data) == 0 {
 				return nil, fmt.Errorf("anthropic: image block without data (storage key %q not loaded)", imageKey(b.Image))
@@ -263,11 +304,13 @@ func (a *anthropicClient) toResponse(msg *anthropic.Message, requestedModel stri
 		Provider: ProviderAnthropic,
 		Model:    string(msg.Model),
 		Usage: Usage{
-			InputTokens:      int(msg.Usage.InputTokens),
-			OutputTokens:     int(msg.Usage.OutputTokens),
-			CacheReadTokens:  int(msg.Usage.CacheReadInputTokens),
-			CacheWriteTokens: int(msg.Usage.CacheCreationInputTokens),
+			InputTokens:       int(msg.Usage.InputTokens),
+			OutputTokens:      int(msg.Usage.OutputTokens),
+			CacheReadTokens:   int(msg.Usage.CacheReadInputTokens),
+			CacheWriteTokens:  int(msg.Usage.CacheCreationInputTokens),
+			WebSearchRequests: int(msg.Usage.ServerToolUse.WebSearchRequests),
 		},
+		Container: msg.Container.ID,
 	}
 	if out.Model == "" {
 		out.Model = requestedModel
@@ -275,7 +318,14 @@ func (a *anthropicClient) toResponse(msg *anthropic.Message, requestedModel stri
 	for _, c := range msg.Content {
 		switch c.Type {
 		case "text":
-			out.Message.Blocks = append(out.Message.Blocks, TextBlock(c.Text))
+			blk := TextBlock(c.Text)
+			for _, cit := range c.Citations {
+				blk.Citations = append(blk.Citations, Citation{
+					Type: cit.Type, URL: cit.URL, Title: cit.Title, CitedText: cit.CitedText,
+					Raw: json.RawMessage(cit.RawJSON()),
+				})
+			}
+			out.Message.Blocks = append(out.Message.Blocks, blk)
 		case "tool_use":
 			input := json.RawMessage(c.Input)
 			if len(strings.TrimSpace(string(input))) == 0 {
@@ -302,6 +352,8 @@ func (a *anthropicClient) toResponse(msg *anthropic.Message, requestedModel stri
 		out.StopReason = StopMaxTokens
 	case anthropic.StopReasonRefusal:
 		out.StopReason = StopRefusal
+	case anthropic.StopReasonPauseTurn:
+		out.StopReason = StopPauseTurn
 	default:
 		out.StopReason = StopOther
 	}
@@ -309,4 +361,23 @@ func (a *anthropicClient) toResponse(msg *anthropic.Message, requestedModel stri
 		return out, ErrRefusal
 	}
 	return out, nil
+}
+
+// emitServerToolEvent reports completed server_tool_use and web_search_tool_result blocks of a stream.
+func emitServerToolEvent(c anthropic.ContentBlockUnion, onEvent func(StreamEvent)) {
+	switch c.Type {
+	case "server_tool_use", "web_search_tool_result":
+	default:
+		return
+	}
+	sb, ok := ParseServerBlock(&Opaque{Provider: opaqueAnthropic, Raw: json.RawMessage(c.RawJSON())})
+	if !ok {
+		return
+	}
+	ev := &ServerToolEvent{ID: sb.ID, Name: sb.Name, Input: sb.Input, Results: sb.Results, ErrorCode: sb.ErrorCode}
+	if sb.Type == "server_tool_use" {
+		onEvent(StreamEvent{Type: EventServerToolUse, ServerTool: ev})
+	} else {
+		onEvent(StreamEvent{Type: EventServerToolResult, ServerTool: ev})
+	}
 }

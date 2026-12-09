@@ -159,7 +159,10 @@ var CoachTools = []string{
 // (e.g. for cmd/eval) with their own "<name>_agent" prompts.
 func Profiles() map[string]agent.Profile {
 	return map[string]agent.Profile{
-		"coach": {Name: "coach", Prompt: "coach", Task: "coach", Tools: CoachTools, Effort: llm.EffortMedium, MaxSteps: 8, MaxTokens: 4096, RiskCheck: true},
+		"coach": {Name: "coach", Prompt: "coach", Task: "coach", Tools: CoachTools, Effort: llm.EffortMedium, MaxSteps: 8, MaxTokens: 4096, RiskCheck: true,
+			// Anthropic server-side web search for fresh/external info (ignored by OpenAI-compatible providers).
+			ServerTools: []llm.ServerTool{{Type: llm.ServerToolWebSearch, MaxUses: 5,
+				UserLocation: &llm.Location{Country: "ID", Timezone: "Asia/Jakarta"}}}},
 		"plan_builder": {Name: "plan_builder", Prompt: "plan_builder_agent", Task: "plan_builder", Effort: llm.EffortMedium, MaxSteps: 6, MaxTokens: 6000,
 			Tools: []string{"get_profile", "get_latest_analysis", "compute_nutrition_targets", "get_active_plan", "get_recent_logs", "recall_memories"}},
 		"workout_builder": {Name: "workout_builder", Prompt: "workout_builder_agent", Task: "workout_builder", Effort: llm.EffortMedium, MaxSteps: 6, MaxTokens: 6000,

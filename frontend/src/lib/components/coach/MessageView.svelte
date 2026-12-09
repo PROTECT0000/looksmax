@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Sources from './Sources.svelte';
 	// One chat message: user bubble, or assistant blocks (tool chips, text, cards, actions, undo, errors).
 	import { RotateCcw } from '@lucide/svelte';
 	import Markdown from './Markdown.svelte';
@@ -61,6 +62,8 @@
 				{#if g.block.kind === 'food_scan' && g.block.data && typeof g.block.data === 'object'}
 					<FoodScanCard scan={g.block.data as FoodScan} />
 				{/if}
+			{:else if g.block.type === 'sources'}
+				<Sources items={g.block.items} cited={g.block.cited} />
 			{:else if g.block.type === 'undo'}
 				<UndoChip block={g.block} />
 			{:else if g.block.type === 'safety'}

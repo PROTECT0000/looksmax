@@ -437,6 +437,12 @@ func (s *Service) postMessage(w http.ResponseWriter, r *http.Request) {
 	if runErr != nil {
 		s.Log.Warn("coach run finished with error", "err", runErr, "status", res.Status)
 	}
+	// Web sources cited in this run are only known once the run ends; stream them before message_done.
+	for _, d := range res.Displays {
+		if d.Kind == "sources" || d.Kind == "search_results" {
+			_ = sse.Send(string(agent.EvCard), map[string]any{"kind": d.Kind, "data": d.Data})
+		}
+	}
 	_ = sse.Send(string(agent.EvMessageDone), map[string]any{"message_id": lastID, "run_id": res.RunID, "status": res.Status, "conversation_id": st.id})
 }
 

@@ -30,8 +30,15 @@ export interface UndoBlock {
 	label: string;
 	done: boolean;
 }
+export interface SourcesBlock {
+	type: 'sources';
+	/** cited = the answer cited these; otherwise they are the top results the coach searched. */
+	cited: boolean;
+	items: { title: string; url: string }[];
+}
 export type Block =
 	| { type: 'text'; text: string }
+	| SourcesBlock
 	| ToolBlock
 	| ActionBlock
 	| CardBlock
@@ -91,9 +98,18 @@ export function displayToBlock(d: Display): Block | null {
 				label: str(data.label ?? data.summary),
 				done: Boolean(data.undone)
 			};
+		case 'sources':
+		case 'search_results':
+			return { type: 'sources', cited: d.kind === 'sources', items: toSources(d.data) };
 		default:
+			// web_search displays are already represented by their tool chip.
 			return null;
 	}
+}
+
+function toSources(v: unknown): { title: string; url: string }[] {
+	if (!Array.isArray(v)) return [];
+	return v.flatMap((x) => (x && typeof x === 'object' && typeof (x as Rec).url === 'string' ? [{ title: str((x as Rec).title), url: str((x as Rec).url) }] : []));
 }
 
 function fromHistory(m: ChatMessage): UIMessage {
@@ -219,7 +235,9 @@ export class Chat {
 				});
 				break;
 			case 'card':
-				msg.blocks.push({ type: 'card', kind: str(d.kind), data: d.data });
+				if (d.kind === 'sources' || d.kind === 'search_results')
+					msg.blocks.push({ type: 'sources', cited: d.kind === 'sources', items: toSources(d.data) });
+				else msg.blocks.push({ type: 'card', kind: str(d.kind), data: d.data });
 				break;
 			case 'safety':
 				msg.blocks.unshift({ type: 'safety', categories: Array.isArray(d.categories) ? (d.categories as string[]) : [] });

@@ -222,6 +222,16 @@ func (f *Fake) Stream(ctx context.Context, req llm.Request, onEvent func(llm.Str
 			tu := *b.ToolUse
 			onEvent(llm.StreamEvent{Type: llm.EventToolUseStart, ToolUse: &llm.ToolUse{ID: tu.ID, Name: tu.Name}})
 			onEvent(llm.StreamEvent{Type: llm.EventToolUseStop, ToolUse: &tu})
+		case llm.BlockOpaque:
+			// Server tool blocks (web search) are reported like the Anthropic adapter does.
+			if sb, ok := llm.ParseServerBlock(b.Opaque); ok {
+				ev := &llm.ServerToolEvent{ID: sb.ID, Name: sb.Name, Input: sb.Input, Results: sb.Results, ErrorCode: sb.ErrorCode}
+				typ := llm.EventServerToolResult
+				if sb.Type == "server_tool_use" {
+					typ = llm.EventServerToolUse
+				}
+				onEvent(llm.StreamEvent{Type: typ, ServerTool: ev})
+			}
 		}
 	}
 	return resp, err
@@ -319,7 +329,18 @@ func cloneMessage(m llm.Message) llm.Message {
 			op := *b.Opaque
 			nb.Opaque = &op
 		}
+		nb.Citations = append([]llm.Citation(nil), b.Citations...)
 		c.Blocks[i] = nb
 	}
 	return c
+}
+
+// Paused is a pause_turn reply carrying the given blocks (e.g. a trailing server_tool_use).
+func Paused(blocks ...llm.Block) *llm.Response {
+	return &llm.Response{Message: llm.Message{Role: llm.RoleAssistant, Blocks: blocks}, StopReason: llm.StopPauseTurn, Usage: llm.Usage{InputTokens: 10, OutputTokens: 5}}
+}
+
+// Opaque builds an Anthropic opaque block from raw JSON.
+func Opaque(raw string) llm.Block {
+	return llm.Block{Type: llm.BlockOpaque, Opaque: &llm.Opaque{Provider: llm.ProviderAnthropic, Raw: json.RawMessage(raw)}}
 }

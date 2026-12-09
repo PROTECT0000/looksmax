@@ -75,11 +75,13 @@ type Message struct {
 }
 
 // Convenience constructors.
-func TextBlock(s string) Block         { return Block{Type: BlockText, Text: s} }
-func ImageBlock(img Image) Block       { return Block{Type: BlockImage, Image: &img} }
-func UserText(s string) Message        { return Message{Role: RoleUser, Blocks: []Block{TextBlock(s)}} }
-func UserBlocks(b ...Block) Message    { return Message{Role: RoleUser, Blocks: b} }
-func AssistantText(s string) Message   { return Message{Role: RoleAssistant, Blocks: []Block{TextBlock(s)}} }
+func TextBlock(s string) Block      { return Block{Type: BlockText, Text: s} }
+func ImageBlock(img Image) Block    { return Block{Type: BlockImage, Image: &img} }
+func UserText(s string) Message     { return Message{Role: RoleUser, Blocks: []Block{TextBlock(s)}} }
+func UserBlocks(b ...Block) Message { return Message{Role: RoleUser, Blocks: b} }
+func AssistantText(s string) Message {
+	return Message{Role: RoleAssistant, Blocks: []Block{TextBlock(s)}}
+}
 func ToolResultBlock(r ToolResult) Block { return Block{Type: BlockToolResult, ToolResult: &r} }
 
 // Text concatenates the text blocks of a message.
@@ -190,7 +192,7 @@ type Response struct {
 	Container string `json:"container,omitempty"`
 }
 
-func (r *Response) Text() string       { return r.Message.Text() }
+func (r *Response) Text() string        { return r.Message.Text() }
 func (r *Response) ToolUses() []ToolUse { return r.Message.ToolUses() }
 
 type EventType string

@@ -50,5 +50,7 @@ export const coach: Record<keyof typeof en, string> = {
 	'coach.undo.undone': 'Dibatalkan',
 	'coach.safety.title': 'Yang ini perlu ditangani dengan hati-hati',
 	'coach.safety.body':
-		'Sebagian hal ini lebih baik dibahas bersama dokter atau tenaga profesional kesehatan mental. Kalau kamu sedang merasa berat, ceritakan ke orang yang kamu percaya. Dalam keadaan darurat, hubungi nomor darurat setempat.'
+		'Sebagian hal ini lebih baik dibahas bersama dokter atau tenaga profesional kesehatan mental. Kalau kamu sedang merasa berat, ceritakan ke orang yang kamu percaya. Dalam keadaan darurat, hubungi nomor darurat setempat.',
+	'coach.search_results': 'Hasil pencarian web',
+	'coach.sources': 'Sumber',
 };

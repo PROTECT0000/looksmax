@@ -198,6 +198,7 @@ func runScenario(ctx context.Context, client llm.Client, sc Scenario, logger *sl
 	profile := agent.Profile{
 		Name: "coach", Prompt: "coach", Task: "coach", Tools: names, Effort: llm.EffortMedium,
 		MaxSteps: 8, MaxTokens: 8192, RiskCheck: true,
+		ServerTools: []llm.ServerTool{{Type: llm.ServerToolWebSearch, MaxUses: 3}},
 	}
 	runner := agent.NewRunner(agent.RunnerDeps{
 		LLM: client, Registry: reg, Store: agent.NewMemStore(), Profiles: map[string]agent.Profile{"coach": profile},

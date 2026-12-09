@@ -6,8 +6,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"sort"
 	"strings"
+	"sync"
 
 	"github.com/openai/openai-go/v4"
 	"github.com/openai/openai-go/v4/option"
@@ -176,8 +178,16 @@ func (c *openAIClient) Stream(ctx context.Context, req Request, onEvent func(Str
 
 // ---- request building ----
 
+// oaiServerToolsOnce logs (once) that server tools are not supported by this adapter.
+var oaiServerToolsOnce sync.Once
+
 func (c *openAIClient) buildParams(req Request) (openai.ChatCompletionNewParams, string, error) {
 	model := modelFor(c.cfg, req)
+	if len(req.ServerTools) > 0 {
+		oaiServerToolsOnce.Do(func() {
+			slog.Debug("llm: openai-compatible adapter ignores server tools (e.g. web_search)")
+		})
+	}
 	params := openai.ChatCompletionNewParams{
 		Model:               shared.ChatModel(model),
 		MaxCompletionTokens: openai.Int(maxTokensFor(req)),

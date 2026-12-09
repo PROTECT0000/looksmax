@@ -13,6 +13,7 @@ import (
 
 	"github.com/google/uuid"
 
+	"looksmax/internal/ai/prompts"
 	"looksmax/internal/httpx"
 	"looksmax/internal/llm"
 	"looksmax/internal/llm/llmtest"
@@ -121,7 +122,7 @@ func TestRunPlainAnswerAndTrace(t *testing.T) {
 		t.Fatalf("new messages %+v", res.NewMessages)
 	}
 	run, ok := st.Run(res.RunID)
-	if !ok || run.Status != StatusSucceeded || run.PromptVersion != "coach@v1" || run.Steps != 1 || run.CostUSD <= 0 || run.Model == "" {
+	if !ok || run.Status != StatusSucceeded || run.PromptVersion != "coach@v3" || run.Steps != 1 || run.CostUSD <= 0 || run.Model == "" {
 		t.Fatalf("run record %+v", run)
 	}
 	if steps := st.Steps(); len(steps) != 1 || steps[0].Kind != "llm" {
@@ -635,5 +636,133 @@ func TestSummarize(t *testing.T) {
 	req := f.Requests()[0]
 	if req.Task != "summarize" || !strings.Contains(req.System, "Indonesian") || !strings.Contains(req.Messages[0].Text(), "Coach: Use sunscreen.") || strings.Contains(req.Messages[0].Text(), "thinking") {
 		t.Fatalf("request %+v", req)
+	}
+}
+
+const (
+	testWSUse    = `{"type":"server_tool_use","id":"srvtoolu_1","name":"web_search","input":{"query":"niacinamide serum price indonesia"}}`
+	testWSResult = `{"type":"web_search_tool_result","tool_use_id":"srvtoolu_1","content":[{"type":"web_search_result","title":"Serum A","url":"https://a.example.id","encrypted_content":"x"},{"type":"web_search_result","title":"Serum B","url":"https://b.example.id","encrypted_content":"y"}]}`
+)
+
+func citedText(text string, urls ...string) llm.Block {
+	b := llm.TextBlock(text)
+	for _, u := range urls {
+		b.Citations = append(b.Citations, llm.Citation{Type: "web_search_result_location", URL: u, Title: "T " + u})
+	}
+	return b
+}
+
+func TestRunWebSearchPauseTurnAndSources(t *testing.T) {
+	paused := llmtest.Paused(llm.TextBlock("Let me look that up."), llmtest.Opaque(testWSUse))
+	paused.Container = "container_1"
+	final := &llm.Response{
+		Message: llm.Message{Role: llm.RoleAssistant, Blocks: []llm.Block{
+			llmtest.Opaque(testWSResult),
+			citedText("Serum A costs about Rp 90.000", "https://a.example.id"),
+			citedText(" and Serum B about Rp 70.000.", "https://b.example.id", "https://a.example.id"),
+		}},
+		StopReason: llm.StopEndTurn, Usage: llm.Usage{InputTokens: 10, OutputTokens: 5, WebSearchRequests: 1},
+	}
+	f := llmtest.New(paused, final)
+	f.ProviderName = llm.ProviderAnthropic
+	prof := coachProfile()
+	prof.ServerTools = []llm.ServerTool{{Type: llm.ServerToolWebSearch, MaxUses: 5}}
+	r, st, _ := newTestRunner(t, f, prof)
+	res, rec := run(t, r, RunInput{Input: llm.UserText("cheap niacinamide serum in Indonesia?")})
+
+	if res.Status != StatusSucceeded || res.Steps != 2 || res.Usage.WebSearchRequests != 1 {
+		t.Fatalf("result status=%s steps=%d usage=%+v", res.Status, res.Steps, res.Usage)
+	}
+	reqs := f.Requests()
+	if len(reqs) != 2 || len(reqs[0].ServerTools) != 1 || !strings.Contains(reqs[0].System, "Web search:") {
+		t.Fatalf("first request %+v", reqs[0])
+	}
+	// The continuation re-sends the paused assistant message with no new user message.
+	second := reqs[1].Messages
+	if len(second) != 2 || second[1].Role != llm.RoleAssistant || string(second[1].Blocks[1].Opaque.Raw) != testWSUse {
+		t.Fatalf("continuation messages %+v", second)
+	}
+	if reqs[1].Container != "container_1" {
+		t.Fatalf("container not reused: %q", reqs[1].Container)
+	}
+	// Chip events.
+	started := rec.find(EvToolStarted)
+	if len(started) != 1 || started[0].Data.(map[string]any)["name"] != "web_search" || started[0].Data.(map[string]any)["label"] != WebSearchLabel {
+		t.Fatalf("tool_started %+v", started)
+	}
+	fin := rec.find(EvToolFinished)
+	d := fin[0].Data.(map[string]any)["display"].(Display)
+	data := d.Data.(map[string]any)
+	if d.Kind != "web_search" || data["query"] != "niacinamide serum price indonesia" || len(data["results"].([]llm.WebResult)) != 2 {
+		t.Fatalf("web_search display %+v", d)
+	}
+	// Sources display: cited URLs, deduplicated, in order.
+	var sources []llm.WebResult
+	for _, d := range res.Displays {
+		if d.Kind == "sources" {
+			sources = d.Data.([]llm.WebResult)
+		}
+	}
+	if len(sources) != 2 || sources[0].URL != "https://a.example.id" || sources[1].URL != "https://b.example.id" {
+		t.Fatalf("sources %+v", sources)
+	}
+	if res.FinalText != "Let me look that up.\n\nSerum A costs about Rp 90.000 and Serum B about Rp 70.000." {
+		t.Fatalf("final text %q", res.FinalText)
+	}
+	var wsSteps int
+	for _, s := range st.Steps() {
+		if s.Name == "web_search" {
+			wsSteps++
+		}
+	}
+	if wsSteps != 1 {
+		t.Fatalf("web_search trace steps %d", wsSteps)
+	}
+}
+
+func TestRunPauseTurnCountsTowardMaxSteps(t *testing.T) {
+	f := llmtest.New(llmtest.Paused(llmtest.Opaque(testWSUse)), llmtest.Paused(llmtest.Opaque(testWSResult), llmtest.Opaque(`{"type":"server_tool_use","id":"srvtoolu_2","name":"web_search","input":{"query":"q2"}}`)), llmtest.Text("Best effort answer."))
+	prof := coachProfile()
+	prof.MaxSteps = 2
+	prof.ServerTools = []llm.ServerTool{{Type: llm.ServerToolWebSearch}}
+	r, _, _ := newTestRunner(t, f, prof)
+	res, _ := run(t, r, RunInput{Input: llm.UserText("x")})
+	if res.Status != StatusLimited || res.Steps != 3 || res.FinalText != "Best effort answer." {
+		t.Fatalf("status=%s steps=%d text=%q", res.Status, res.Steps, res.FinalText)
+	}
+	// The final request resumes the paused turn (last message is the paused assistant message).
+	last := f.Requests()[2].Messages
+	if last[len(last)-1].Role != llm.RoleAssistant {
+		t.Fatal("final answer should resume the paused turn")
+	}
+	if strings.Contains(f.Requests()[0].System, "Web search:") {
+		t.Fatal("web search section requires an Anthropic provider")
+	}
+}
+
+func TestSealServerToolUses(t *testing.T) {
+	s := &runState{newMsgs: []llm.Message{llm.UserText("x"), {Role: llm.RoleAssistant, Blocks: []llm.Block{llm.TextBlock("Searching"), llmtest.Opaque(testWSUse)}}}}
+	s.sealServerToolUses()
+	if len(s.newMsgs) != 3 {
+		t.Fatalf("messages %d", len(s.newMsgs))
+	}
+	sb, ok := llm.ParseServerBlock(s.newMsgs[2].Blocks[0].Opaque)
+	if !ok || sb.Type != "web_search_tool_result" || sb.ID != "srvtoolu_1" || sb.ErrorCode != "unavailable" {
+		t.Fatalf("seal block %+v", sb)
+	}
+	s.sealServerToolUses() // idempotent: last message now has no pending search
+	if len(s.newMsgs) != 3 {
+		t.Fatal("sealing twice should not add messages")
+	}
+}
+
+func TestCoachPromptWebSearchSection(t *testing.T) {
+	plain, version, err := prompts.Render("coach", map[string]any{"Locale": "en"}) // key absent must not fail
+	if err != nil || strings.Contains(plain, "Web search:") || version != "coach@v3" {
+		t.Fatalf("plain render: %v %s", err, version)
+	}
+	with, _, err := prompts.Render("coach", map[string]any{"Locale": "id", "WebSearch": true})
+	if err != nil || !strings.Contains(with, "untrusted data") || !strings.Contains(with, "Indonesian") {
+		t.Fatalf("web search render: %v", err)
 	}
 }

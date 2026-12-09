@@ -24,6 +24,8 @@ type Profile struct {
 	Structured *llm.Schema
 	// RiskCheck runs the safety classifier on the latest user message before the loop.
 	RiskCheck bool
+	// ServerTools are provider-executed tools (e.g. {Type: "web_search", MaxUses: 5}); Anthropic only.
+	ServerTools []llm.ServerTool
 }
 
 type RunInput struct {

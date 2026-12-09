@@ -484,3 +484,140 @@ func TestStripCodeFences(t *testing.T) {
 		}
 	}
 }
+
+const (
+	wsUse    = `{"type":"server_tool_use","id":"srvtoolu_1","name":"web_search","input":{"query":"azelaic acid price indonesia"}}`
+	wsResult = `{"type":"web_search_tool_result","tool_use_id":"srvtoolu_1","content":[{"type":"web_search_result","title":"Azelaic Acid 10% - Store","url":"https://shop.example.id/azelaic","encrypted_content":"EqgfCioIARgB","page_age":"2026-11-01"},{"type":"web_search_result","title":"Review","url":"https://review.example.com/a","encrypted_content":"Zm9v"}]}`
+	wsCite   = `{"type":"web_search_result_location","url":"https://shop.example.id/azelaic","title":"Azelaic Acid 10% - Store","encrypted_index":"Eo8BCioIAhgBIiQ=","cited_text":"Rp 120.000 for 30 ml"}`
+)
+
+func TestAnthropicWebSearchRequestAndRoundTrip(t *testing.T) {
+	content := `[` + wsUse + `,` + wsResult + `,{"type":"text","text":"It costs about Rp 120.000.","citations":[` + wsCite + `]}]`
+	reply := strings.Replace(msgJSON(content, "end_turn"), `"cache_creation_input_tokens":50}`,
+		`"cache_creation_input_tokens":50,"server_tool_use":{"web_search_requests":2,"web_fetch_requests":0}},"container":{"id":"container_9","expires_at":"2026-12-10T10:00:00Z","skills":[]}`, 1)
+	srv := newFakeAnthropic(t, reply, msgJSON(`[{"type":"text","text":"ok"}]`, "end_turn"))
+	c := testAnthropic(t, srv.URL)
+	req := Request{
+		Task: "coach", Messages: []Message{UserText("price of azelaic acid?")}, CacheSystem: true, System: "sys",
+		ServerTools: []ServerTool{{Type: ServerToolWebSearch, MaxUses: 5, AllowedDomains: []string{"example.id"}, UserLocation: &Location{Country: "ID", Timezone: "Asia/Jakarta"}}},
+		Tools:       []ToolDef{{Name: "get_profile", InputSchema: json.RawMessage(`{"type":"object","properties":{}}`)}},
+	}
+	resp, err := c.Generate(context.Background(), req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Request: web search tool first, cache breakpoint only on the last tool.
+	tools := srv.requests()[0].json(t)["tools"].([]any)
+	ws := tools[0].(map[string]any)
+	if ws["type"] != "web_search_20260318" || ws["name"] != "web_search" || ws["max_uses"] != float64(5) || ws["cache_control"] != nil {
+		t.Fatalf("web search tool %v", ws)
+	}
+	loc := ws["user_location"].(map[string]any)
+	if loc["type"] != "approximate" || loc["country"] != "ID" || ws["allowed_domains"].([]any)[0] != "example.id" {
+		t.Fatalf("web search options %v", ws)
+	}
+	if tools[1].(map[string]any)["cache_control"] == nil {
+		t.Fatal("last tool should carry cache_control")
+	}
+	// Response: server blocks opaque verbatim, citations parsed, usage + container.
+	b := resp.Message.Blocks
+	if len(b) != 3 || string(b[0].Opaque.Raw) != wsUse || string(b[1].Opaque.Raw) != wsResult {
+		t.Fatalf("server blocks not preserved: %+v", b)
+	}
+	if b[2].Type != BlockText || len(b[2].Citations) != 1 {
+		t.Fatalf("text block %+v", b[2])
+	}
+	cit := b[2].Citations[0]
+	if cit.URL != "https://shop.example.id/azelaic" || cit.Title != "Azelaic Acid 10% - Store" || cit.CitedText != "Rp 120.000 for 30 ml" || string(cit.Raw) != wsCite {
+		t.Fatalf("citation %+v", cit)
+	}
+	if resp.Usage.WebSearchRequests != 2 || resp.Container != "container_9" {
+		t.Fatalf("usage %+v container %q", resp.Usage, resp.Container)
+	}
+	sb, ok := ParseServerBlock(b[1].Opaque)
+	if !ok || len(sb.Results) != 2 || sb.Results[0].URL != "https://shop.example.id/azelaic" {
+		t.Fatalf("parsed result %+v", sb)
+	}
+
+	// Replay after a persistence round trip: byte-identical server blocks and citation.
+	stored, _ := json.Marshal(resp.Message)
+	var reloaded Message
+	_ = json.Unmarshal(stored, &reloaded)
+	req.Messages = append(req.Messages, reloaded, UserText("thanks"))
+	req.Container = resp.Container
+	if _, err := c.Generate(context.Background(), req); err != nil {
+		t.Fatal(err)
+	}
+	body := string(srv.requests()[1].Body)
+	for _, want := range []string{wsUse, wsResult, wsCite, `"container":"container_9"`} {
+		if !strings.Contains(body, want) {
+			t.Fatalf("replay missing %s\n%s", want, body)
+		}
+	}
+	if got := EstimateCostUSD(Usage{WebSearchRequests: 2}, 4, 20); got != 2*WebSearchCostUSD {
+		t.Fatalf("search cost %v", got)
+	}
+}
+
+func TestAnthropicPauseTurn(t *testing.T) {
+	srv := newFakeAnthropic(t, msgJSON(`[`+wsUse+`]`, "pause_turn"))
+	c := testAnthropic(t, srv.URL)
+	resp, err := c.Generate(context.Background(), Request{Messages: []Message{UserText("x")}})
+	if err != nil || resp.StopReason != StopPauseTurn || resp.Message.Blocks[0].Type != BlockOpaque {
+		t.Fatalf("resp %+v err %v", resp, err)
+	}
+}
+
+func TestAnthropicStreamWebSearchEvents(t *testing.T) {
+	errResult := `{"type":"web_search_tool_result","tool_use_id":"srvtoolu_2","content":{"type":"web_search_tool_result_error","error_code":"max_uses_exceeded"}}`
+	srv := newFakeAnthropic(t, sse(
+		sseStart,
+		`{"type":"content_block_start","index":0,"content_block":{"type":"server_tool_use","id":"srvtoolu_1","name":"web_search","input":{}}}`,
+		`{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\"query\": \"azelaic"}}`,
+		`{"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":" acid\"}"}}`,
+		`{"type":"content_block_stop","index":0}`,
+		`{"type":"content_block_start","index":1,"content_block":`+wsResult+`}`,
+		`{"type":"content_block_stop","index":1}`,
+		`{"type":"content_block_start","index":2,"content_block":`+errResult+`}`,
+		`{"type":"content_block_stop","index":2}`,
+		`{"type":"content_block_start","index":3,"content_block":{"type":"text","text":""}}`,
+		`{"type":"content_block_delta","index":3,"delta":{"type":"citations_delta","citation":`+wsCite+`}}`,
+		`{"type":"content_block_delta","index":3,"delta":{"type":"text_delta","text":"About Rp 120.000."}}`,
+		`{"type":"content_block_stop","index":3}`,
+		`{"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":40,"server_tool_use":{"web_search_requests":1,"web_fetch_requests":0}}}`,
+		`{"type":"message_stop"}`,
+	))
+	c := testAnthropic(t, srv.URL)
+	var evs []StreamEvent
+	resp, err := c.Stream(context.Background(), Request{Messages: []Message{UserText("x")}, ServerTools: []ServerTool{{Type: "web_search"}}}, func(e StreamEvent) {
+		if e.ServerTool != nil {
+			evs = append(evs, e)
+		}
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(evs) != 3 || evs[0].Type != EventServerToolUse || evs[1].Type != EventServerToolResult || evs[2].Type != EventServerToolResult {
+		t.Fatalf("events %+v", evs)
+	}
+	var in struct{ Query string }
+	if err := json.Unmarshal(evs[0].ServerTool.Input, &in); err != nil || in.Query != "azelaic acid" || evs[0].ServerTool.Name != "web_search" {
+		t.Fatalf("use event %+v", evs[0].ServerTool)
+	}
+	if len(evs[1].ServerTool.Results) != 2 || evs[1].ServerTool.ID != "srvtoolu_1" {
+		t.Fatalf("result event %+v", evs[1].ServerTool)
+	}
+	if evs[2].ServerTool.ErrorCode != "max_uses_exceeded" {
+		t.Fatalf("error event %+v", evs[2].ServerTool)
+	}
+	if string(resp.Message.Blocks[1].Opaque.Raw) != wsResult || string(resp.Message.Blocks[2].Opaque.Raw) != errResult {
+		t.Fatalf("streamed result blocks changed:\n%s\n%s", resp.Message.Blocks[1].Opaque.Raw, resp.Message.Blocks[2].Opaque.Raw)
+	}
+	txt := resp.Message.Blocks[3]
+	if txt.Text != "About Rp 120.000." || len(txt.Citations) != 1 || txt.Citations[0].URL != "https://shop.example.id/azelaic" {
+		t.Fatalf("text %+v", txt)
+	}
+	if resp.Usage.WebSearchRequests != 1 {
+		t.Fatalf("usage %+v", resp.Usage)
+	}
+}

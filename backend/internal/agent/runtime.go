@@ -108,6 +108,9 @@ type runState struct {
 	status   string
 	errText  string
 	streamed bool
+
+	container     string            // provider container id reused within the run (server tools)
+	searchQueries map[string]string // server tool use id -> web search query
 }
 
 func (s *runState) emit(t EventType, data any) {
@@ -169,6 +172,7 @@ func (r *runner) Run(ctx context.Context, in RunInput, emit func(Event)) (*RunRe
 		data[k] = v
 	}
 	data["Locale"] = locale
+	data["WebSearch"] = hasWebSearch(prof.ServerTools) && r.deps.LLM.Provider() == llm.ProviderAnthropic
 	system, version, err := prompts.Render(prof.Prompt, data)
 	if err != nil {
 		return nil, err
@@ -176,7 +180,7 @@ func (r *runner) Run(ctx context.Context, in RunInput, emit func(Event)) (*RunRe
 
 	s := &runState{
 		r: r, in: in, prof: prof, runID: uuid.New(), locale: locale, emitFn: emit,
-		system: system, version: version, tools: map[string]Tool{}, seen: map[string]int{},
+		system: system, version: version, tools: map[string]Tool{}, seen: map[string]int{}, searchQueries: map[string]string{},
 	}
 	for _, t := range r.toolsFor(prof) {
 		s.tools[t.Name] = t
@@ -227,6 +231,10 @@ func (r *runner) Run(ctx context.Context, in RunInput, emit func(Event)) (*RunRe
 	if prof.Structured != nil && s.status == StatusSucceeded {
 		r.ensureStructured(runCtx, callerCtx, s)
 	}
+	s.sealServerToolUses()
+	if src := sourcesDisplay(s.newMsgs); src != nil {
+		s.displays = append(s.displays, *src)
+	}
 
 	res := &RunResult{
 		RunID: s.runID, NewMessages: s.newMsgs, Usage: s.usage, Steps: s.steps, Status: s.status,
@@ -268,13 +276,10 @@ func (r *runner) loop(ctx context.Context, s *runState) string {
 		if s.prof.TokenBudget > 0 && totalTokens(s.usage) >= s.prof.TokenBudget {
 			return "token_budget"
 		}
-		tools := s.defs
-		system := s.system
+		req := s.request(s.system, true)
 		if s.noTools {
-			tools = toolsForNoToolTurn(s.wire, s.defs)
-			system += safeModeInstruction(s.flags)
+			req = s.request(s.system+safeModeInstruction(s.flags), false)
 		}
-		req := s.request(system, tools)
 		resp, err := r.callModel(ctx, s, req, "turn")
 		if err != nil {
 			if errors.Is(err, llm.ErrRefusal) {
@@ -297,6 +302,11 @@ func (r *runner) loop(ctx context.Context, s *runState) string {
 			s.texts = append(s.texts, t)
 		}
 		uses := resp.ToolUses()
+		if resp.StopReason == llm.StopPauseTurn && len(uses) == 0 {
+			// A server tool loop paused: re-send the conversation (ending with the paused assistant
+			// message, no new user message) so the provider resumes. Counts toward MaxSteps.
+			continue
+		}
 		if len(uses) == 0 {
 			s.status = StatusSucceeded
 			return ""
@@ -309,11 +319,20 @@ func (r *runner) loop(ctx context.Context, s *runState) string {
 	}
 }
 
-func (s *runState) request(system string, tools []llm.ToolDef) llm.Request {
-	return llm.Request{
-		Task: s.prof.Task, System: system, Messages: s.wire, Tools: tools,
+// request builds a model request. With withTools=false the turn must not use tools: definitions are
+// still sent when the history already contains tool blocks (some providers require them), and the
+// system prompt is expected to forbid tool use.
+func (s *runState) request(system string, withTools bool) llm.Request {
+	req := llm.Request{
+		Task: s.prof.Task, System: system, Messages: s.wire,
 		MaxTokens: s.prof.MaxTokens, Effort: s.prof.Effort, ResponseSchema: s.prof.Structured, CacheSystem: true,
+		Container: s.container,
 	}
+	if withTools || historyHasToolBlocks(s.wire) {
+		req.Tools = s.defs
+		req.ServerTools = s.prof.ServerTools
+	}
+	return req
 }
 
 // callModel streams one model turn, forwarding text deltas, and records the llm step.
@@ -321,9 +340,16 @@ func (r *runner) callModel(ctx context.Context, s *runState, req llm.Request, na
 	idx := s.nextStep()
 	start := time.Now()
 	onEvent := func(ev llm.StreamEvent) {
-		if ev.Type == llm.EventTextDelta && s.prof.Structured == nil && ev.Text != "" {
-			s.streamed = true
-			s.emit(EvTextDelta, map[string]any{"text": ev.Text})
+		switch ev.Type {
+		case llm.EventTextDelta:
+			if s.prof.Structured == nil && ev.Text != "" {
+				s.streamed = true
+				s.emit(EvTextDelta, map[string]any{"text": ev.Text})
+			}
+		case llm.EventServerToolUse:
+			r.serverToolStarted(ctx, s, ev.ServerTool)
+		case llm.EventServerToolResult:
+			r.serverToolFinished(ctx, s, ev.ServerTool)
 		}
 	}
 	resp, err := r.deps.LLM.Stream(ctx, req, onEvent)
@@ -337,6 +363,9 @@ func (r *runner) callModel(ctx context.Context, s *runState, req llm.Request, na
 		s.usage.Add(resp.Usage)
 		if resp.Model != "" {
 			s.model = resp.Model
+		}
+		if resp.Container != "" {
+			s.container = resp.Container
 		}
 		step.InputTokens = resp.Usage.InputTokens + resp.Usage.CacheReadTokens + resp.Usage.CacheWriteTokens
 		step.OutputTokens = resp.Usage.OutputTokens
@@ -388,7 +417,7 @@ func (r *runner) finalAnswer(callerCtx, runCtx context.Context, s *runState, lim
 	if s.noTools {
 		system += safeModeInstruction(s.flags)
 	}
-	req := s.request(system, toolsForNoToolTurn(s.wire, s.defs))
+	req := s.request(system, false)
 	resp, err := r.callModel(ctx, s, req, "final_answer")
 	if err != nil || resp.StopReason == llm.StopRefusal {
 		if errors.Is(err, llm.ErrRefusal) || (resp != nil && resp.StopReason == llm.StopRefusal) {
@@ -455,7 +484,7 @@ func (r *runner) ensureStructured(runCtx, callerCtx context.Context, s *runState
 		return
 	}
 	s.append(llm.UserText(repairText))
-	resp, err := r.callModel(ctx, s, s.request(s.system, toolsForNoToolTurn(s.wire, s.defs)), "structured_repair")
+	resp, err := r.callModel(ctx, s, s.request(s.system, false), "structured_repair")
 	if err != nil {
 		s.status, s.errText = StatusFailed, "invalid_structured_output"
 		metrics.LLMStructuredRepairs.WithLabelValues(s.prof.Task, "error").Inc()
@@ -535,18 +564,21 @@ func (r *runner) prepareHistory(ctx context.Context, msgs []llm.Message) []llm.M
 	return out
 }
 
-// toolsForNoToolTurn returns the tool definitions to send on a turn where tools must not be used.
-// Tool definitions are omitted unless the conversation already contains tool blocks (some providers
-// reject tool_use/tool_result history without tool definitions); the prompt then forbids tool calls.
-func toolsForNoToolTurn(msgs []llm.Message, defs []llm.ToolDef) []llm.ToolDef {
+// historyHasToolBlocks reports whether the conversation contains client or server tool blocks.
+func historyHasToolBlocks(msgs []llm.Message) bool {
 	for _, m := range msgs {
 		for _, b := range m.Blocks {
 			if b.Type == llm.BlockToolUse || b.Type == llm.BlockToolResult {
-				return defs
+				return true
+			}
+			if b.Type == llm.BlockOpaque {
+				if _, ok := llm.ParseServerBlock(b.Opaque); ok {
+					return true
+				}
 			}
 		}
 	}
-	return nil
+	return false
 }
 
 func totalTokens(u llm.Usage) int {

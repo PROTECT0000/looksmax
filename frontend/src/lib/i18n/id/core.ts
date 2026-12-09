@@ -162,6 +162,7 @@ export const core: Record<keyof typeof en, string> = {
 	'tool.recall_memories': 'Mengingat yang pernah kamu ceritakan…',
 	'tool.save_memory': 'Menyimpan untuk nanti…',
 	'tool.forget_memory': 'Menghapus dari ingatan…',
+	'tool.web_search': 'Mencari di web…',
 	'tool.search_foods': 'Mencari makanan…',
 	'tool.search_hairstyles': 'Melihat-lihat gaya rambut…',
 	'tool.search_products': 'Mencari produk skincare…',

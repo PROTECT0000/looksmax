@@ -45,7 +45,7 @@ func TestDomainPromptsRender(t *testing.T) {
 			t.Errorf("%s: %v", name, err)
 			continue
 		}
-		if !strings.HasSuffix(version, "@v1") {
+		if !strings.HasPrefix(version, name+"@v") {
 			t.Errorf("%s: version %q", name, version)
 		}
 		if !strings.Contains(text, "Safety rules") || !strings.Contains(text, "Indonesian") {

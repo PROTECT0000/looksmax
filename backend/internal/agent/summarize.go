@@ -52,6 +52,10 @@ func Transcript(msgs []llm.Message) string {
 				}
 			case llm.BlockImage:
 				parts = append(parts, "[photo]")
+			case llm.BlockOpaque:
+				if sb, ok := llm.ParseServerBlock(b.Opaque); ok && sb.Type == "server_tool_use" {
+					parts = append(parts, fmt.Sprintf("[web search %s]", truncate(string(sb.Input), 300)))
+				}
 			case llm.BlockToolUse:
 				if b.ToolUse != nil {
 					parts = append(parts, fmt.Sprintf("[called %s %s]", b.ToolUse.Name, truncate(string(b.ToolUse.Input), 300)))

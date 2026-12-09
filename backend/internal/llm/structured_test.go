@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	dto "github.com/prometheus/client_model/go"
+
 	"looksmax/internal/llm"
 	"looksmax/internal/llm/llmtest"
 )
@@ -159,5 +161,22 @@ func TestFakeEmbedderDeterministic(t *testing.T) {
 	}
 	if d := dot(v[0], v[2]); d > 0.9 {
 		t.Fatalf("different texts too similar: %v", d)
+	}
+}
+
+func TestInstrumentCountsWebSearches(t *testing.T) {
+	resp := llmtest.Text("found it")
+	resp.Usage.WebSearchRequests = 3
+	resp.Model = "model-ws-test"
+	c := llm.Instrument(llmtest.New(resp), llm.InstrumentOptions{})
+	if _, err := c.Generate(context.Background(), llm.Request{Task: "ws_task"}); err != nil {
+		t.Fatal(err)
+	}
+	var m dto.Metric
+	if err := llm.LLMWebSearches.WithLabelValues("model-ws-test", "ws_task").Write(&m); err != nil {
+		t.Fatal(err)
+	}
+	if m.GetCounter().GetValue() != 3 {
+		t.Fatalf("web searches counter %v", m.GetCounter().GetValue())
 	}
 }

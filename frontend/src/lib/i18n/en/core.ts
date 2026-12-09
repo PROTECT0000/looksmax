@@ -161,6 +161,7 @@ export const core = {
 	'tool.recall_memories': 'Remembering what you told me…',
 	'tool.save_memory': 'Saving that for later…',
 	'tool.forget_memory': 'Forgetting that…',
+	'tool.web_search': 'Searching the web…',
 	'tool.search_foods': 'Looking up foods…',
 	'tool.search_hairstyles': 'Browsing hairstyles…',
 	'tool.search_products': 'Searching skincare products…',

@@ -1,8 +1,9 @@
 <script lang="ts">
 	// Step 7: three guided face photos (front + side required, 45° optional).
 	import { onMount, untrack } from 'svelte';
-	import { Check, Lightbulb } from '@lucide/svelte';
+	import { Check } from '@lucide/svelte';
 	import StepFrame from './StepFrame.svelte';
+	import PhotoRules from './PhotoRules.svelte';
 	import PhotoCapture from '#lib/components/ui/PhotoCapture.svelte';
 	import { api } from '#lib/api/client.js';
 	import { t } from '#lib/i18n/i18n.svelte.js';
@@ -96,9 +97,5 @@
 		/>
 	{/key}
 
-	<ul class="flex flex-col gap-2 rounded-[var(--radius-card)] bg-surface p-4 text-[13px] leading-relaxed text-muted">
-		<li class="flex gap-2"><Lightbulb size={16} class="mt-0.5 shrink-0 text-fat" />{t('photo.guide_hint')}</li>
-		<li class="flex gap-2"><Lightbulb size={16} class="mt-0.5 shrink-0 text-fat" />{t('photo.guide_hint2')}</li>
-		<li class="flex gap-2"><Lightbulb size={16} class="mt-0.5 shrink-0 text-fat" />{t('onboarding.s7.tip_distance')}</li>
-	</ul>
+	<PhotoRules />
 </StepFrame>

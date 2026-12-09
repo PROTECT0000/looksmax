@@ -527,7 +527,7 @@ export interface Conversation {
 	updated_at: string;
 }
 export interface Display {
-	kind: 'tool_call' | 'action' | 'card' | 'undo';
+	kind: 'tool_call' | 'action' | 'card' | 'undo' | 'web_search' | 'sources' | 'search_results';
 	tool_name?: string;
 	tool_use_id?: string;
 	data: unknown;
