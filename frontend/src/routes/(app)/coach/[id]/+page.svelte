@@ -2,7 +2,7 @@
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
 	import { tick } from 'svelte';
-	import { ArrowUp, ChevronLeft, ImagePlus, Square, X } from '@lucide/svelte';
+	import { ArrowUp, ChevronLeft, ImagePlus, Square, X, Zap } from '@lucide/svelte';
 	import Skeleton from '#lib/components/ui/Skeleton.svelte';
 	import ErrorState from '#lib/components/ui/ErrorState.svelte';
 	import MessageView from '#lib/components/coach/MessageView.svelte';
@@ -20,12 +20,11 @@
 
 	$effect(() => {
 		const c = chat;
+		// Draft chats get their real URL as soon as the first message creates the conversation.
+		c.onCreated = (id) => replaceState(`/coach/${id}`, {});
 		c.load().then(async () => {
 			const q = page.url.searchParams.get('q');
-			if (q && c.messages.length === 0) {
-				replaceState(`/coach/${c.id}`, {});
-				send(q);
-			}
+			if (q && c.messages.length === 0) send(q);
 			await tick();
 			scrollToEnd(false);
 		});
@@ -96,10 +95,20 @@
 	<a href="/coach" class="grid size-11 place-items-center rounded-full text-muted active:text-text" aria-label={t('common.back')}>
 		<ChevronLeft size={24} />
 	</a>
-	<div class="min-w-0">
+	<div class="min-w-0 flex-1">
 		<h1 class="text-[17px] font-semibold">{t('coach.title')}</h1>
 		{#if chat.streaming}<p class="text-xs text-muted">{t('coach.typing')}</p>{/if}
 	</div>
+	<button
+		type="button"
+		class="mr-1 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold transition-colors {chat.instant
+			? 'bg-inverse text-inverse-text'
+			: 'bg-surface-2 text-muted'}"
+		aria-pressed={chat.instant}
+		onclick={() => chat.setInstant(!chat.instant)}
+	>
+		<Zap size={14} fill={chat.instant ? 'currentColor' : 'none'} />{t('coach.instant')}
+	</button>
 </div>
 
 <div class="flex flex-col gap-5 pb-36" aria-live="polite">

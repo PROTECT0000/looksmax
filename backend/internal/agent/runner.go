@@ -41,6 +41,8 @@ type RunInput struct {
 	Context string
 	// PromptData is passed to the profile's prompt template.
 	PromptData map[string]any
+	// Instant runs a fast turn: low effort and no web search. Regular tools stay available.
+	Instant bool
 }
 
 type RunResult struct {

@@ -134,15 +134,38 @@ function fromHistory(m: ChatMessage): UIMessage {
 }
 
 export class Chat {
+	/** Instant mode: fast low-effort answers without tool calls. Remembered across sessions. */
+	instant = $state(typeof localStorage !== 'undefined' && localStorage.getItem('lm_coach_instant') === '1');
+	setInstant(on: boolean) {
+		this.instant = on;
+		try {
+			localStorage.setItem('lm_coach_instant', on ? '1' : '0');
+		} catch {
+			/* private mode */
+		}
+	}
 	messages = $state<UIMessage[]>([]);
 	loading = $state(true);
 	loadError = $state<unknown>(null);
 	streaming = $state(false);
 	private controller: AbortController | null = null;
 
+	/** Called once a draft chat ("new") gets its real conversation id on the first send. */
+	onCreated?: (id: string) => void;
+
 	constructor(public id: string) {}
 
+	/** A draft chat has no conversation on the server yet. */
+	get isDraft() {
+		return this.id === 'new' || this.id === '';
+	}
+
 	async load() {
+		if (this.isDraft) {
+			this.messages = [];
+			this.loading = false;
+			return;
+		}
 		this.loading = true;
 		this.loadError = null;
 		try {
@@ -168,9 +191,14 @@ export class Chat {
 		this.streaming = true;
 		this.controller = new AbortController();
 		try {
+			if (this.isDraft) {
+				const { id } = await api.post<{ id: string }>('/coach/conversations');
+				this.id = id;
+				this.onCreated?.(id);
+			}
 			await postSSE(
 				`/coach/conversations/${this.id}/messages`,
-				{ text, photo_ids },
+				{ text, photo_ids, mode: this.instant ? 'instant' : undefined },
 				(event, data) => this.apply(msg, event, (data ?? {}) as Rec),
 				this.controller.signal
 			);

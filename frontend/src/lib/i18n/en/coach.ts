@@ -50,5 +50,6 @@ export const coach = {
 	'coach.safety.body':
 		'Some of this is better handled with a doctor or a mental health professional. If you’re struggling, talk to someone you trust. In an emergency, call your local emergency number.',
 	'coach.search_results': 'Searched on the web',
+	'coach.instant': 'Instant',
 	'coach.sources': 'Sources',
 };

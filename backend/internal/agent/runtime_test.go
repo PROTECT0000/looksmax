@@ -766,3 +766,24 @@ func TestCoachPromptWebSearchSection(t *testing.T) {
 		t.Fatalf("web search render: %v", err)
 	}
 }
+
+func TestRunInstantModeLowEffortNoWebSearch(t *testing.T) {
+	f := llmtest.New(llmtest.ToolCall(llmtest.Use("g1", "get_profile", nil)), llmtest.Text("Quick answer."))
+	prof := coachProfile("get_profile")
+	prof.Effort = llm.EffortMedium
+	prof.ServerTools = []llm.ServerTool{{Type: llm.ServerToolWebSearch, MaxUses: 5}}
+	called := false
+	tool := readTool("get_profile", func(ctx context.Context) (any, error) { called = true; return map[string]any{"ok": true}, nil })
+	r, _, _ := newTestRunner(t, f, prof, tool)
+	res, _ := run(t, r, RunInput{Input: llm.UserText("What's my goal?"), Instant: true})
+	if !called {
+		t.Fatal("regular tools must still run in instant mode")
+	}
+	reqs := f.RequestsFor("coach")
+	if len(reqs) == 0 || len(reqs[0].Tools) == 0 || reqs[0].ServerTools != nil || reqs[0].Effort != llm.EffortLow || !strings.Contains(reqs[0].System, "Instant mode") {
+		t.Fatalf("instant request: tools=%d server=%v effort=%s", len(reqs[0].Tools), reqs[0].ServerTools, reqs[0].Effort)
+	}
+	if res.Status != StatusSucceeded || !strings.Contains(res.FinalText, "Quick answer.") {
+		t.Fatalf("status %s text %q", res.Status, res.FinalText)
+	}
+}

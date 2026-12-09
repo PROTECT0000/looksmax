@@ -172,10 +172,24 @@ func (r *runner) Run(ctx context.Context, in RunInput, emit func(Event)) (*RunRe
 		data[k] = v
 	}
 	data["Locale"] = locale
-	data["WebSearch"] = hasWebSearch(prof.ServerTools) && r.deps.LLM.Provider() == llm.ProviderAnthropic
+	if in.Instant {
+		prof.Effort = llm.EffortLow
+		if prof.MaxTokens == 0 || prof.MaxTokens > 2000 {
+			prof.MaxTokens = 2000
+		}
+		// No web search. The server tool definition is only kept when earlier turns already contain
+		// web search blocks (the provider needs it to accept that history); the instruction forbids using it.
+		if !historyHasServerBlocks(in.History) {
+			prof.ServerTools = nil
+		}
+	}
+	data["WebSearch"] = !in.Instant && hasWebSearch(prof.ServerTools) && r.deps.LLM.Provider() == llm.ProviderAnthropic
 	system, version, err := prompts.Render(prof.Prompt, data)
 	if err != nil {
 		return nil, err
+	}
+	if in.Instant {
+		system += instantInstruction
 	}
 
 	s := &runState{
@@ -278,7 +292,7 @@ func (r *runner) loop(ctx context.Context, s *runState) string {
 		}
 		req := s.request(s.system, true)
 		if s.noTools {
-			req = s.request(s.system+safeModeInstruction(s.flags), false)
+			req = s.request(s.system+s.noToolsInstruction(), false)
 		}
 		resp, err := r.callModel(ctx, s, req, "turn")
 		if err != nil {
@@ -415,7 +429,7 @@ func (r *runner) finalAnswer(callerCtx, runCtx context.Context, s *runState, lim
 	s.sealToolUses()
 	system := s.system + limitInstruction(limit)
 	if s.noTools {
-		system += safeModeInstruction(s.flags)
+		system += s.noToolsInstruction()
 	}
 	req := s.request(system, false)
 	resp, err := r.callModel(ctx, s, req, "final_answer")
@@ -581,6 +595,20 @@ func historyHasToolBlocks(msgs []llm.Message) bool {
 	return false
 }
 
+// historyHasServerBlocks reports whether earlier turns contain provider server-tool blocks (e.g. web search).
+func historyHasServerBlocks(msgs []llm.Message) bool {
+	for _, m := range msgs {
+		for _, b := range m.Blocks {
+			if b.Type == llm.BlockOpaque {
+				if _, ok := llm.ParseServerBlock(b.Opaque); ok {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
 func totalTokens(u llm.Usage) int {
 	return u.InputTokens + u.OutputTokens + u.CacheReadTokens + u.CacheWriteTokens
 }
@@ -667,6 +695,19 @@ func limitInstruction(limit string) string {
 	return "\n\nRun limit reached (" + limit + "). Do not call any tools now. Give your best final answer with the information you already have, " +
 		"and say briefly what you could not finish or check."
 }
+
+// noToolsInstruction explains why tools are off this turn (safety flags and/or Instant mode).
+func (s *runState) noToolsInstruction() string {
+	out := ""
+	if len(s.flags) > 0 {
+		out += safeModeInstruction(s.flags)
+	}
+	return out
+}
+
+const instantInstruction = "\n\nInstant mode for this turn: answer fast and keep it to 1-3 short sentences. " +
+	"Use tools only when the answer really needs the user's data or an action, and keep tool calls to a minimum. " +
+	"Do not search the web; if a good answer needs fresh information from the internet, say so briefly and suggest turning Instant mode off."
 
 func safeModeInstruction(categories []string) string {
 	return "\n\nSafety mode for this turn (risk check flagged: " + strings.Join(categories, ", ") + "). Do not call any tools. " +

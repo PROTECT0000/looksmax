@@ -39,12 +39,12 @@
 	role="radiogroup"
 	aria-label={label}
 	tabindex="-1"
-	class="relative flex rounded-full bg-surface-2 p-1 {size === 'sm' ? 'h-9' : 'h-11'} {cls}"
+	class="relative flex rounded-full bg-surface-2 p-0.5 {size === 'sm' ? 'h-8' : 'h-10'} {cls}"
 	{onkeydown}
 >
 	<span
-		class="absolute top-1 bottom-1 left-1 rounded-full bg-surface-3 transition-transform duration-200 ease-[var(--ease-out-quint)]"
-		style:width="calc((100% - 8px) / {options.length})"
+		class="absolute top-0.5 bottom-0.5 left-0.5 rounded-full bg-surface-3 transition-transform duration-200 ease-[var(--ease-out-quint)]"
+		style:width="calc((100% - 4px) / {options.length})"
 		style:transform="translateX({idx * 100}%)"
 		aria-hidden="true"
 	></span>

@@ -21,14 +21,12 @@
 		list.load();
 	});
 
+	// A new chat is only a draft until the first message is sent; the conversation is created then.
 	let creating = $state(false);
 	async function startChat(q?: string) {
 		creating = true;
 		try {
-			const { id } = await api.post<{ id: string }>('/coach/conversations');
-			await goto(q ? `/coach/${id}?q=${encodeURIComponent(q)}` : `/coach/${id}`);
-		} catch {
-			toast.error(t('common.error'));
+			await goto(q ? `/coach/new?q=${encodeURIComponent(q)}` : '/coach/new');
 		} finally {
 			creating = false;
 		}

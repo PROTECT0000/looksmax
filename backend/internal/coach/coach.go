@@ -283,6 +283,8 @@ func stripImageData(m llm.Message) llm.Message {
 }
 
 type postIn struct {
+	// Mode is "instant" for a fast, tool-free answer; anything else is the normal coach.
+	Mode string `json:"mode,omitempty"`
 	Text     string      `json:"text"`
 	PhotoIDs []uuid.UUID `json:"photo_ids"`
 }
@@ -412,7 +414,7 @@ func (s *Service) postMessage(w http.ResponseWriter, r *http.Request) {
 	cid := st.id
 	res, runErr := s.Runner().Run(ctx, agent.RunInput{
 		Profile: "coach", UserID: uid, Locale: locale, ConversationID: &cid,
-		History: st.history, Input: input, Context: userCtx,
+		History: st.history, Input: input, Context: userCtx, Instant: in.Mode == "instant",
 	}, emit)
 	if runErr != nil && res == nil {
 		code, msg := "agent_failed", "the coach could not answer, please try again"
