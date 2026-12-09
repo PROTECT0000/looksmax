@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { Camera, Check, Images, Plus, ScanFace } from '@lucide/svelte';
@@ -32,15 +33,24 @@
 	});
 	const o = $derived(overview.data);
 
-	// Photos, oldest first. Compare defaults to oldest vs newest.
-	const photos = $derived([...(o?.photos ?? [])].sort((a, b) => (a.taken_at ?? '').localeCompare(b.taken_at ?? '')));
+	// Photos, oldest first. Compare only ever pairs photos of the same angle (front with front, side with side).
+	type Angle = 'front' | 'side' | 'angle45';
+	const angleOf = (kind: string | undefined): Angle | null =>
+		kind === 'face_front' || kind === 'progress' ? 'front' : kind === 'face_side' ? 'side' : kind === 'face_45' ? 'angle45' : null;
+	const allPhotos = $derived([...(o?.photos ?? [])].sort((a, b) => (a.taken_at ?? '').localeCompare(b.taken_at ?? '')));
+	const angles = $derived((['front', 'side', 'angle45'] as Angle[]).filter((a) => allPhotos.some((p) => angleOf(p.kind) === a)));
+	let angle = $state<Angle>('front');
+	$effect(() => {
+		if (angles.length && !angles.includes(angle)) angle = angles[0];
+	});
+	const photos = $derived(allPhotos.filter((p) => angleOf(p.kind) === angle));
 	let beforeId = $state<string | null>(null);
 	let afterId = $state<string | null>(null);
 	let pickSlot = $state<'before' | 'after'>('after');
 	$effect(() => {
 		if (photos.length >= 2) {
 			if (!photos.some((p) => p.id === beforeId)) beforeId = photos[0].id;
-			if (!photos.some((p) => p.id === afterId)) afterId = photos[photos.length - 1].id;
+			if (!photos.some((p) => p.id === afterId) || afterId === beforeId) afterId = photos[photos.length - 1].id;
 		}
 	});
 	const before = $derived(photos.find((p) => p.id === beforeId) ?? null);
@@ -160,7 +170,14 @@
 	<div class="flex flex-col gap-6">
 		<section class="flex flex-col gap-3">
 			<h2 class="px-1 text-[17px] font-semibold">{t('me.progress.photos')}</h2>
-			{#if before && after}
+			{#if angles.length > 1}
+				<SegmentedControl
+					label={t('me.progress.angle')}
+					options={angles.map((a) => ({ value: a, label: t(`onboarding.s7.${a}`) }))}
+					bind:value={angle}
+				/>
+			{/if}
+			{#if photos.length >= 2 && before && after}
 				<CompareSlider {before} {after} beforeLines={thirdsByPhoto[before.id] ?? []} afterLines={thirdsByPhoto[after.id] ?? []} />
 				<div class="flex items-center gap-2">
 					<span class="text-[13px] text-muted">{t('me.progress.pick_for')}</span>
@@ -189,6 +206,15 @@
 							{/if}
 						</button>
 					{/each}
+				</div>
+			{:else if photos.length === 1}
+				<div class="flex items-center gap-4 rounded-[var(--radius-card)] bg-surface p-4">
+					<img src={photos[0].url} alt="" class="h-24 w-[72px] shrink-0 rounded-2xl object-cover" />
+					<div class="min-w-0">
+						<p class="text-[15px] font-semibold">{t('me.progress.one_photo')}</p>
+						<p class="mt-1 text-[13px] leading-snug text-muted">{t('me.progress.one_photo_body')}</p>
+						<Button size="sm" class="mt-3" onclick={() => (photoOpen = true)}><Camera size={16} />{t('me.progress.add_photo')}</Button>
+					</div>
 				</div>
 			{:else}
 				<EmptyState icon={Images} title={t('me.progress.no_photos')} body={t('me.progress.no_photos_body')} class="rounded-[var(--radius-card)] bg-surface">
@@ -259,7 +285,12 @@
 <MetricsSheet bind:open={metricsOpen} onsaved={() => overview.load()} />
 
 <BottomSheet bind:open={photoOpen} title={t('me.progress.add_photo')} description={t('me.progress.photo_hint')}>
-	<PhotoCapture kind="progress" guide="front" facing="user" onuploaded={onPhoto} />
+	<PhotoCapture
+		kind={angle === 'side' ? 'face_side' : angle === 'angle45' ? 'face_45' : 'progress'}
+		guide={angle}
+		facing="user"
+		onuploaded={onPhoto}
+	/>
 </BottomSheet>
 
 <BottomSheet bind:open={reanalyzeOpen} title={t('me.progress.reanalyze')} description={t('me.progress.reanalyze_hint')} dismissible={job.status !== 'running'}>

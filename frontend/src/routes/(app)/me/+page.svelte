@@ -53,7 +53,6 @@
 	<div class="grid size-14 shrink-0 place-items-center rounded-full bg-surface-3 text-lg font-semibold">{initials}</div>
 	<div class="min-w-0 flex-1">
 		<p class="truncate text-[17px] font-semibold">{session.user?.display_name || t('me.no_name')}</p>
-		<p class="truncate text-[13px] text-muted">{session.user?.email}</p>
 		{#if today.data}
 			<div class="mt-2 flex items-center gap-3">
 				<span class="num inline-flex items-center gap-1 text-[13px] font-medium"><Flame size={14} class="text-energy" />{t('streak.days', { n: today.data.streak })}</span>

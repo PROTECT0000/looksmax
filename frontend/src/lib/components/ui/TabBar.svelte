@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Apple, Camera, Dumbbell, MessageCircle, Sun } from '@lucide/svelte';
+	import { Apple, Camera, Dumbbell, Sun } from '@lucide/svelte';
 	import { t } from '#lib/i18n/i18n.svelte.js';
+	import AiSparkle from '#lib/components/brand/AiSparkle.svelte';
 
 	let { onCamera }: { onCamera?: () => void } = $props();
 
@@ -9,7 +10,7 @@
 		{ href: '/today', key: 'nav.today', icon: Sun },
 		{ href: '/nutrition', key: 'nav.nutrition', icon: Apple },
 		{ href: '/train', key: 'nav.train', icon: Dumbbell },
-		{ href: '/coach', key: 'nav.coach', icon: MessageCircle }
+		{ href: '/coach', key: 'nav.coach', icon: null }
 	];
 	const left = tabs.slice(0, 2);
 	const right = tabs.slice(2);
@@ -24,7 +25,12 @@
 		class="flex min-h-12 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors {on ? 'text-text' : 'text-muted'}"
 		aria-current={on ? 'page' : undefined}
 	>
-		<Icon size={22} strokeWidth={on ? 2.4 : 1.8} />
+		{#if Icon}
+			<Icon size={22} strokeWidth={on ? 2.4 : 1.8} />
+		{:else}
+			<!-- Coach uses the AI mark; it inherits the tab's muted/active text color. -->
+			<AiSparkle size={22} />
+		{/if}
 		<span>{t(item.key)}</span>
 	</a>
 {/snippet}

@@ -23,6 +23,8 @@ func (s *Service) Routes(r chi.Router) {
 	r.Put("/skincare/routine/{slot}", httpx.Handler(s.putRoutine))
 	r.Post("/skincare/routine/generate", httpx.Handler(s.generate))
 	r.Post("/skincare/check-conflicts", httpx.Handler(s.checkConflicts))
+	r.Get("/skincare/actives", httpx.Handler(s.activesAutocomplete))
+	r.Post("/skincare/steps/howto", httpx.Handler(s.stepHowto))
 	r.Post("/skincare/products/scan", httpx.Handler(s.scan))
 	r.Get("/skincare/products", httpx.Handler(s.products))
 	r.Get("/skincare/products/{id}/dupes", httpx.Handler(s.dupes))

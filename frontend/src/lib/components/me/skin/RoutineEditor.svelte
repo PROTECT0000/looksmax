@@ -2,6 +2,8 @@
 	// AM or PM routine steps with an edit mode: hold-and-drag to reorder, edit in a sheet, add, remove → PUT /skincare/routine/{slot}.
 	import { Pencil, Plus, Trash2 } from '@lucide/svelte';
 	import SortableList from '#lib/components/ui/SortableList.svelte';
+	import StepNameInput, { type Picked } from './StepNameInput.svelte';
+	import AiSparkle from '#lib/components/brand/AiSparkle.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import BottomSheet from '#lib/components/ui/BottomSheet.svelte';
 	import FormField from '#lib/components/ui/FormField.svelte';
@@ -49,9 +51,14 @@
 	let fCategory = $state('');
 	let fInstructions = $state('');
 	let fFrequency = $state<Frequency | null>('daily');
+	let fProductId = $state<string | null>(null);
+	let howtoLoading = $state(false);
+	let howtoNotes = $state<{ cautions: string[]; conflicts: { a: string; b: string; severity: string; advice: string }[] } | null>(null);
 	function openStep(i: number | null) {
 		editIdx = i;
 		const s = i !== null ? draft[i] : null;
+		fProductId = s?.product_id ?? null;
+		howtoNotes = null;
 		fName = s?.name ?? '';
 		fCategory = s?.category ?? '';
 		fInstructions = s?.instructions ?? '';
@@ -67,13 +74,44 @@
 			category: fCategory.trim(),
 			instructions: fInstructions.trim(),
 			frequency: fFrequency ?? 'daily',
-			product_id: editIdx !== null ? draft[editIdx].product_id : null
+			product_id: fProductId
 		};
 		draft = editIdx !== null ? draft.map((s, i) => (i === editIdx ? step : s)) : [...draft, step];
 		sheetOpen = false;
 	}
 	const freqs: Frequency[] = ['daily', '2-3x_week', 'weekly'];
-	const categories = ['cleanser', 'toner', 'serum', 'treatment', 'moisturizer', 'sunscreen', 'exfoliant', 'mask'];
+	const categories = ['cleanser', 'toner', 'serum', 'treatment', 'exfoliant', 'moisturizer', 'sunscreen', 'other'];
+
+	function picked(p: Picked) {
+		fCategory = p.category;
+		fProductId = p.product_id;
+		howtoNotes = null;
+	}
+
+	// Ask the AI for how-to-use instructions for the typed/selected product or active.
+	async function generateHowto() {
+		howtoLoading = true;
+		try {
+			const res = await api.post<{
+				instructions: string;
+				frequency: Frequency;
+				cautions: string[];
+				conflicts: { a: string; b: string; severity: string; advice: string }[];
+			}>('/skincare/steps/howto', {
+				name: fName.trim(),
+				category: categories.includes(fCategory.trim()) ? fCategory.trim() : '',
+				slot,
+				product_id: fProductId
+			});
+			fInstructions = res.instructions;
+			fFrequency = res.frequency;
+			howtoNotes = res.cautions.length || res.conflicts.length ? { cautions: res.cautions, conflicts: res.conflicts } : null;
+		} catch {
+			toast.error(t('common.error'));
+		} finally {
+			howtoLoading = false;
+		}
+	}
 </script>
 
 {#if view.length === 0 && !editing}
@@ -141,7 +179,7 @@
 <BottomSheet bind:open={sheetOpen} title={t(editIdx === null ? 'me.skin.add_step' : 'me.skin.edit_step')}>
 	<form class="flex flex-col gap-4 pt-2" onsubmit={commitStep}>
 		<FormField label={t('me.skin.step_name')} id="step-name">
-			<input id="step-name" class="field" bind:value={fName} required />
+			<StepNameInput id="step-name" bind:value={fName} onpick={picked} />
 		</FormField>
 		<FormField label={t('me.skin.step_category')} id="step-cat">
 			<input id="step-cat" class="field" bind:value={fCategory} list="skin-cats" required />
@@ -151,6 +189,19 @@
 		</FormField>
 		<FormField label={t('me.skin.step_instructions')} id="step-ins">
 			<textarea id="step-ins" class="field" rows="3" bind:value={fInstructions}></textarea>
+			<Button type="button" variant="secondary" size="sm" class="mt-2 self-start" loading={howtoLoading} disabled={!fName.trim()} onclick={generateHowto}>
+				{#if !howtoLoading}<AiSparkle size={15} />{/if}{t('me.skin.howto_ai')}
+			</Button>
+			{#if howtoNotes}
+				<ul class="mt-2 flex flex-col gap-1.5 rounded-2xl bg-warning/10 p-3 text-[13px] leading-snug">
+					{#each howtoNotes.conflicts as c (c.a + c.b)}
+						<li class="text-text"><span class="font-semibold text-warning">{c.a} + {c.b}:</span> {c.advice}</li>
+					{/each}
+					{#each howtoNotes.cautions as note (note)}
+						<li class="text-muted">• {note}</li>
+					{/each}
+				</ul>
+			{/if}
 		</FormField>
 		<FormField label={t('me.skin.step_frequency')}>
 			<ChoiceChips label={t('me.skin.step_frequency')} size="sm" options={freqs.map((f) => ({ value: f, label: t(`me.skin.freq.${f}`) }))} bind:value={fFrequency} />
