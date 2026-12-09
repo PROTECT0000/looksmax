@@ -153,80 +153,86 @@ body {
 	}
 }
 
-/* Hide scrollbars on horizontal scrollers (date strips, chip rows) but keep them scrollable. */
-.no-scrollbar {
-	scrollbar-width: none;
-}
-.no-scrollbar::-webkit-scrollbar {
-	display: none;
-}
+/*
+ * Component classes live in the components layer so Tailwind utilities on the same element
+ * (e.g. pl-11 next to an icon, h-14, bg-*) override them.
+ */
+@layer components {
+	/* Hide scrollbars on horizontal scrollers (date strips, chip rows) but keep them scrollable. */
+	.no-scrollbar {
+		scrollbar-width: none;
+	}
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
 
-/* Text field used across forms. */
-.field {
-	height: 3rem;
-	width: 100%;
-	border-radius: 1rem;
-	background: var(--lm-surface-2);
-	padding: 0 1rem;
-	font-size: 15px;
-	color: var(--lm-text);
-	outline: none;
-}
-.field::placeholder {
-	color: var(--lm-subtle);
-}
-.field:focus {
-	box-shadow: 0 0 0 2px var(--lm-border);
-}
-textarea.field {
-	height: auto;
-	padding: 0.75rem 1rem;
-	resize: none;
-}
+	/* Text field used across forms. */
+	.field {
+		height: 3rem;
+		width: 100%;
+		border-radius: 1rem;
+		background: var(--lm-surface-2);
+		padding: 0 1rem;
+		font-size: 15px;
+		color: var(--lm-text);
+		outline: none;
+	}
+	.field::placeholder {
+		color: var(--lm-subtle);
+	}
+	.field:focus {
+		box-shadow: 0 0 0 2px var(--lm-border);
+	}
+	textarea.field {
+		height: auto;
+		padding: 0.75rem 1rem;
+		resize: none;
+	}
 
-/* Range slider styled as a pill track. */
-.range {
-	-webkit-appearance: none;
-	appearance: none;
-	width: 100%;
-	height: 44px;
-	background: transparent;
-	--fill: 50%;
-	--track: var(--lm-surface-3);
-	--accent: var(--lm-text);
-}
-.range::-webkit-slider-runnable-track {
-	height: 6px;
-	border-radius: 999px;
-	background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
-}
-.range::-moz-range-track {
-	height: 6px;
-	border-radius: 999px;
-	background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
-}
-.range::-webkit-slider-thumb {
-	-webkit-appearance: none;
-	margin-top: -11px;
-	width: 28px;
-	height: 28px;
-	border-radius: 999px;
-	background: var(--lm-text);
-	border: 4px solid var(--lm-surface);
-	box-shadow: 0 0 0 1px var(--lm-border);
-}
-.range::-moz-range-thumb {
-	width: 22px;
-	height: 22px;
-	border-radius: 999px;
-	background: var(--lm-text);
-	border: 4px solid var(--lm-surface);
-}
+	/* Range slider styled as a pill track. */
+	.range {
+		-webkit-appearance: none;
+		appearance: none;
+		width: 100%;
+		height: 44px;
+		background: transparent;
+		--fill: 50%;
+		--track: var(--lm-surface-3);
+		--accent: var(--lm-text);
+	}
+	.range::-webkit-slider-runnable-track {
+		height: 6px;
+		border-radius: 999px;
+		background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+	}
+	.range::-moz-range-track {
+		height: 6px;
+		border-radius: 999px;
+		background: linear-gradient(to right, var(--accent) var(--fill), var(--track) var(--fill));
+	}
+	.range::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		margin-top: -11px;
+		width: 28px;
+		height: 28px;
+		border-radius: 999px;
+		background: var(--lm-text);
+		border: 4px solid var(--lm-surface);
+		box-shadow: 0 0 0 1px var(--lm-border);
+	}
+	.range::-moz-range-thumb {
+		width: 22px;
+		height: 22px;
+		border-radius: 999px;
+		background: var(--lm-text);
+		border: 4px solid var(--lm-surface);
+	}
 
-/* Numbers line up in tables, tiles and charts. */
-.num {
-	font-variant-numeric: tabular-nums;
-	font-feature-settings: 'tnum' 1;
+	/* Numbers line up in tables, tiles and charts. */
+	.num {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: 'tnum' 1;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
