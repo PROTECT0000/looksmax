@@ -40,13 +40,13 @@
 				<li class="flex min-h-11 items-center gap-3" aria-current={state === 'active' ? 'step' : undefined}>
 					<span
 						class="grid size-7 shrink-0 place-items-center rounded-full transition-colors {state === 'done'
-							? 'bg-inverse text-inverse-text'
+							? 'text-positive'
 							: state === 'active'
 								? ''
 								: 'bg-surface-2'}"
 					>
 						{#if state === 'done'}
-							<Check size={15} strokeWidth={3} />
+							<Check size={22} strokeWidth={3} />
 						{:else if state === 'active'}
 							<span class="size-5 animate-spin rounded-full border-[2.5px] border-text border-t-transparent"></span>
 						{/if}
