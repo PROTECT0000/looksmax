@@ -76,7 +76,7 @@ type classPattern struct {
 }
 
 var classPatterns = []classPattern{
-	{Retinoid, regexp.MustCompile(`\b(retinol|retinal|retinaldehyde|adapalene|tretinoin|tazarotene|retinyl \w+|hydroxypinacolone retinoate|retinoid)\b`)},
+	{Retinoid, regexp.MustCompile(`\b(retinol|retinal|retinaldehyde|adapalene|tretinoin|tazarotene|trifarotene|retinyl \w+|hydroxypinacolone retinoate|retinoid)\b`)},
 	{AHA, regexp.MustCompile(`\b(glycolic|lactic|mandelic|malic|tartaric) acid\b`)},
 	{BHA, regexp.MustCompile(`\b(salicylic acid|betaine salicylate|willow bark)\b`)},
 	{PHA, regexp.MustCompile(`\b(gluconolactone|lactobionic acid|polyhydroxy acid)\b`)},

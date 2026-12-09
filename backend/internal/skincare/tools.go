@@ -40,7 +40,7 @@ type RoutineChange struct {
 
 func productBrief(p Product) map[string]any {
 	return map[string]any{"id": p.ID, "name": strings.TrimSpace(p.Brand + " " + p.Name), "category": p.Category,
-		"price_tier": p.PriceTier, "actives": p.Actives, "description": p.Description}
+		"price_tier": p.PriceTier, "actives": p.Actives, "description": p.Description, "prescription_only": p.Rx}
 }
 
 func parseIDs(in []string) ([]uuid.UUID, error) {
@@ -58,11 +58,11 @@ func parseIDs(in []string) ([]uuid.UUID, error) {
 func (s *Service) Tools() []agent.Tool {
 	return []agent.Tool{
 		agent.NewTool(agent.Spec{Name: "search_products", Label: "Searching skincare products", Kind: agent.KindRead,
-			Description: "Search the skincare product catalog (generic product archetypes plus products users scanned) by need, active or category."},
+			Description: "Search the skincare product catalog (generic product archetypes plus products users scanned) by need, active or category. Results with prescription_only=true are prescription drugs (obat keras): only discuss them as something to ask a dermatologist about, never as something to start on their own."},
 			func(ctx context.Context, env agent.ToolEnv, in searchProductsIn) (agent.ToolResult, error) {
 				var out []map[string]any
 				err := env.Tx(ctx, func(tx pgx.Tx) error {
-					ps, err := s.SearchProducts(ctx, tx, in.Query, in.Category, in.MaxPriceTier, 8)
+					ps, err := s.SearchProducts(ctx, tx, in.Query, in.Category, in.MaxPriceTier, RxAny, 8)
 					for _, p := range ps {
 						out = append(out, productBrief(p))
 					}

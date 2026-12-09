@@ -96,6 +96,12 @@
 <BottomSheet bind:open title={product?.name ?? ''} description={product?.brand || undefined}>
 	{#if product}
 		<div class="flex flex-col gap-5 pb-1">
+			{#if product.rx}
+				<p class="flex gap-2 rounded-2xl bg-negative/10 px-4 py-3 text-[13px] leading-snug">
+					<CircleAlert size={17} class="mt-0.5 shrink-0 text-negative" />
+					<span><span class="font-semibold">{t('me.skin.catalog.rx_title')}</span> <span class="text-muted">{t('me.skin.catalog.rx_note')}</span></span>
+				</p>
+			{/if}
 			<div class="flex flex-wrap gap-1.5">
 				<Badge tone="neutral" dot={false}>{tOr(`me.skin.cat.${product.category}`, product.category)}</Badge>
 				{#if product.price_tier}<Badge tone="neutral" dot={false}>{tOr(`me.skin.price.${product.price_tier}`, product.price_tier)}</Badge>{/if}

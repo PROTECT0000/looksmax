@@ -21,16 +21,18 @@
 	let query = $state('');
 	let category = $state('');
 	let price = $state('');
+	let rx = $state('');
 
 	const results = resource(() =>
 		api.get<Product[]>('/skincare/products', {
-			query: { q: query || undefined, category: category || undefined, max_price_tier: price || undefined, limit: 60 }
+			query: { q: query || undefined, category: category || undefined, max_price_tier: price || undefined, rx: rx || undefined, limit: 60 }
 		})
 	);
 	$effect(() => {
 		void query;
 		void category;
 		void price;
+		void rx;
 		results.load();
 	});
 	const setQuery = debounce((v: string) => (query = v.trim()), 300);
@@ -72,6 +74,16 @@
 		options={[{ value: '', label: t('me.skin.catalog.any_price') }, ...PRICES.map((p) => ({ value: p, label: t(`me.skin.catalog.max_price.${p}`) }))]}
 		bind:value={price}
 	/>
+	<ChoiceChips
+		size="sm"
+		label={t('me.skin.catalog.rx_filter')}
+		options={[
+			{ value: '', label: t('me.skin.catalog.rx_all') },
+			{ value: 'exclude', label: t('me.skin.catalog.rx_otc') },
+			{ value: 'only', label: t('me.skin.catalog.rx') }
+		]}
+		bind:value={rx}
+	/>
 
 	{#if results.initial}
 		{#each [0, 1, 2, 3, 4] as i (i)}<Skeleton class="h-20 w-full" rounded="rounded-2xl" />{/each}
@@ -92,6 +104,7 @@
 						}}
 					>
 						<span class="text-[15px] font-medium">{p.name}</span>
+						{#if p.rx}<span class="text-[12px] font-semibold text-negative">{t('me.skin.catalog.rx')}</span>{/if}
 						<span class="text-[13px] text-muted">
 							{[p.brand, tOr(`me.skin.cat.${p.category}`, p.category), p.price_tier ? tOr(`me.skin.price.${p.price_tier}`, p.price_tier) : '']
 								.filter(Boolean)

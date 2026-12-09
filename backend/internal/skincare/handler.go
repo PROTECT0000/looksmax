@@ -166,10 +166,14 @@ func (s *Service) products(w http.ResponseWriter, r *http.Request) error {
 	if cat != "" && !kit.OneOf(cat, Categories...) {
 		return httpx.Validation(map[string]string{"category": "invalid category"})
 	}
+	rx := r.URL.Query().Get("rx")
+	if !kit.OneOf(rx, RxAny, RxOnly, RxExclude) {
+		return httpx.Validation(map[string]string{"rx": "must be only or exclude"})
+	}
 	var out []Product
 	err := s.DB.WithUserTx(r.Context(), httpx.UserID(r.Context()), func(tx pgx.Tx) error {
 		var err error
-		out, err = s.SearchProducts(r.Context(), tx, q, cat, r.URL.Query().Get("max_price_tier"), kit.QueryInt(r, "limit", 30, 1, 100))
+		out, err = s.SearchProducts(r.Context(), tx, q, cat, r.URL.Query().Get("max_price_tier"), rx, kit.QueryInt(r, "limit", 30, 1, 100))
 		return err
 	})
 	if err != nil {

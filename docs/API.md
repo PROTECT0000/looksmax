@@ -67,7 +67,7 @@ InsightKey ∈ `tasks, calories, macros, weight_trend, workouts_week, habit_grid
 `POST /skincare/check-conflicts {ingredients?: [string], product_ids?: [uuid]}` → `{conflicts: [{a, b, severity: high|medium|low, reason, advice}]}`
 `POST /skincare/products/scan {photo_id}` → `{job_id}`, result `ProductScan`:
 `{product: Product, fit: {score: 1-10, summary, good: [string], watch: [string]}, conflicts: [...], photo: Photo, annotations: [Annotation]}` (ingredient line boxes; category `ok|watch|conflict`, payload `{ingredient, note}`)
-`GET /skincare/products?q=&category=` → `[Product]`; `GET /skincare/products/{id}/dupes` → `[Product & {similarity}]`
+`GET /skincare/products?q=&category=&max_price_tier=&rx=only|exclude` → `[Product]` (`Product.rx` = prescription-only / obat keras); `GET /skincare/products/{id}/dupes` → `[Product & {similarity}]`
 `Product {id, name, brand, category, price_tier, ingredients, actives, description}`
 `GET /skincare/logs` → `[{id, logged_on, condition, notes, photo?: Photo, annotations?}]`; `POST /skincare/logs {photo_id?, condition: 1-5, notes}`
 

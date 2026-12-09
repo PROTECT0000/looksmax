@@ -57,6 +57,8 @@ type Product struct {
 	Ingredients []string  `json:"ingredients"`
 	Actives     []string  `json:"actives"`
 	Description string    `json:"description"`
+	// Rx marks prescription-only products (Indonesian "obat keras"): use only under a doctor's supervision.
+	Rx bool `json:"rx"`
 }
 
 type Step struct {
@@ -75,11 +77,11 @@ type Routine struct {
 	PM       []Step   `json:"pm"`
 }
 
-const productColumns = `id, name, brand, category, price_tier, ingredients, actives, description`
+const productColumns = `id, name, brand, category, price_tier, ingredients, actives, description, rx`
 
 func scanProduct(r pgx.Row) (Product, error) {
 	var p Product
-	err := r.Scan(&p.ID, &p.Name, &p.Brand, &p.Category, &p.PriceTier, &p.Ingredients, &p.Actives, &p.Description)
+	err := r.Scan(&p.ID, &p.Name, &p.Brand, &p.Category, &p.PriceTier, &p.Ingredients, &p.Actives, &p.Description, &p.Rx)
 	return p, err
 }
 
@@ -118,9 +120,22 @@ func ProductsByID(ctx context.Context, tx pgx.Tx, ids []uuid.UUID) ([]Product, e
 	return out, nil
 }
 
-// SearchProducts runs hybrid search with optional category / max price tier filters.
-func (s *Service) SearchProducts(ctx context.Context, tx pgx.Tx, q, category, maxTier string, limit int) ([]Product, error) {
+// Prescription filter for SearchProducts.
+const (
+	RxAny     = ""        // over-the-counter and prescription products
+	RxOnly    = "only"    // prescription products only
+	RxExclude = "exclude" // over-the-counter only
+)
+
+// SearchProducts runs hybrid search with optional category / max price tier / prescription filters.
+func (s *Service) SearchProducts(ctx context.Context, tx pgx.Tx, q, category, maxTier, rx string, limit int) ([]Product, error) {
 	var filters []vectorsearch.Filter
+	switch rx {
+	case RxOnly:
+		filters = append(filters, vectorsearch.F("t.rx", nil))
+	case RxExclude:
+		filters = append(filters, vectorsearch.F("NOT t.rx", nil))
+	}
 	if category != "" {
 		filters = append(filters, vectorsearch.F("t.category = @category", pgx.NamedArgs{"category": category}))
 	}
@@ -356,7 +371,7 @@ func (s *Service) GenerateRoutine(ctx context.Context, job jobs.Job, rep jobs.Re
 		queries := append([]string{p.Skin.SkinType + " skin"}, p.Skin.Concerns...)
 		for _, cat := range []string{"cleanser", "moisturizer", "sunscreen", "serum", "exfoliant", "treatment"} {
 			for _, q := range queries {
-				ps, err := s.SearchProducts(ctx, tx, q+" "+cat, cat, p.BudgetTier, 3)
+				ps, err := s.SearchProducts(ctx, tx, q+" "+cat, cat, p.BudgetTier, RxExclude, 3) // generated routines never pick prescription products
 				if err != nil {
 					return err
 				}

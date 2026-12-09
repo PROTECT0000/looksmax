@@ -26,7 +26,7 @@ func (s *Service) activesAutocomplete(w http.ResponseWriter, r *http.Request) er
 	}
 	if len([]rune(q)) >= 2 {
 		err := s.DB.WithUserTx(r.Context(), httpx.UserID(r.Context()), func(tx pgx.Tx) error {
-			ps, err := s.SearchProducts(r.Context(), tx, q, "", "", 15)
+			ps, err := s.SearchProducts(r.Context(), tx, q, "", "", RxAny, 15)
 			if err != nil {
 				return err
 			}

@@ -256,6 +256,8 @@ export interface Product {
 	ingredients: string[] | string;
 	actives: string[];
 	description: string;
+	/** Prescription-only (obat keras). */
+	rx?: boolean;
 }
 export interface ProductScan {
 	product: Product;

@@ -75,6 +75,7 @@ type product struct {
 	Ingredients []string `json:"ingredients"`
 	Actives     []string `json:"actives"`
 	Description string   `json:"description"`
+	Rx          bool     `json:"rx"`
 }
 
 func main() {
@@ -182,13 +183,13 @@ func run(ctx context.Context, dir string, skipEmbed bool) error {
 			}
 		}
 		for _, p := range prods {
-			if _, err := tx.Exec(ctx, `INSERT INTO skincare_products (slug, name, brand, category, price_tier, ingredients, actives, description)
-				VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+			if _, err := tx.Exec(ctx, `INSERT INTO skincare_products (slug, name, brand, category, price_tier, ingredients, actives, description, rx)
+				VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
 				ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, brand = EXCLUDED.brand, category = EXCLUDED.category, price_tier = EXCLUDED.price_tier,
-					ingredients = EXCLUDED.ingredients, actives = EXCLUDED.actives, description = EXCLUDED.description,
+					ingredients = EXCLUDED.ingredients, actives = EXCLUDED.actives, description = EXCLUDED.description, rx = EXCLUDED.rx,
 					embedding = CASE WHEN (skincare_products.name, skincare_products.brand, skincare_products.category, skincare_products.actives)
 						IS NOT DISTINCT FROM (EXCLUDED.name, EXCLUDED.brand, EXCLUDED.category, EXCLUDED.actives) THEN skincare_products.embedding END`,
-				p.Slug, p.Name, p.Brand, p.Category, p.PriceTier, nn(p.Ingredients), nn(p.Actives), p.Description); err != nil {
+				p.Slug, p.Name, p.Brand, p.Category, p.PriceTier, nn(p.Ingredients), nn(p.Actives), p.Description, p.Rx); err != nil {
 				return fmt.Errorf("product %s: %w", p.Slug, err)
 			}
 		}

@@ -1,1354 +1,1745 @@
 [
-  {
-    "slug": "gentle-hydrating-gel-cleanser",
-    "name": "Gentle Hydrating Gel Cleanser",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Coco-Betaine",
-      "Sodium Cocoyl Glycinate",
-      "Sodium Lauroyl Sarcosinate",
-      "Panthenol",
-      "Sodium Chloride",
-      "Allantoin",
-      "Citric Acid",
-      "Sodium Benzoate",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "panthenol",
-      "allantoin"
-    ],
-    "description": "A mild, sulfate-free gel wash for normal, combination, or sensitive skin. Cleans without leaving the face tight."
-  },
-  {
-    "slug": "gentle-hydrating-cream-cleanser",
-    "name": "Gentle Hydrating Cream Cleanser",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Cetearyl Alcohol",
-      "Caprylic/Capric Triglyceride",
-      "PEG-40 Stearate",
-      "Glyceryl Stearate",
-      "Ceramide NP",
-      "Ceramide AP",
-      "Ceramide EOP",
-      "Phytosphingosine",
-      "Cholesterol",
-      "Sodium Hyaluronate",
-      "Carbomer",
-      "Potassium Phosphate",
-      "Xanthan Gum",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "ceramides",
-      "hyaluronic acid"
-    ],
-    "description": "A non-foaming lotion cleanser for dry, sensitive, or compromised skin. Ceramides help protect the barrier while cleansing."
-  },
-  {
-    "slug": "foaming-facial-cleanser",
-    "name": "Foaming Facial Cleanser with Niacinamide",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Cocamidopropyl Betaine",
-      "Sodium Lauroyl Methyl Isethionate",
-      "Sodium Methyl Cocoyl Taurate",
-      "Niacinamide",
-      "Acrylates Copolymer",
-      "PEG-120 Methyl Glucose Dioleate",
-      "Sodium Chloride",
-      "Citric Acid",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "niacinamide"
-    ],
-    "description": "A gentle foaming wash for normal to oily skin that likes a squeaky-clean feel. Removes excess oil without stripping."
-  },
-  {
-    "slug": "cleansing-balm",
-    "name": "Oil-to-Milk Cleansing Balm",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "mid",
-    "ingredients": [
-      "Ethylhexyl Palmitate",
-      "Caprylic/Capric Triglyceride",
-      "PEG-20 Glyceryl Triisostearate",
-      "Polyethylene",
-      "Squalane",
-      "Simmondsia Chinensis (Jojoba) Seed Oil",
-      "Helianthus Annuus (Sunflower) Seed Oil",
-      "Sorbitan Sesquioleate",
-      "Aqua",
-      "Butylene Glycol",
-      "Tocopherol"
-    ],
-    "actives": [
-      "squalane",
-      "vitamin e"
-    ],
-    "description": "A first-step balm that melts sunscreen, sebum, and makeup and rinses off as a milk. Ideal for anyone wearing daily sunscreen who wants a thorough double cleanse."
-  },
-  {
-    "slug": "salicylic-acid-gel-cleanser",
-    "name": "0.5% Salicylic Acid Acne Gel Cleanser",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Cocamidopropyl Betaine",
-      "Sodium Lauroyl Sarcosinate",
-      "Glycerin",
-      "Salicylic Acid",
-      "Niacinamide",
-      "Zinc PCA",
-      "PEG-150 Pentaerythrityl Tetrastearate",
-      "Sodium Chloride",
-      "Sodium Hydroxide",
-      "Citric Acid",
-      "Sodium Benzoate",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "salicylic acid",
-      "niacinamide",
-      "zinc pca"
-    ],
-    "description": "A daily wash for oily, acne-prone skin with blackheads and clogged pores. Salicylic acid helps keep pores clear."
-  },
-  {
-    "slug": "benzoyl-peroxide-wash",
-    "name": "4% Benzoyl Peroxide Acne Wash",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Benzoyl Peroxide",
-      "Glycerin",
-      "Sodium Cocoyl Isethionate",
-      "Cocamidopropyl Betaine",
-      "Hydroxyethylcellulose",
-      "Ceramide NP",
-      "Niacinamide",
-      "Sodium Hyaluronate",
-      "Carbomer",
-      "Sodium Hydroxide",
-      "Disodium EDTA",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "benzoyl peroxide",
-      "ceramides",
-      "niacinamide",
-      "hyaluronic acid"
-    ],
-    "description": "A short-contact wash for inflammatory acne on the face, chest, or back. Leave on 1–2 minutes before rinsing; can bleach towels and fabric."
-  },
-  {
-    "slug": "low-ph-morning-cleanser",
-    "name": "Low-pH Gentle Morning Cleanser",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Cocamidopropyl Betaine",
-      "Sodium Lauroyl Methyl Isethionate",
-      "Polysorbate 20",
-      "Butylene Glycol",
-      "Saccharomyces Ferment",
-      "Cryptomeria Japonica Leaf Extract",
-      "Nelumbo Nucifera Leaf Extract",
-      "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
-      "Allantoin",
-      "Citric Acid",
-      "Sodium Benzoate"
-    ],
-    "actives": [
-      "tea tree oil",
-      "allantoin"
-    ],
-    "description": "A slightly acidic (pH ~5) gel cleanser for oily and combination skin. Gentle enough for morning use."
-  },
-  {
-    "slug": "micellar-cleansing-water",
-    "name": "Micellar Cleansing Water",
-    "brand": "",
-    "category": "cleanser",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Hexylene Glycol",
-      "Glycerin",
-      "Poloxamer 184",
-      "Disodium Cocoamphodiacetate",
-      "Disodium EDTA",
-      "Polyaminopropyl Biguanide",
-      "Panthenol"
-    ],
-    "actives": [
-      "panthenol"
-    ],
-    "description": "A no-rinse cleansing water for removing sunscreen or light makeup on cotton pads. Good for sensitive skin or as a quick first cleanse."
-  },
-  {
-    "slug": "water-gel-moisturizer",
-    "name": "Water Gel Moisturizer",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Dimethicone",
-      "Butylene Glycol",
-      "Sodium Hyaluronate",
-      "Trehalose",
-      "Sodium Polyacrylate",
-      "Carbomer",
-      "Tromethamine",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "hyaluronic acid"
-    ],
-    "description": "A light, bouncy gel for oily and combination skin in humid climates. Hydrates without heaviness."
-  },
-  {
-    "slug": "ceramide-barrier-cream",
-    "name": "Ceramide Barrier Repair Cream",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Cetearyl Alcohol",
-      "Caprylic/Capric Triglyceride",
-      "Cetyl Alcohol",
-      "Ceteareth-20",
-      "Petrolatum",
-      "Dimethicone",
-      "Ceramide NP",
-      "Ceramide AP",
-      "Ceramide EOP",
-      "Phytosphingosine",
-      "Cholesterol",
-      "Sodium Hyaluronate",
-      "Behentrimonium Methosulfate",
-      "Sodium Lauroyl Lactylate",
-      "Carbomer",
-      "Xanthan Gum",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "ceramides",
-      "hyaluronic acid"
-    ],
-    "description": "A rich, fragrance-free cream for dry or irritated skin and anyone using retinoids. Rebuilds and protects the moisture barrier."
-  },
-  {
-    "slug": "rich-barrier-balm",
-    "name": "Rich Barrier Repair Balm",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "mid",
-    "ingredients": [
-      "Petrolatum",
-      "Paraffinum Liquidum",
-      "Butyrospermum Parkii (Shea) Butter",
-      "Glycerin",
-      "Aqua",
-      "Panthenol",
-      "Cera Alba",
-      "Squalane",
-      "Centella Asiatica Extract",
-      "Madecassoside",
-      "Ceramide NP",
-      "Cholesterol",
-      "Tocopheryl Acetate",
-      "Bisabolol"
-    ],
-    "actives": [
-      "panthenol",
-      "squalane",
-      "centella asiatica",
-      "ceramides",
-      "vitamin e"
-    ],
-    "description": "An occlusive balm for very dry, flaky, or over-exfoliated skin. Use as a final night step or on dry patches."
-  },
-  {
-    "slug": "oil-free-moisturizing-lotion",
-    "name": "Oil-Free Daily Moisturizing Lotion",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Dimethicone",
-      "Niacinamide",
-      "Butylene Glycol",
-      "Cetearyl Alcohol",
-      "Polyacrylamide",
-      "C13-14 Isoparaffin",
-      "Laureth-7",
-      "Panthenol",
-      "Allantoin",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "niacinamide",
-      "panthenol",
-      "allantoin"
-    ],
-    "description": "A non-comedogenic lotion for oily and acne-prone skin. Hydrates without clogging pores."
-  },
-  {
-    "slug": "urea-repair-cream",
-    "name": "10% Urea Repair Cream",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Urea",
-      "Glycerin",
-      "Paraffinum Liquidum",
-      "Cetearyl Alcohol",
-      "Sodium Lactate",
-      "Lactic Acid",
-      "Glyceryl Stearate",
-      "Ceteareth-20",
-      "Dimethicone",
-      "Panthenol",
-      "Ceramide NP",
-      "Carbomer",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "urea",
-      "lactic acid",
-      "panthenol",
-      "ceramides"
-    ],
-    "description": "An intensive cream for rough, dry, or bumpy skin, including keratosis pilaris on the arms. Urea softens and hydrates."
-  },
-  {
-    "slug": "mattifying-moisturizer",
-    "name": "Mattifying Oil-Control Moisturizer",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Dimethicone",
-      "Silica",
-      "Niacinamide",
-      "Zinc PCA",
-      "Nylon-12",
-      "Butylene Glycol",
-      "Ammonium Acryloyldimethyltaurate/VP Copolymer",
-      "Xanthan Gum",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "niacinamide",
-      "zinc pca"
-    ],
-    "description": "A light moisturizer for very oily skin that gets shiny by midday. Silica and zinc help control shine."
-  },
-  {
-    "slug": "lightweight-ceramide-lotion",
-    "name": "Lightweight Ceramide Lotion with Squalane",
-    "brand": "",
-    "category": "moisturizer",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Squalane",
-      "Caprylic/Capric Triglyceride",
-      "Cetearyl Alcohol",
-      "Ceramide NP",
-      "Ceramide AP",
-      "Ceramide EOP",
-      "Cholesterol",
-      "Phytosphingosine",
-      "Sodium Hyaluronate",
-      "Glyceryl Stearate",
-      "PEG-100 Stearate",
-      "Carbomer",
-      "Sodium Hydroxide",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "ceramides",
-      "squalane",
-      "hyaluronic acid"
-    ],
-    "description": "A fluid lotion for normal and combination skin that wants barrier support without a heavy cream. Works morning and night."
-  },
-  {
-    "slug": "mineral-sunscreen-spf50",
-    "name": "Mineral Sunscreen SPF 50",
-    "brand": "",
-    "category": "sunscreen",
-    "price_tier": "mid",
-    "ingredients": [
-      "Zinc Oxide",
-      "Aqua",
-      "C12-15 Alkyl Benzoate",
-      "Caprylyl Methicone",
-      "Butyloctyl Salicylate",
-      "Polyglyceryl-4 Isostearate",
-      "Cetyl PEG/PPG-10/1 Dimethicone",
-      "Glycerin",
-      "Sodium Chloride",
-      "Triethoxycaprylylsilane",
-      "Tocopherol",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "zinc oxide",
-      "vitamin e"
-    ],
-    "description": "A zinc oxide–only sunscreen for sensitive or reactive skin. May leave a slight white cast on deeper skin tones."
-  },
-  {
-    "slug": "chemical-sunscreen-spf50",
-    "name": "Lightweight Chemical Sunscreen SPF 50 PA++++",
-    "brand": "",
-    "category": "sunscreen",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Ethylhexyl Methoxycinnamate",
-      "Butyl Methoxydibenzoylmethane",
-      "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
-      "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
-      "Ethylhexyl Triazone",
-      "Glycerin",
-      "Butylene Glycol",
-      "Dibutyl Adipate",
-      "Propanediol",
-      "Sodium Hyaluronate",
-      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
-      "Tromethamine",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "chemical uv filters",
-      "hyaluronic acid"
-    ],
-    "description": "A light, invisible essence-style sunscreen for daily wear on all skin tones. No white cast and easy to reapply."
-  },
-  {
-    "slug": "tinted-hybrid-sunscreen-spf50",
-    "name": "Tinted Hybrid Sunscreen SPF 50",
-    "brand": "",
-    "category": "sunscreen",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Ethylhexyl Methoxycinnamate",
-      "Zinc Oxide",
-      "Titanium Dioxide",
-      "Cyclopentasiloxane",
-      "Dimethicone",
-      "Butylene Glycol",
-      "Niacinamide",
-      "CI 77492",
-      "CI 77491",
-      "CI 77499",
-      "Aluminum Hydroxide",
-      "Stearic Acid",
-      "Phenoxyethanol",
-      "Tocopheryl Acetate"
-    ],
-    "actives": [
-      "zinc oxide",
-      "titanium dioxide",
-      "chemical uv filters",
-      "niacinamide",
-      "vitamin e"
-    ],
-    "description": "A tinted sunscreen combining mineral and chemical filters that evens out skin tone. Iron oxides add visible-light protection useful for melasma and dark spots."
-  },
-  {
-    "slug": "oil-control-gel-sunscreen-spf50",
-    "name": "Oil-Control Gel Sunscreen SPF 50",
-    "brand": "",
-    "category": "sunscreen",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Alcohol Denat.",
-      "Ethylhexyl Methoxycinnamate",
-      "Ethylhexyl Salicylate",
-      "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
-      "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
-      "Silica",
-      "Glycerin",
-      "Niacinamide",
-      "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
-      "Sodium Hydroxide",
-      "Phenoxyethanol",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "chemical uv filters",
-      "niacinamide"
-    ],
-    "description": "A fast-drying gel sunscreen with a matte finish for oily skin and hot, humid weather. Light enough to wear under nothing else."
-  },
-  {
-    "slug": "sunscreen-stick-spf50",
-    "name": "Sunscreen Stick SPF 50",
-    "brand": "",
-    "category": "sunscreen",
-    "price_tier": "mid",
-    "ingredients": [
-      "Ethylhexyl Methoxycinnamate",
-      "Caprylic/Capric Triglyceride",
-      "Zinc Oxide",
-      "Synthetic Wax",
-      "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
-      "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
-      "Ozokerite",
-      "Silica",
-      "Polyhydroxystearic Acid",
-      "Tocopherol"
-    ],
-    "actives": [
-      "chemical uv filters",
-      "zinc oxide",
-      "vitamin e"
-    ],
-    "description": "A solid stick for quick, mess-free reapplication over the day, including over the nose, ears, and neck. Convenient for active and outdoor use."
-  },
-  {
-    "slug": "tinted-mineral-sunscreen-spf30-sensitive",
-    "name": "Tinted Mineral Sunscreen SPF 30 for Sensitive Skin",
-    "brand": "",
-    "category": "sunscreen",
-    "price_tier": "high",
-    "ingredients": [
-      "Zinc Oxide",
-      "Titanium Dioxide",
-      "Aqua",
-      "Caprylic/Capric Triglyceride",
-      "Glycerin",
-      "Polyglyceryl-3 Polyricinoleate",
-      "CI 77492",
-      "CI 77491",
-      "Squalane",
-      "Allantoin",
-      "Bisabolol",
-      "Tocopherol",
-      "Magnesium Sulfate"
-    ],
-    "actives": [
-      "zinc oxide",
-      "titanium dioxide",
-      "squalane",
-      "allantoin",
-      "vitamin e"
-    ],
-    "description": "A tinted, fragrance-free mineral sunscreen for very sensitive or rosacea-prone skin. The tint offsets white cast."
-  },
-  {
-    "slug": "niacinamide-10-zinc-serum",
-    "name": "10% Niacinamide + 1% Zinc Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Niacinamide",
-      "Pentylene Glycol",
-      "Zinc PCA",
-      "Dimethyl Isosorbide",
-      "Tamarindus Indica Seed Gum",
-      "Xanthan Gum",
-      "Isoceteth-20",
-      "Ethoxydiglycol",
-      "Phenoxyethanol",
-      "Chlorphenesin"
-    ],
-    "actives": [
-      "niacinamide",
-      "zinc pca"
-    ],
-    "description": "A water-based serum for oily skin, enlarged-looking pores, and post-acne marks. Helps regulate oil and even tone."
-  },
-  {
-    "slug": "l-ascorbic-acid-15-serum",
-    "name": "15% L-Ascorbic Acid Vitamin C Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "high",
-    "ingredients": [
-      "Aqua",
-      "Ethoxydiglycol",
-      "Ascorbic Acid",
-      "Glycerin",
-      "Propylene Glycol",
-      "Laureth-23",
-      "Tocopherol",
-      "Ferulic Acid",
-      "Panthenol",
-      "Sodium Hyaluronate",
-      "Triethanolamine",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "ascorbic acid",
-      "vitamin e",
-      "panthenol",
-      "hyaluronic acid"
-    ],
-    "description": "A potent, low-pH antioxidant serum for dullness, dark spots, and photoaging. Use in the morning under sunscreen; can tingle on sensitive skin."
-  },
-  {
-    "slug": "ascorbyl-glucoside-serum",
-    "name": "Vitamin C Derivative Brightening Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Ascorbyl Glucoside",
-      "Propanediol",
-      "Niacinamide",
-      "Glycerin",
-      "Sodium Hydroxide",
-      "Sodium Hyaluronate",
-      "Panthenol",
-      "Xanthan Gum",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "ascorbyl glucoside",
-      "niacinamide",
-      "hyaluronic acid",
-      "panthenol"
-    ],
-    "description": "A stable, gentle vitamin C serum for sensitive skin or beginners. Brightens and fades marks with less irritation than pure vitamin C."
-  },
-  {
-    "slug": "hyaluronic-acid-serum",
-    "name": "Multi-Weight Hyaluronic Acid Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Sodium Hyaluronate",
-      "Sodium Hyaluronate Crosspolymer",
-      "Hydrolyzed Hyaluronic Acid",
-      "Panthenol",
-      "Glycerin",
-      "Pentylene Glycol",
-      "Propanediol",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "hyaluronic acid",
-      "panthenol"
-    ],
-    "description": "A plumping hydration serum for all skin types, especially dehydrated skin. Apply to damp skin and follow with moisturizer."
-  },
-  {
-    "slug": "retinol-03-serum",
-    "name": "0.3% Retinol Serum in Squalane",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "mid",
-    "ingredients": [
-      "Squalane",
-      "Caprylic/Capric Triglyceride",
-      "Simmondsia Chinensis (Jojoba) Seed Oil",
-      "Retinol",
-      "Bisabolol",
-      "Tocopherol",
-      "Helianthus Annuus (Sunflower) Seed Oil",
-      "BHT"
-    ],
-    "actives": [
-      "retinol",
-      "squalane",
-      "vitamin e"
-    ],
-    "description": "An entry-level retinol for fine lines, texture, and clogged pores. Start 2–3 nights a week and always wear sunscreen."
-  },
-  {
-    "slug": "retinal-01-serum",
-    "name": "0.1% Retinal (Retinaldehyde) Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "high",
-    "ingredients": [
-      "Aqua",
-      "Squalane",
-      "Glycerin",
-      "Caprylic/Capric Triglyceride",
-      "Polyglyceryl-6 Stearate",
-      "Retinal",
-      "Ceramide NP",
-      "Tocopherol",
-      "Sodium Hyaluronate",
-      "Panthenol",
-      "Carbomer",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "retinal",
-      "squalane",
-      "ceramides",
-      "vitamin e",
-      "hyaluronic acid",
-      "panthenol"
-    ],
-    "description": "A faster-acting retinoid for experienced users targeting wrinkles, texture, and acne. Introduce slowly; use at night only."
-  },
-  {
-    "slug": "multi-peptide-serum",
-    "name": "Multi-Peptide Firming Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Butylene Glycol",
-      "Palmitoyl Tripeptide-1",
-      "Palmitoyl Tetrapeptide-7",
-      "Acetyl Hexapeptide-8",
-      "Palmitoyl Tripeptide-38",
-      "Sodium Hyaluronate",
-      "Panthenol",
-      "Carbomer",
-      "Polysorbate 20",
-      "Sodium Hydroxide",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "peptides",
-      "hyaluronic acid",
-      "panthenol"
-    ],
-    "description": "A gentle anti-aging serum for firmness and fine lines. Good for sensitive skin that can't tolerate strong retinoids."
-  },
-  {
-    "slug": "copper-peptide-serum",
-    "name": "1% Copper Peptide Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Copper Tripeptide-1",
-      "Sodium Hyaluronate",
-      "Pentylene Glycol",
-      "Propanediol",
-      "Hydroxyethylcellulose",
-      "Sodium Chloride",
-      "Phenoxyethanol",
-      "Chlorphenesin"
-    ],
-    "actives": [
-      "copper peptides",
-      "hyaluronic acid"
-    ],
-    "description": "A repair-focused serum for skin recovering from irritation and for supporting firmness. Avoid layering at the same time as strong acids or vitamin C."
-  },
-  {
-    "slug": "tranexamic-arbutin-serum",
-    "name": "3% Tranexamic Acid + 2% Alpha Arbutin Serum",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Alpha-Arbutin",
-      "Tranexamic Acid",
-      "Niacinamide",
-      "Propanediol",
-      "Glycerin",
-      "Sodium Hyaluronate",
-      "Xanthan Gum",
-      "Sodium Hydroxide",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "tranexamic acid",
-      "alpha arbutin",
-      "niacinamide",
-      "hyaluronic acid"
-    ],
-    "description": "A brightening serum for dark spots, melasma, and post-acne marks. Pairs well with daily sunscreen for best results."
-  },
-  {
-    "slug": "centella-soothing-ampoule",
-    "name": "Centella Soothing Ampoule",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "low",
-    "ingredients": [
-      "Centella Asiatica Extract",
-      "Aqua",
-      "Butylene Glycol",
-      "Glycerin",
-      "Madecassoside",
-      "Asiaticoside",
-      "Asiatic Acid",
-      "Madecassic Acid",
-      "Panthenol",
-      "Allantoin",
-      "Sodium Hyaluronate",
-      "Carbomer",
-      "Arginine",
-      "1,2-Hexanediol"
-    ],
-    "actives": [
-      "centella asiatica",
-      "panthenol",
-      "allantoin",
-      "hyaluronic acid"
-    ],
-    "description": "A calming serum for redness, irritation, and skin stressed by acne treatments. Good for sensitive and acne-prone skin."
-  },
-  {
-    "slug": "snail-mucin-essence",
-    "name": "96% Snail Mucin Essence",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "low",
-    "ingredients": [
-      "Snail Secretion Filtrate",
-      "Betaine",
-      "Butylene Glycol",
-      "1,2-Hexanediol",
-      "Sodium Polyacrylate",
-      "Phenoxyethanol",
-      "Sodium Hyaluronate",
-      "Allantoin",
-      "Ethyl Hexanediol",
-      "Carbomer",
-      "Panthenol",
-      "Arginine"
-    ],
-    "actives": [
-      "snail mucin",
-      "hyaluronic acid",
-      "allantoin",
-      "panthenol"
-    ],
-    "description": "A hydrating, repairing essence for dehydrated skin and fading post-acne marks. Lightweight enough for oily skin."
-  },
-  {
-    "slug": "bakuchiol-serum",
-    "name": "1% Bakuchiol Serum (Retinol Alternative)",
-    "brand": "",
-    "category": "serum",
-    "price_tier": "mid",
-    "ingredients": [
-      "Squalane",
-      "Caprylic/Capric Triglyceride",
-      "Bakuchiol",
-      "Simmondsia Chinensis (Jojoba) Seed Oil",
-      "Rosa Canina Fruit Oil",
-      "Tocopherol",
-      "Helianthus Annuus (Sunflower) Seed Oil",
-      "Bisabolol"
-    ],
-    "actives": [
-      "bakuchiol",
-      "squalane",
-      "vitamin e"
-    ],
-    "description": "A plant-based alternative to retinol for sensitive skin. Targets fine lines and texture with minimal irritation."
-  },
-  {
-    "slug": "glycolic-acid-7-toner",
-    "name": "7% Glycolic Acid Exfoliating Toner",
-    "brand": "",
-    "category": "exfoliant",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycolic Acid",
-      "Aloe Barbadensis Leaf Juice",
-      "Glycerin",
-      "Sodium Hydroxide",
-      "Panthenol",
-      "Propanediol",
-      "Allantoin",
-      "Polysorbate 20",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "glycolic acid",
-      "panthenol",
-      "allantoin"
-    ],
-    "description": "A resurfacing toner for dullness, rough texture, and uneven tone. Use a few evenings a week and wear sunscreen."
-  },
-  {
-    "slug": "lactic-acid-10-serum",
-    "name": "10% Lactic Acid Exfoliating Serum",
-    "brand": "",
-    "category": "exfoliant",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Lactic Acid",
-      "Glycerin",
-      "Pentylene Glycol",
-      "Sodium Hydroxide",
-      "Tasmannia Lanceolata Fruit/Leaf Extract",
-      "Sodium Hyaluronate",
-      "Xanthan Gum",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "lactic acid",
-      "hyaluronic acid"
-    ],
-    "description": "A gentler AHA for dry or sensitive skin that wants smoother texture and glow. Also hydrates."
-  },
-  {
-    "slug": "bha-2-liquid-exfoliant",
-    "name": "2% BHA Liquid Exfoliant",
-    "brand": "",
-    "category": "exfoliant",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Methylpropanediol",
-      "Butylene Glycol",
-      "Salicylic Acid",
-      "Polysorbate 20",
-      "Camellia Oleifera Leaf Extract",
-      "Sodium Hydroxide",
-      "Tetrasodium EDTA"
-    ],
-    "actives": [
-      "salicylic acid"
-    ],
-    "description": "A leave-on salicylic acid exfoliant for blackheads, clogged pores, and oily skin. Penetrates oil to clear pores."
-  },
-  {
-    "slug": "mandelic-acid-serum",
-    "name": "10% Mandelic Acid Serum",
-    "brand": "",
-    "category": "exfoliant",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Mandelic Acid",
-      "Propanediol",
-      "Glycerin",
-      "Sodium Hydroxide",
-      "Sodium Hyaluronate",
-      "Xanthan Gum",
-      "Allantoin",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "mandelic acid",
-      "hyaluronic acid",
-      "allantoin"
-    ],
-    "description": "A slow-penetrating AHA suited to sensitive, acne-prone, or darker skin prone to hyperpigmentation. Gentle resurfacing."
-  },
-  {
-    "slug": "pha-gentle-exfoliating-toner",
-    "name": "PHA Gentle Exfoliating Toner",
-    "brand": "",
-    "category": "exfoliant",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Gluconolactone",
-      "Lactobionic Acid",
-      "Glycerin",
-      "Butylene Glycol",
-      "Sodium Hydroxide",
-      "Panthenol",
-      "Allantoin",
-      "Centella Asiatica Extract",
-      "1,2-Hexanediol"
-    ],
-    "actives": [
-      "polyhydroxy acid",
-      "panthenol",
-      "allantoin",
-      "centella asiatica"
-    ],
-    "description": "A very gentle exfoliating toner for sensitive skin or beginners. Smooths texture with minimal stinging."
-  },
-  {
-    "slug": "walnut-jojoba-scrub",
-    "name": "Walnut and Jojoba Face Scrub",
-    "brand": "",
-    "category": "exfoliant",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Juglans Regia (Walnut) Shell Powder",
-      "Glycerin",
-      "Cetearyl Alcohol",
-      "Simmondsia Chinensis (Jojoba) Seed Oil",
-      "Jojoba Esters",
-      "Cocamidopropyl Betaine",
-      "Sodium Cocoyl Isethionate",
-      "Glyceryl Stearate",
-      "Xanthan Gum",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "physical scrub"
-    ],
-    "description": "A physical scrub for thick, rough skin that likes manual exfoliation. Use gently, no more than once a week, and avoid on active acne."
-  },
-  {
-    "slug": "benzoyl-peroxide-2-5-gel",
-    "name": "2.5% Benzoyl Peroxide Gel",
-    "brand": "",
-    "category": "treatment",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Benzoyl Peroxide",
-      "Glycerin",
-      "Carbomer",
-      "Sodium Hydroxide",
-      "Poloxamer 182",
-      "Propylene Glycol",
-      "Docusate Sodium",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "benzoyl peroxide"
-    ],
-    "description": "A leave-on gel for inflammatory acne. The 2.5% strength is as effective as stronger versions with less irritation; can bleach fabric."
-  },
-  {
-    "slug": "adapalene-0-1-gel",
-    "name": "0.1% Adapalene Gel",
-    "brand": "",
-    "category": "treatment",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Adapalene",
-      "Carbomer",
-      "Propylene Glycol",
-      "Poloxamer 182",
-      "Methylparaben",
-      "Disodium EDTA",
-      "Sodium Hydroxide"
-    ],
-    "actives": [
-      "adapalene"
-    ],
-    "description": "A retinoid gel for acne and clogged pores applied thinly to the whole face at night. Expect an adjustment period of dryness; always wear sunscreen."
-  },
-  {
-    "slug": "azelaic-acid-10-cream",
-    "name": "10% Azelaic Acid Cream",
-    "brand": "",
-    "category": "treatment",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Azelaic Acid",
-      "Dimethicone",
-      "Isodecyl Neopentanoate",
-      "Glycerin",
-      "Dimethyl Isosorbide",
-      "Polysorbate 20",
-      "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
-      "Isohexadecane",
-      "Trideceth-6",
-      "Phenoxyethanol",
-      "Chlorphenesin"
-    ],
-    "actives": [
-      "azelaic acid"
-    ],
-    "description": "A multi-purpose treatment for acne, redness, and post-acne dark marks. Suitable for sensitive skin and safe in many cases where retinoids aren't."
-  },
-  {
-    "slug": "sulfur-spot-treatment",
-    "name": "Sulfur Drying Spot Treatment",
-    "brand": "",
-    "category": "treatment",
-    "price_tier": "low",
-    "ingredients": [
-      "Sulfur",
-      "Kaolin",
-      "Zinc Oxide",
-      "Aqua",
-      "Bentonite",
-      "Glycerin",
-      "Salicylic Acid",
-      "Camphor",
-      "CI 77491",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "sulfur",
-      "zinc oxide",
-      "salicylic acid"
-    ],
-    "description": "An overnight spot paste for individual whiteheads and inflamed pimples. Dab on spots only."
-  },
-  {
-    "slug": "salicylic-acid-spot-gel",
-    "name": "2% Salicylic Acid Spot Gel",
-    "brand": "",
-    "category": "treatment",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Alcohol Denat.",
-      "Salicylic Acid",
-      "Hamamelis Virginiana (Witch Hazel) Water",
-      "Niacinamide",
-      "Glycerin",
-      "Hydroxyethylcellulose",
-      "Allantoin",
-      "Sodium Hydroxide",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "salicylic acid",
-      "niacinamide",
-      "allantoin"
-    ],
-    "description": "A clear spot gel for emerging blemishes and clogged pores. Apply to the affected area 1–2 times daily."
-  },
-  {
-    "slug": "tea-tree-spot-gel",
-    "name": "Tea Tree Blemish Spot Gel",
-    "brand": "",
-    "category": "treatment",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Aloe Barbadensis Leaf Juice",
-      "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
-      "Glycerin",
-      "Niacinamide",
-      "Zinc PCA",
-      "Hydroxyethylcellulose",
-      "Allantoin",
-      "Polysorbate 20",
-      "Phenoxyethanol"
-    ],
-    "actives": [
-      "tea tree oil",
-      "niacinamide",
-      "zinc pca",
-      "allantoin"
-    ],
-    "description": "A gentle plant-based spot gel for mild breakouts. Good for people who find benzoyl peroxide too drying."
-  },
-  {
-    "slug": "hydrating-toner",
-    "name": "Hydrating Toner",
-    "brand": "",
-    "category": "toner",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Butylene Glycol",
-      "Sodium Hyaluronate",
-      "Panthenol",
-      "Betaine",
-      "Allantoin",
-      "Trehalose",
-      "1,2-Hexanediol",
-      "Ethylhexylglycerin",
-      "Disodium EDTA"
-    ],
-    "actives": [
-      "hyaluronic acid",
-      "panthenol",
-      "allantoin"
-    ],
-    "description": "An alcohol-free watery toner that adds a first layer of hydration after cleansing. Suits all skin types."
-  },
-  {
-    "slug": "centella-calming-toner",
-    "name": "Centella Calming Toner",
-    "brand": "",
-    "category": "toner",
-    "price_tier": "low",
-    "ingredients": [
-      "Centella Asiatica Leaf Water",
-      "Butylene Glycol",
-      "Glycerin",
-      "Niacinamide",
-      "Madecassoside",
-      "Panthenol",
-      "Allantoin",
-      "Betaine",
-      "Sodium Hyaluronate",
-      "1,2-Hexanediol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "centella asiatica",
-      "niacinamide",
-      "panthenol",
-      "allantoin",
-      "hyaluronic acid"
-    ],
-    "description": "A soothing toner for red, sensitive, or acne-irritated skin. Calms and preps skin for serums."
-  },
-  {
-    "slug": "hydrocolloid-acne-patch",
-    "name": "Hydrocolloid Acne Patches",
-    "brand": "",
-    "category": "other",
-    "price_tier": "low",
-    "ingredients": [
-      "Cellulose Gum",
-      "Styrene/Isoprene/Styrene Block Copolymer",
-      "Polyisobutylene",
-      "Hydrogenated Hydrocarbon Resin",
-      "Paraffinum Liquidum",
-      "Pectin",
-      "Polyurethane",
-      "Tocopheryl Acetate"
-    ],
-    "actives": [],
-    "description": "Small adhesive patches for whiteheads and popped pimples. They absorb fluid, protect the spot, and stop picking."
-  },
-  {
-    "slug": "repairing-lip-balm",
-    "name": "Repairing Lip Balm",
-    "brand": "",
-    "category": "other",
-    "price_tier": "low",
-    "ingredients": [
-      "Petrolatum",
-      "Ricinus Communis (Castor) Seed Oil",
-      "Butyrospermum Parkii (Shea) Butter",
-      "Cera Alba",
-      "Lanolin",
-      "Squalane",
-      "Panthenol",
-      "Tocopheryl Acetate"
-    ],
-    "actives": [
-      "squalane",
-      "panthenol",
-      "vitamin e"
-    ],
-    "description": "A rich balm for dry, chapped lips. Use throughout the day and as an overnight mask."
-  },
-  {
-    "slug": "peptide-caffeine-eye-cream",
-    "name": "Peptide and Caffeine Eye Cream",
-    "brand": "",
-    "category": "other",
-    "price_tier": "mid",
-    "ingredients": [
-      "Aqua",
-      "Glycerin",
-      "Caprylic/Capric Triglyceride",
-      "Niacinamide",
-      "Cetearyl Alcohol",
-      "Caffeine",
-      "Palmitoyl Tripeptide-1",
-      "Palmitoyl Tetrapeptide-7",
-      "Ceramide NP",
-      "Sodium Hyaluronate",
-      "Dimethicone",
-      "Carbomer",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "niacinamide",
-      "peptides",
-      "ceramides",
-      "hyaluronic acid"
-    ],
-    "description": "A light eye cream for puffiness, dark circles, and fine lines. Tap gently around the orbital bone."
-  },
-  {
-    "slug": "kaolin-clay-mask",
-    "name": "Kaolin Clay Purifying Mask",
-    "brand": "",
-    "category": "other",
-    "price_tier": "low",
-    "ingredients": [
-      "Aqua",
-      "Kaolin",
-      "Bentonite",
-      "Glycerin",
-      "Zinc PCA",
-      "Cetearyl Alcohol",
-      "Xanthan Gum",
-      "Allantoin",
-      "Phenoxyethanol",
-      "Ethylhexylglycerin"
-    ],
-    "actives": [
-      "zinc pca",
-      "allantoin"
-    ],
-    "description": "A wash-off clay mask for oily skin and congested T-zones. Use 1–2 times a week for 10 minutes."
-  }
+ {
+  "slug": "gentle-hydrating-gel-cleanser",
+  "name": "Gentle Hydrating Gel Cleanser",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Coco-Betaine",
+   "Sodium Cocoyl Glycinate",
+   "Sodium Lauroyl Sarcosinate",
+   "Panthenol",
+   "Sodium Chloride",
+   "Allantoin",
+   "Citric Acid",
+   "Sodium Benzoate",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "panthenol",
+   "allantoin"
+  ],
+  "description": "A mild, sulfate-free gel wash for normal, combination, or sensitive skin. Cleans without leaving the face tight."
+ },
+ {
+  "slug": "gentle-hydrating-cream-cleanser",
+  "name": "Gentle Hydrating Cream Cleanser",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Cetearyl Alcohol",
+   "Caprylic/Capric Triglyceride",
+   "PEG-40 Stearate",
+   "Glyceryl Stearate",
+   "Ceramide NP",
+   "Ceramide AP",
+   "Ceramide EOP",
+   "Phytosphingosine",
+   "Cholesterol",
+   "Sodium Hyaluronate",
+   "Carbomer",
+   "Potassium Phosphate",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "ceramides",
+   "hyaluronic acid"
+  ],
+  "description": "A non-foaming lotion cleanser for dry, sensitive, or compromised skin. Ceramides help protect the barrier while cleansing."
+ },
+ {
+  "slug": "foaming-facial-cleanser",
+  "name": "Foaming Facial Cleanser with Niacinamide",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Cocamidopropyl Betaine",
+   "Sodium Lauroyl Methyl Isethionate",
+   "Sodium Methyl Cocoyl Taurate",
+   "Niacinamide",
+   "Acrylates Copolymer",
+   "PEG-120 Methyl Glucose Dioleate",
+   "Sodium Chloride",
+   "Citric Acid",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "niacinamide"
+  ],
+  "description": "A gentle foaming wash for normal to oily skin that likes a squeaky-clean feel. Removes excess oil without stripping."
+ },
+ {
+  "slug": "cleansing-balm",
+  "name": "Oil-to-Milk Cleansing Balm",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "mid",
+  "ingredients": [
+   "Ethylhexyl Palmitate",
+   "Caprylic/Capric Triglyceride",
+   "PEG-20 Glyceryl Triisostearate",
+   "Polyethylene",
+   "Squalane",
+   "Simmondsia Chinensis (Jojoba) Seed Oil",
+   "Helianthus Annuus (Sunflower) Seed Oil",
+   "Sorbitan Sesquioleate",
+   "Aqua",
+   "Butylene Glycol",
+   "Tocopherol"
+  ],
+  "actives": [
+   "squalane",
+   "vitamin e"
+  ],
+  "description": "A first-step balm that melts sunscreen, sebum, and makeup and rinses off as a milk. Ideal for anyone wearing daily sunscreen who wants a thorough double cleanse."
+ },
+ {
+  "slug": "salicylic-acid-gel-cleanser",
+  "name": "0.5% Salicylic Acid Acne Gel Cleanser",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Cocamidopropyl Betaine",
+   "Sodium Lauroyl Sarcosinate",
+   "Glycerin",
+   "Salicylic Acid",
+   "Niacinamide",
+   "Zinc PCA",
+   "PEG-150 Pentaerythrityl Tetrastearate",
+   "Sodium Chloride",
+   "Sodium Hydroxide",
+   "Citric Acid",
+   "Sodium Benzoate",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "salicylic acid",
+   "niacinamide",
+   "zinc pca"
+  ],
+  "description": "A daily wash for oily, acne-prone skin with blackheads and clogged pores. Salicylic acid helps keep pores clear."
+ },
+ {
+  "slug": "benzoyl-peroxide-wash",
+  "name": "4% Benzoyl Peroxide Acne Wash",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Benzoyl Peroxide",
+   "Glycerin",
+   "Sodium Cocoyl Isethionate",
+   "Cocamidopropyl Betaine",
+   "Hydroxyethylcellulose",
+   "Ceramide NP",
+   "Niacinamide",
+   "Sodium Hyaluronate",
+   "Carbomer",
+   "Sodium Hydroxide",
+   "Disodium EDTA",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "benzoyl peroxide",
+   "ceramides",
+   "niacinamide",
+   "hyaluronic acid"
+  ],
+  "description": "A short-contact wash for inflammatory acne on the face, chest, or back. Leave on 1–2 minutes before rinsing; can bleach towels and fabric."
+ },
+ {
+  "slug": "low-ph-morning-cleanser",
+  "name": "Low-pH Gentle Morning Cleanser",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Cocamidopropyl Betaine",
+   "Sodium Lauroyl Methyl Isethionate",
+   "Polysorbate 20",
+   "Butylene Glycol",
+   "Saccharomyces Ferment",
+   "Cryptomeria Japonica Leaf Extract",
+   "Nelumbo Nucifera Leaf Extract",
+   "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+   "Allantoin",
+   "Citric Acid",
+   "Sodium Benzoate"
+  ],
+  "actives": [
+   "tea tree oil",
+   "allantoin"
+  ],
+  "description": "A slightly acidic (pH ~5) gel cleanser for oily and combination skin. Gentle enough for morning use."
+ },
+ {
+  "slug": "micellar-cleansing-water",
+  "name": "Micellar Cleansing Water",
+  "brand": "",
+  "category": "cleanser",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Hexylene Glycol",
+   "Glycerin",
+   "Poloxamer 184",
+   "Disodium Cocoamphodiacetate",
+   "Disodium EDTA",
+   "Polyaminopropyl Biguanide",
+   "Panthenol"
+  ],
+  "actives": [
+   "panthenol"
+  ],
+  "description": "A no-rinse cleansing water for removing sunscreen or light makeup on cotton pads. Good for sensitive skin or as a quick first cleanse."
+ },
+ {
+  "slug": "water-gel-moisturizer",
+  "name": "Water Gel Moisturizer",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Dimethicone",
+   "Butylene Glycol",
+   "Sodium Hyaluronate",
+   "Trehalose",
+   "Sodium Polyacrylate",
+   "Carbomer",
+   "Tromethamine",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "hyaluronic acid"
+  ],
+  "description": "A light, bouncy gel for oily and combination skin in humid climates. Hydrates without heaviness."
+ },
+ {
+  "slug": "ceramide-barrier-cream",
+  "name": "Ceramide Barrier Repair Cream",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Cetearyl Alcohol",
+   "Caprylic/Capric Triglyceride",
+   "Cetyl Alcohol",
+   "Ceteareth-20",
+   "Petrolatum",
+   "Dimethicone",
+   "Ceramide NP",
+   "Ceramide AP",
+   "Ceramide EOP",
+   "Phytosphingosine",
+   "Cholesterol",
+   "Sodium Hyaluronate",
+   "Behentrimonium Methosulfate",
+   "Sodium Lauroyl Lactylate",
+   "Carbomer",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "ceramides",
+   "hyaluronic acid"
+  ],
+  "description": "A rich, fragrance-free cream for dry or irritated skin and anyone using retinoids. Rebuilds and protects the moisture barrier."
+ },
+ {
+  "slug": "rich-barrier-balm",
+  "name": "Rich Barrier Repair Balm",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "mid",
+  "ingredients": [
+   "Petrolatum",
+   "Paraffinum Liquidum",
+   "Butyrospermum Parkii (Shea) Butter",
+   "Glycerin",
+   "Aqua",
+   "Panthenol",
+   "Cera Alba",
+   "Squalane",
+   "Centella Asiatica Extract",
+   "Madecassoside",
+   "Ceramide NP",
+   "Cholesterol",
+   "Tocopheryl Acetate",
+   "Bisabolol"
+  ],
+  "actives": [
+   "panthenol",
+   "squalane",
+   "centella asiatica",
+   "ceramides",
+   "vitamin e"
+  ],
+  "description": "An occlusive balm for very dry, flaky, or over-exfoliated skin. Use as a final night step or on dry patches."
+ },
+ {
+  "slug": "oil-free-moisturizing-lotion",
+  "name": "Oil-Free Daily Moisturizing Lotion",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Dimethicone",
+   "Niacinamide",
+   "Butylene Glycol",
+   "Cetearyl Alcohol",
+   "Polyacrylamide",
+   "C13-14 Isoparaffin",
+   "Laureth-7",
+   "Panthenol",
+   "Allantoin",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "niacinamide",
+   "panthenol",
+   "allantoin"
+  ],
+  "description": "A non-comedogenic lotion for oily and acne-prone skin. Hydrates without clogging pores."
+ },
+ {
+  "slug": "urea-repair-cream",
+  "name": "10% Urea Repair Cream",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Urea",
+   "Glycerin",
+   "Paraffinum Liquidum",
+   "Cetearyl Alcohol",
+   "Sodium Lactate",
+   "Lactic Acid",
+   "Glyceryl Stearate",
+   "Ceteareth-20",
+   "Dimethicone",
+   "Panthenol",
+   "Ceramide NP",
+   "Carbomer",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "urea",
+   "lactic acid",
+   "panthenol",
+   "ceramides"
+  ],
+  "description": "An intensive cream for rough, dry, or bumpy skin, including keratosis pilaris on the arms. Urea softens and hydrates."
+ },
+ {
+  "slug": "mattifying-moisturizer",
+  "name": "Mattifying Oil-Control Moisturizer",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Dimethicone",
+   "Silica",
+   "Niacinamide",
+   "Zinc PCA",
+   "Nylon-12",
+   "Butylene Glycol",
+   "Ammonium Acryloyldimethyltaurate/VP Copolymer",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "niacinamide",
+   "zinc pca"
+  ],
+  "description": "A light moisturizer for very oily skin that gets shiny by midday. Silica and zinc help control shine."
+ },
+ {
+  "slug": "lightweight-ceramide-lotion",
+  "name": "Lightweight Ceramide Lotion with Squalane",
+  "brand": "",
+  "category": "moisturizer",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Squalane",
+   "Caprylic/Capric Triglyceride",
+   "Cetearyl Alcohol",
+   "Ceramide NP",
+   "Ceramide AP",
+   "Ceramide EOP",
+   "Cholesterol",
+   "Phytosphingosine",
+   "Sodium Hyaluronate",
+   "Glyceryl Stearate",
+   "PEG-100 Stearate",
+   "Carbomer",
+   "Sodium Hydroxide",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "ceramides",
+   "squalane",
+   "hyaluronic acid"
+  ],
+  "description": "A fluid lotion for normal and combination skin that wants barrier support without a heavy cream. Works morning and night."
+ },
+ {
+  "slug": "mineral-sunscreen-spf50",
+  "name": "Mineral Sunscreen SPF 50",
+  "brand": "",
+  "category": "sunscreen",
+  "price_tier": "mid",
+  "ingredients": [
+   "Zinc Oxide",
+   "Aqua",
+   "C12-15 Alkyl Benzoate",
+   "Caprylyl Methicone",
+   "Butyloctyl Salicylate",
+   "Polyglyceryl-4 Isostearate",
+   "Cetyl PEG/PPG-10/1 Dimethicone",
+   "Glycerin",
+   "Sodium Chloride",
+   "Triethoxycaprylylsilane",
+   "Tocopherol",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "zinc oxide",
+   "vitamin e"
+  ],
+  "description": "A zinc oxide–only sunscreen for sensitive or reactive skin. May leave a slight white cast on deeper skin tones."
+ },
+ {
+  "slug": "chemical-sunscreen-spf50",
+  "name": "Lightweight Chemical Sunscreen SPF 50 PA++++",
+  "brand": "",
+  "category": "sunscreen",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Ethylhexyl Methoxycinnamate",
+   "Butyl Methoxydibenzoylmethane",
+   "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+   "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+   "Ethylhexyl Triazone",
+   "Glycerin",
+   "Butylene Glycol",
+   "Dibutyl Adipate",
+   "Propanediol",
+   "Sodium Hyaluronate",
+   "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+   "Tromethamine",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "chemical uv filters",
+   "hyaluronic acid"
+  ],
+  "description": "A light, invisible essence-style sunscreen for daily wear on all skin tones. No white cast and easy to reapply."
+ },
+ {
+  "slug": "tinted-hybrid-sunscreen-spf50",
+  "name": "Tinted Hybrid Sunscreen SPF 50",
+  "brand": "",
+  "category": "sunscreen",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Ethylhexyl Methoxycinnamate",
+   "Zinc Oxide",
+   "Titanium Dioxide",
+   "Cyclopentasiloxane",
+   "Dimethicone",
+   "Butylene Glycol",
+   "Niacinamide",
+   "CI 77492",
+   "CI 77491",
+   "CI 77499",
+   "Aluminum Hydroxide",
+   "Stearic Acid",
+   "Phenoxyethanol",
+   "Tocopheryl Acetate"
+  ],
+  "actives": [
+   "zinc oxide",
+   "titanium dioxide",
+   "chemical uv filters",
+   "niacinamide",
+   "vitamin e"
+  ],
+  "description": "A tinted sunscreen combining mineral and chemical filters that evens out skin tone. Iron oxides add visible-light protection useful for melasma and dark spots."
+ },
+ {
+  "slug": "oil-control-gel-sunscreen-spf50",
+  "name": "Oil-Control Gel Sunscreen SPF 50",
+  "brand": "",
+  "category": "sunscreen",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Alcohol Denat.",
+   "Ethylhexyl Methoxycinnamate",
+   "Ethylhexyl Salicylate",
+   "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+   "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+   "Silica",
+   "Glycerin",
+   "Niacinamide",
+   "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+   "Sodium Hydroxide",
+   "Phenoxyethanol",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "chemical uv filters",
+   "niacinamide"
+  ],
+  "description": "A fast-drying gel sunscreen with a matte finish for oily skin and hot, humid weather. Light enough to wear under nothing else."
+ },
+ {
+  "slug": "sunscreen-stick-spf50",
+  "name": "Sunscreen Stick SPF 50",
+  "brand": "",
+  "category": "sunscreen",
+  "price_tier": "mid",
+  "ingredients": [
+   "Ethylhexyl Methoxycinnamate",
+   "Caprylic/Capric Triglyceride",
+   "Zinc Oxide",
+   "Synthetic Wax",
+   "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+   "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+   "Ozokerite",
+   "Silica",
+   "Polyhydroxystearic Acid",
+   "Tocopherol"
+  ],
+  "actives": [
+   "chemical uv filters",
+   "zinc oxide",
+   "vitamin e"
+  ],
+  "description": "A solid stick for quick, mess-free reapplication over the day, including over the nose, ears, and neck. Convenient for active and outdoor use."
+ },
+ {
+  "slug": "tinted-mineral-sunscreen-spf30-sensitive",
+  "name": "Tinted Mineral Sunscreen SPF 30 for Sensitive Skin",
+  "brand": "",
+  "category": "sunscreen",
+  "price_tier": "high",
+  "ingredients": [
+   "Zinc Oxide",
+   "Titanium Dioxide",
+   "Aqua",
+   "Caprylic/Capric Triglyceride",
+   "Glycerin",
+   "Polyglyceryl-3 Polyricinoleate",
+   "CI 77492",
+   "CI 77491",
+   "Squalane",
+   "Allantoin",
+   "Bisabolol",
+   "Tocopherol",
+   "Magnesium Sulfate"
+  ],
+  "actives": [
+   "zinc oxide",
+   "titanium dioxide",
+   "squalane",
+   "allantoin",
+   "vitamin e"
+  ],
+  "description": "A tinted, fragrance-free mineral sunscreen for very sensitive or rosacea-prone skin. The tint offsets white cast."
+ },
+ {
+  "slug": "niacinamide-10-zinc-serum",
+  "name": "10% Niacinamide + 1% Zinc Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Niacinamide",
+   "Pentylene Glycol",
+   "Zinc PCA",
+   "Dimethyl Isosorbide",
+   "Tamarindus Indica Seed Gum",
+   "Xanthan Gum",
+   "Isoceteth-20",
+   "Ethoxydiglycol",
+   "Phenoxyethanol",
+   "Chlorphenesin"
+  ],
+  "actives": [
+   "niacinamide",
+   "zinc pca"
+  ],
+  "description": "A water-based serum for oily skin, enlarged-looking pores, and post-acne marks. Helps regulate oil and even tone."
+ },
+ {
+  "slug": "l-ascorbic-acid-15-serum",
+  "name": "15% L-Ascorbic Acid Vitamin C Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "high",
+  "ingredients": [
+   "Aqua",
+   "Ethoxydiglycol",
+   "Ascorbic Acid",
+   "Glycerin",
+   "Propylene Glycol",
+   "Laureth-23",
+   "Tocopherol",
+   "Ferulic Acid",
+   "Panthenol",
+   "Sodium Hyaluronate",
+   "Triethanolamine",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "ascorbic acid",
+   "vitamin e",
+   "panthenol",
+   "hyaluronic acid"
+  ],
+  "description": "A potent, low-pH antioxidant serum for dullness, dark spots, and photoaging. Use in the morning under sunscreen; can tingle on sensitive skin."
+ },
+ {
+  "slug": "ascorbyl-glucoside-serum",
+  "name": "Vitamin C Derivative Brightening Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Ascorbyl Glucoside",
+   "Propanediol",
+   "Niacinamide",
+   "Glycerin",
+   "Sodium Hydroxide",
+   "Sodium Hyaluronate",
+   "Panthenol",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "ascorbyl glucoside",
+   "niacinamide",
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "description": "A stable, gentle vitamin C serum for sensitive skin or beginners. Brightens and fades marks with less irritation than pure vitamin C."
+ },
+ {
+  "slug": "hyaluronic-acid-serum",
+  "name": "Multi-Weight Hyaluronic Acid Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Sodium Hyaluronate",
+   "Sodium Hyaluronate Crosspolymer",
+   "Hydrolyzed Hyaluronic Acid",
+   "Panthenol",
+   "Glycerin",
+   "Pentylene Glycol",
+   "Propanediol",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "description": "A plumping hydration serum for all skin types, especially dehydrated skin. Apply to damp skin and follow with moisturizer."
+ },
+ {
+  "slug": "retinol-03-serum",
+  "name": "0.3% Retinol Serum in Squalane",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "mid",
+  "ingredients": [
+   "Squalane",
+   "Caprylic/Capric Triglyceride",
+   "Simmondsia Chinensis (Jojoba) Seed Oil",
+   "Retinol",
+   "Bisabolol",
+   "Tocopherol",
+   "Helianthus Annuus (Sunflower) Seed Oil",
+   "BHT"
+  ],
+  "actives": [
+   "retinol",
+   "squalane",
+   "vitamin e"
+  ],
+  "description": "An entry-level retinol for fine lines, texture, and clogged pores. Start 2–3 nights a week and always wear sunscreen."
+ },
+ {
+  "slug": "retinal-01-serum",
+  "name": "0.1% Retinal (Retinaldehyde) Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "high",
+  "ingredients": [
+   "Aqua",
+   "Squalane",
+   "Glycerin",
+   "Caprylic/Capric Triglyceride",
+   "Polyglyceryl-6 Stearate",
+   "Retinal",
+   "Ceramide NP",
+   "Tocopherol",
+   "Sodium Hyaluronate",
+   "Panthenol",
+   "Carbomer",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "retinal",
+   "squalane",
+   "ceramides",
+   "vitamin e",
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "description": "A faster-acting retinoid for experienced users targeting wrinkles, texture, and acne. Introduce slowly; use at night only."
+ },
+ {
+  "slug": "multi-peptide-serum",
+  "name": "Multi-Peptide Firming Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Butylene Glycol",
+   "Palmitoyl Tripeptide-1",
+   "Palmitoyl Tetrapeptide-7",
+   "Acetyl Hexapeptide-8",
+   "Palmitoyl Tripeptide-38",
+   "Sodium Hyaluronate",
+   "Panthenol",
+   "Carbomer",
+   "Polysorbate 20",
+   "Sodium Hydroxide",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "peptides",
+   "hyaluronic acid",
+   "panthenol"
+  ],
+  "description": "A gentle anti-aging serum for firmness and fine lines. Good for sensitive skin that can't tolerate strong retinoids."
+ },
+ {
+  "slug": "copper-peptide-serum",
+  "name": "1% Copper Peptide Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Copper Tripeptide-1",
+   "Sodium Hyaluronate",
+   "Pentylene Glycol",
+   "Propanediol",
+   "Hydroxyethylcellulose",
+   "Sodium Chloride",
+   "Phenoxyethanol",
+   "Chlorphenesin"
+  ],
+  "actives": [
+   "copper peptides",
+   "hyaluronic acid"
+  ],
+  "description": "A repair-focused serum for skin recovering from irritation and for supporting firmness. Avoid layering at the same time as strong acids or vitamin C."
+ },
+ {
+  "slug": "tranexamic-arbutin-serum",
+  "name": "3% Tranexamic Acid + 2% Alpha Arbutin Serum",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Alpha-Arbutin",
+   "Tranexamic Acid",
+   "Niacinamide",
+   "Propanediol",
+   "Glycerin",
+   "Sodium Hyaluronate",
+   "Xanthan Gum",
+   "Sodium Hydroxide",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "tranexamic acid",
+   "alpha arbutin",
+   "niacinamide",
+   "hyaluronic acid"
+  ],
+  "description": "A brightening serum for dark spots, melasma, and post-acne marks. Pairs well with daily sunscreen for best results."
+ },
+ {
+  "slug": "centella-soothing-ampoule",
+  "name": "Centella Soothing Ampoule",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "low",
+  "ingredients": [
+   "Centella Asiatica Extract",
+   "Aqua",
+   "Butylene Glycol",
+   "Glycerin",
+   "Madecassoside",
+   "Asiaticoside",
+   "Asiatic Acid",
+   "Madecassic Acid",
+   "Panthenol",
+   "Allantoin",
+   "Sodium Hyaluronate",
+   "Carbomer",
+   "Arginine",
+   "1,2-Hexanediol"
+  ],
+  "actives": [
+   "centella asiatica",
+   "panthenol",
+   "allantoin",
+   "hyaluronic acid"
+  ],
+  "description": "A calming serum for redness, irritation, and skin stressed by acne treatments. Good for sensitive and acne-prone skin."
+ },
+ {
+  "slug": "snail-mucin-essence",
+  "name": "96% Snail Mucin Essence",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "low",
+  "ingredients": [
+   "Snail Secretion Filtrate",
+   "Betaine",
+   "Butylene Glycol",
+   "1,2-Hexanediol",
+   "Sodium Polyacrylate",
+   "Phenoxyethanol",
+   "Sodium Hyaluronate",
+   "Allantoin",
+   "Ethyl Hexanediol",
+   "Carbomer",
+   "Panthenol",
+   "Arginine"
+  ],
+  "actives": [
+   "snail mucin",
+   "hyaluronic acid",
+   "allantoin",
+   "panthenol"
+  ],
+  "description": "A hydrating, repairing essence for dehydrated skin and fading post-acne marks. Lightweight enough for oily skin."
+ },
+ {
+  "slug": "bakuchiol-serum",
+  "name": "1% Bakuchiol Serum (Retinol Alternative)",
+  "brand": "",
+  "category": "serum",
+  "price_tier": "mid",
+  "ingredients": [
+   "Squalane",
+   "Caprylic/Capric Triglyceride",
+   "Bakuchiol",
+   "Simmondsia Chinensis (Jojoba) Seed Oil",
+   "Rosa Canina Fruit Oil",
+   "Tocopherol",
+   "Helianthus Annuus (Sunflower) Seed Oil",
+   "Bisabolol"
+  ],
+  "actives": [
+   "bakuchiol",
+   "squalane",
+   "vitamin e"
+  ],
+  "description": "A plant-based alternative to retinol for sensitive skin. Targets fine lines and texture with minimal irritation."
+ },
+ {
+  "slug": "glycolic-acid-7-toner",
+  "name": "7% Glycolic Acid Exfoliating Toner",
+  "brand": "",
+  "category": "exfoliant",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycolic Acid",
+   "Aloe Barbadensis Leaf Juice",
+   "Glycerin",
+   "Sodium Hydroxide",
+   "Panthenol",
+   "Propanediol",
+   "Allantoin",
+   "Polysorbate 20",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "glycolic acid",
+   "panthenol",
+   "allantoin"
+  ],
+  "description": "A resurfacing toner for dullness, rough texture, and uneven tone. Use a few evenings a week and wear sunscreen."
+ },
+ {
+  "slug": "lactic-acid-10-serum",
+  "name": "10% Lactic Acid Exfoliating Serum",
+  "brand": "",
+  "category": "exfoliant",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Lactic Acid",
+   "Glycerin",
+   "Pentylene Glycol",
+   "Sodium Hydroxide",
+   "Tasmannia Lanceolata Fruit/Leaf Extract",
+   "Sodium Hyaluronate",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "lactic acid",
+   "hyaluronic acid"
+  ],
+  "description": "A gentler AHA for dry or sensitive skin that wants smoother texture and glow. Also hydrates."
+ },
+ {
+  "slug": "bha-2-liquid-exfoliant",
+  "name": "2% BHA Liquid Exfoliant",
+  "brand": "",
+  "category": "exfoliant",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Methylpropanediol",
+   "Butylene Glycol",
+   "Salicylic Acid",
+   "Polysorbate 20",
+   "Camellia Oleifera Leaf Extract",
+   "Sodium Hydroxide",
+   "Tetrasodium EDTA"
+  ],
+  "actives": [
+   "salicylic acid"
+  ],
+  "description": "A leave-on salicylic acid exfoliant for blackheads, clogged pores, and oily skin. Penetrates oil to clear pores."
+ },
+ {
+  "slug": "mandelic-acid-serum",
+  "name": "10% Mandelic Acid Serum",
+  "brand": "",
+  "category": "exfoliant",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Mandelic Acid",
+   "Propanediol",
+   "Glycerin",
+   "Sodium Hydroxide",
+   "Sodium Hyaluronate",
+   "Xanthan Gum",
+   "Allantoin",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "mandelic acid",
+   "hyaluronic acid",
+   "allantoin"
+  ],
+  "description": "A slow-penetrating AHA suited to sensitive, acne-prone, or darker skin prone to hyperpigmentation. Gentle resurfacing."
+ },
+ {
+  "slug": "pha-gentle-exfoliating-toner",
+  "name": "PHA Gentle Exfoliating Toner",
+  "brand": "",
+  "category": "exfoliant",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Gluconolactone",
+   "Lactobionic Acid",
+   "Glycerin",
+   "Butylene Glycol",
+   "Sodium Hydroxide",
+   "Panthenol",
+   "Allantoin",
+   "Centella Asiatica Extract",
+   "1,2-Hexanediol"
+  ],
+  "actives": [
+   "polyhydroxy acid",
+   "panthenol",
+   "allantoin",
+   "centella asiatica"
+  ],
+  "description": "A very gentle exfoliating toner for sensitive skin or beginners. Smooths texture with minimal stinging."
+ },
+ {
+  "slug": "walnut-jojoba-scrub",
+  "name": "Walnut and Jojoba Face Scrub",
+  "brand": "",
+  "category": "exfoliant",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Juglans Regia (Walnut) Shell Powder",
+   "Glycerin",
+   "Cetearyl Alcohol",
+   "Simmondsia Chinensis (Jojoba) Seed Oil",
+   "Jojoba Esters",
+   "Cocamidopropyl Betaine",
+   "Sodium Cocoyl Isethionate",
+   "Glyceryl Stearate",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "physical scrub"
+  ],
+  "description": "A physical scrub for thick, rough skin that likes manual exfoliation. Use gently, no more than once a week, and avoid on active acne."
+ },
+ {
+  "slug": "benzoyl-peroxide-2-5-gel",
+  "name": "2.5% Benzoyl Peroxide Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Benzoyl Peroxide",
+   "Glycerin",
+   "Carbomer",
+   "Sodium Hydroxide",
+   "Poloxamer 182",
+   "Propylene Glycol",
+   "Docusate Sodium",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "benzoyl peroxide"
+  ],
+  "description": "A leave-on gel for inflammatory acne. The 2.5% strength is as effective as stronger versions with less irritation; can bleach fabric."
+ },
+ {
+  "slug": "adapalene-0-1-gel",
+  "name": "0.1% Adapalene Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Adapalene",
+   "Carbomer",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "adapalene"
+  ],
+  "description": "A retinoid gel for acne and clogged pores applied thinly to the whole face at night. Expect an adjustment period of dryness; always wear sunscreen."
+ },
+ {
+  "slug": "azelaic-acid-10-cream",
+  "name": "10% Azelaic Acid Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Azelaic Acid",
+   "Dimethicone",
+   "Isodecyl Neopentanoate",
+   "Glycerin",
+   "Dimethyl Isosorbide",
+   "Polysorbate 20",
+   "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+   "Isohexadecane",
+   "Trideceth-6",
+   "Phenoxyethanol",
+   "Chlorphenesin"
+  ],
+  "actives": [
+   "azelaic acid"
+  ],
+  "description": "A multi-purpose treatment for acne, redness, and post-acne dark marks. Suitable for sensitive skin and safe in many cases where retinoids aren't."
+ },
+ {
+  "slug": "sulfur-spot-treatment",
+  "name": "Sulfur Drying Spot Treatment",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "ingredients": [
+   "Sulfur",
+   "Kaolin",
+   "Zinc Oxide",
+   "Aqua",
+   "Bentonite",
+   "Glycerin",
+   "Salicylic Acid",
+   "Camphor",
+   "CI 77491",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "sulfur",
+   "zinc oxide",
+   "salicylic acid"
+  ],
+  "description": "An overnight spot paste for individual whiteheads and inflamed pimples. Dab on spots only."
+ },
+ {
+  "slug": "salicylic-acid-spot-gel",
+  "name": "2% Salicylic Acid Spot Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Alcohol Denat.",
+   "Salicylic Acid",
+   "Hamamelis Virginiana (Witch Hazel) Water",
+   "Niacinamide",
+   "Glycerin",
+   "Hydroxyethylcellulose",
+   "Allantoin",
+   "Sodium Hydroxide",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "salicylic acid",
+   "niacinamide",
+   "allantoin"
+  ],
+  "description": "A clear spot gel for emerging blemishes and clogged pores. Apply to the affected area 1–2 times daily."
+ },
+ {
+  "slug": "tea-tree-spot-gel",
+  "name": "Tea Tree Blemish Spot Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Aloe Barbadensis Leaf Juice",
+   "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
+   "Glycerin",
+   "Niacinamide",
+   "Zinc PCA",
+   "Hydroxyethylcellulose",
+   "Allantoin",
+   "Polysorbate 20",
+   "Phenoxyethanol"
+  ],
+  "actives": [
+   "tea tree oil",
+   "niacinamide",
+   "zinc pca",
+   "allantoin"
+  ],
+  "description": "A gentle plant-based spot gel for mild breakouts. Good for people who find benzoyl peroxide too drying."
+ },
+ {
+  "slug": "hydrating-toner",
+  "name": "Hydrating Toner",
+  "brand": "",
+  "category": "toner",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Butylene Glycol",
+   "Sodium Hyaluronate",
+   "Panthenol",
+   "Betaine",
+   "Allantoin",
+   "Trehalose",
+   "1,2-Hexanediol",
+   "Ethylhexylglycerin",
+   "Disodium EDTA"
+  ],
+  "actives": [
+   "hyaluronic acid",
+   "panthenol",
+   "allantoin"
+  ],
+  "description": "An alcohol-free watery toner that adds a first layer of hydration after cleansing. Suits all skin types."
+ },
+ {
+  "slug": "centella-calming-toner",
+  "name": "Centella Calming Toner",
+  "brand": "",
+  "category": "toner",
+  "price_tier": "low",
+  "ingredients": [
+   "Centella Asiatica Leaf Water",
+   "Butylene Glycol",
+   "Glycerin",
+   "Niacinamide",
+   "Madecassoside",
+   "Panthenol",
+   "Allantoin",
+   "Betaine",
+   "Sodium Hyaluronate",
+   "1,2-Hexanediol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "centella asiatica",
+   "niacinamide",
+   "panthenol",
+   "allantoin",
+   "hyaluronic acid"
+  ],
+  "description": "A soothing toner for red, sensitive, or acne-irritated skin. Calms and preps skin for serums."
+ },
+ {
+  "slug": "hydrocolloid-acne-patch",
+  "name": "Hydrocolloid Acne Patches",
+  "brand": "",
+  "category": "other",
+  "price_tier": "low",
+  "ingredients": [
+   "Cellulose Gum",
+   "Styrene/Isoprene/Styrene Block Copolymer",
+   "Polyisobutylene",
+   "Hydrogenated Hydrocarbon Resin",
+   "Paraffinum Liquidum",
+   "Pectin",
+   "Polyurethane",
+   "Tocopheryl Acetate"
+  ],
+  "actives": [],
+  "description": "Small adhesive patches for whiteheads and popped pimples. They absorb fluid, protect the spot, and stop picking."
+ },
+ {
+  "slug": "repairing-lip-balm",
+  "name": "Repairing Lip Balm",
+  "brand": "",
+  "category": "other",
+  "price_tier": "low",
+  "ingredients": [
+   "Petrolatum",
+   "Ricinus Communis (Castor) Seed Oil",
+   "Butyrospermum Parkii (Shea) Butter",
+   "Cera Alba",
+   "Lanolin",
+   "Squalane",
+   "Panthenol",
+   "Tocopheryl Acetate"
+  ],
+  "actives": [
+   "squalane",
+   "panthenol",
+   "vitamin e"
+  ],
+  "description": "A rich balm for dry, chapped lips. Use throughout the day and as an overnight mask."
+ },
+ {
+  "slug": "peptide-caffeine-eye-cream",
+  "name": "Peptide and Caffeine Eye Cream",
+  "brand": "",
+  "category": "other",
+  "price_tier": "mid",
+  "ingredients": [
+   "Aqua",
+   "Glycerin",
+   "Caprylic/Capric Triglyceride",
+   "Niacinamide",
+   "Cetearyl Alcohol",
+   "Caffeine",
+   "Palmitoyl Tripeptide-1",
+   "Palmitoyl Tetrapeptide-7",
+   "Ceramide NP",
+   "Sodium Hyaluronate",
+   "Dimethicone",
+   "Carbomer",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "niacinamide",
+   "peptides",
+   "ceramides",
+   "hyaluronic acid"
+  ],
+  "description": "A light eye cream for puffiness, dark circles, and fine lines. Tap gently around the orbital bone."
+ },
+ {
+  "slug": "kaolin-clay-mask",
+  "name": "Kaolin Clay Purifying Mask",
+  "brand": "",
+  "category": "other",
+  "price_tier": "low",
+  "ingredients": [
+   "Aqua",
+   "Kaolin",
+   "Bentonite",
+   "Glycerin",
+   "Zinc PCA",
+   "Cetearyl Alcohol",
+   "Xanthan Gum",
+   "Allantoin",
+   "Phenoxyethanol",
+   "Ethylhexylglycerin"
+  ],
+  "actives": [
+   "zinc pca",
+   "allantoin"
+  ],
+  "description": "A wash-off clay mask for oily skin and congested T-zones. Use 1–2 times a week for 10 minutes."
+ },
+ {
+  "slug": "rx-tretinoin-0025-cream",
+  "name": "Tretinoin 0.025% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Tretinoin 0.025%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "tretinoin"
+  ],
+  "description": "Lowest-strength tretinoin, the usual starting point for acne, texture and photoaging. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-tretinoin-005-cream",
+  "name": "Tretinoin 0.05% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Tretinoin 0.05%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "tretinoin"
+  ],
+  "description": "Mid-strength tretinoin for acne and photoaging once 0.025% is tolerated. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-tretinoin-01-cream",
+  "name": "Tretinoin 0.1% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Tretinoin 0.1%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "tretinoin"
+  ],
+  "description": "High-strength tretinoin for stubborn acne or advanced photoaging, under a doctor's supervision. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-adapalene-01-gel",
+  "name": "Adapalene 0.1% Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Adapalene 0.1%",
+   "Aqua",
+   "Carbomer 940",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "adapalene"
+  ],
+  "description": "Gentler retinoid for comedonal and inflammatory acne; more stable and less irritating than tretinoin. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-adapalene-03-gel",
+  "name": "Adapalene 0.3% Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Adapalene 0.3%",
+   "Aqua",
+   "Carbomer 940",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "adapalene"
+  ],
+  "description": "Higher-strength adapalene for moderate acne and acne scarring. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-adapalene-bpo-gel",
+  "name": "Adapalene 0.1% + Benzoyl Peroxide 2.5% Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Adapalene 0.1%",
+   "Benzoyl Peroxide 2.5%",
+   "Aqua",
+   "Carbomer 940",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "adapalene",
+   "benzoyl peroxide"
+  ],
+  "description": "Combination gel for moderate inflammatory acne: a retinoid plus an antibacterial in one step. Can bleach fabrics and hair. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-trifarotene-cream",
+  "name": "Trifarotene 0.005% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "high",
+  "rx": true,
+  "ingredients": [
+   "Trifarotene 0.005%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "trifarotene"
+  ],
+  "description": "Newer-generation retinoid for face and body acne. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-tazarotene-01-cream",
+  "name": "Tazarotene 0.1% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "mid",
+  "rx": true,
+  "ingredients": [
+   "Tazarotene 0.1%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "tazarotene"
+  ],
+  "description": "Strong retinoid for acne and photoaging; more irritating than tretinoin. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
+ },
+ {
+  "slug": "rx-clindamycin-1-gel",
+  "name": "Clindamycin 1% Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Clindamycin Phosphate 1%",
+   "Aqua",
+   "Carbomer 940",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "clindamycin"
+  ],
+  "description": "Topical antibiotic for inflammatory acne. Use once or twice daily on affected areas, always together with benzoyl peroxide or a retinoid to prevent bacterial resistance; not as a long-term solo treatment."
+ },
+ {
+  "slug": "rx-clindamycin-bpo-gel",
+  "name": "Clindamycin 1% + Benzoyl Peroxide 5% Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "mid",
+  "rx": true,
+  "ingredients": [
+   "Clindamycin Phosphate 1%",
+   "Benzoyl Peroxide 5%",
+   "Aqua",
+   "Carbomer 940",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "clindamycin",
+   "benzoyl peroxide"
+  ],
+  "description": "Antibiotic plus benzoyl peroxide for inflammatory acne, with lower resistance risk than clindamycin alone. Use in the evening or morning; can bleach fabrics. Drying at first."
+ },
+ {
+  "slug": "rx-hydroquinone-4-cream",
+  "name": "Hydroquinone 4% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Hydroquinone 4%",
+   "Sodium Metabisulfite",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "hydroquinone"
+  ],
+  "description": "Prescription-strength depigmenting cream for melasma and stubborn dark spots. Apply only on the spots at night, in cycles of up to 3 months with breaks, under a doctor's supervision (long uninterrupted use risks ochronosis). Strict daily sunscreen is required."
+ },
+ {
+  "slug": "rx-triple-combination-cream",
+  "name": "Triple Combination Cream (Hydroquinone 4% / Tretinoin 0.05% / Fluocinolone 0.01%)",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "mid",
+  "rx": true,
+  "ingredients": [
+   "Hydroquinone 4%",
+   "Tretinoin 0.05%",
+   "Fluocinolone Acetonide 0.01%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "hydroquinone",
+   "tretinoin",
+   "fluocinolone"
+  ],
+  "description": "Doctor-prescribed melasma cream combining a depigmenting agent, a retinoid and a mild steroid. Short courses only (usually up to 8 weeks) because of the steroid; never use as a general whitening cream. Night use with strict daily sunscreen."
+ },
+ {
+  "slug": "rx-azelaic-acid-20-cream",
+  "name": "Azelaic Acid 20% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Azelaic Acid 20%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "azelaic acid"
+  ],
+  "description": "Prescription-strength azelaic acid for acne, post-acne marks, melasma and rosacea. Twice daily; may tingle at first. Safe during pregnancy."
+ },
+ {
+  "slug": "rx-metronidazole-075-gel",
+  "name": "Metronidazole 0.75% Gel",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Metronidazole 0.75%",
+   "Aqua",
+   "Carbomer 940",
+   "Propylene Glycol",
+   "Poloxamer 182",
+   "Methylparaben",
+   "Disodium EDTA",
+   "Sodium Hydroxide"
+  ],
+  "actives": [
+   "metronidazole"
+  ],
+  "description": "Topical treatment for the bumps and redness of rosacea. Apply a thin layer once or twice daily; avoid known rosacea triggers."
+ },
+ {
+  "slug": "rx-ivermectin-1-cream",
+  "name": "Ivermectin 1% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "high",
+  "rx": true,
+  "ingredients": [
+   "Ivermectin 1%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "ivermectin"
+  ],
+  "description": "Once-daily cream for papulopustular rosacea, targeting Demodex mites. Results take 8-12 weeks."
+ },
+ {
+  "slug": "rx-ketoconazole-2-cream",
+  "name": "Ketoconazole 2% Cream",
+  "brand": "",
+  "category": "treatment",
+  "price_tier": "low",
+  "rx": true,
+  "ingredients": [
+   "Ketoconazole 2%",
+   "Aqua",
+   "Cetearyl Alcohol",
+   "Glycerin",
+   "Isopropyl Myristate",
+   "Stearic Acid",
+   "Polysorbate 60",
+   "Xanthan Gum",
+   "Phenoxyethanol",
+   "Methylparaben",
+   "Butylated Hydroxytoluene"
+  ],
+  "actives": [
+   "ketoconazole"
+  ],
+  "description": "Antifungal cream for seborrheic dermatitis around the nose and brows, and for fungal acne (Malassezia folliculitis). Use for the course your doctor sets, then as maintenance if needed."
+ }
 ]
