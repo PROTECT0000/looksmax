@@ -246,6 +246,85 @@
 		[2, 3],
 		[0, 3]
 	] as const;
+
+	// ---- Collision-free box labels ----
+	// Each label is measured, truncated to a max width, then placed at the first candidate position that stays
+	// inside the photo and does not overlap a label placed earlier. Active, then larger boxes are placed first;
+	// labels that cannot fit are hidden (the box stays tappable and the popover still shows the details).
+	const LABEL_H = 20;
+	const LABEL_PAD = 26; // horizontal padding + color dot + gap
+	const GAP = 3;
+	let measureCtx: CanvasRenderingContext2D | null = null;
+	function textWidth(text: string): number {
+		if (!measureCtx) {
+			measureCtx = document.createElement('canvas').getContext('2d');
+			if (measureCtx) measureCtx.font = `600 11px ${getComputedStyle(document.body).fontFamily}`;
+		}
+		return measureCtx ? measureCtx.measureText(text).width : text.length * 6.2;
+	}
+	// Truncates the name with an ellipsis; a trailing " · value" suffix (e.g. kcal) is always kept.
+	function fitText(text: string, maxW: number): string {
+		if (textWidth(text) + LABEL_PAD <= maxW) return text;
+		const cut = text.lastIndexOf(' · ');
+		const head = cut > 0 ? text.slice(0, cut) : text;
+		const tail = cut > 0 ? text.slice(cut) : '';
+		let lo = 0;
+		let hi = head.length;
+		while (lo < hi) {
+			const mid = Math.ceil((lo + hi) / 2);
+			if (textWidth(head.slice(0, mid).trimEnd() + '…' + tail) + LABEL_PAD <= maxW) lo = mid;
+			else hi = mid - 1;
+		}
+		return lo > 0 ? head.slice(0, lo).trimEnd() + '…' + tail : '';
+	}
+
+	type Placed = { id: string; text: string; x: number; y: number; w: number };
+	const labelLayout = $derived.by((): Placed[] => {
+		if (!showLabels || cw <= 0 || ch <= 0) return [];
+		const boxes = annotations
+			.filter((a) => a.kind === 'box')
+			.map((a) => {
+				const c = coordsOf(a);
+				return { a, x1: px(c[0]), y1: py(c[1]), x2: px(c[2]), y2: py(c[3]) };
+			})
+			.sort((p, q) => {
+				if (p.a.id === active) return -1;
+				if (q.a.id === active) return 1;
+				return (q.x2 - q.x1) * (q.y2 - q.y1) - (p.x2 - p.x1) * (p.y2 - p.y1);
+			});
+		const maxW = Math.min(cw * 0.5, 180);
+		const placed: Placed[] = [];
+		const overlaps = (x: number, y: number, w: number) =>
+			placed.some((p) => x < p.x + p.w + GAP && x + w + GAP > p.x && y < p.y + LABEL_H + GAP && y + LABEL_H + GAP > p.y);
+		for (const b of boxes) {
+			const text = fitText(labelFor ? labelFor(b.a) : b.a.label, maxW);
+			if (!text) continue;
+			const w = Math.min(maxW, textWidth(text) + LABEL_PAD);
+			const cx = (b.x1 + b.x2) / 2;
+			const cy = (b.y1 + b.y2) / 2;
+			const candidates: [number, number][] = [
+				[b.x1 + 6, b.y1 + 6],
+				[b.x1, b.y1 - LABEL_H - 4],
+				[b.x1 + 6, b.y2 - LABEL_H - 6],
+				[b.x1, b.y2 + 4],
+				[b.x2 - w - 6, b.y1 + 6],
+				[b.x2 - w - 6, b.y2 - LABEL_H - 6],
+				[cx - w / 2, cy - LABEL_H / 2]
+			];
+			for (const [rx, ry] of candidates) {
+				const x = Math.min(Math.max(4, rx), cw - w - 4);
+				const y = Math.min(Math.max(4, ry), ch - LABEL_H - 4);
+				// Keep the label touching its own box so it is clear which item it names.
+				const near = x < b.x2 + 6 && x + w > b.x1 - 6 && y < b.y2 + 6 && y + LABEL_H > b.y1 - 6;
+				if (near && !overlaps(x, y, w)) {
+					placed.push({ id: b.a.id, text, x, y, w });
+					break;
+				}
+			}
+		}
+		return placed;
+	});
+	const annById = $derived(new Map(annotations.map((a) => [a.id, a])));
 </script>
 
 <div class="relative w-full {cls}">
@@ -383,19 +462,21 @@
 
 			{#if showLabels}
 				<div class="pointer-events-none absolute inset-0" aria-hidden="true">
-					{#each annotations as a (a.id)}
-						{#if a.kind === 'box'}
-							{@const c = coordsOf(a)}
+					{#each labelLayout as l (l.id)}
+						{@const a = annById.get(l.id)}
+						{#if a}
 							<span
-								class="absolute flex max-w-[60%] items-center gap-1 truncate rounded-full bg-black/70 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm transition-opacity {dimming &&
+								class="absolute flex items-center gap-1 rounded-full bg-black/70 px-2 text-[11px] font-semibold whitespace-nowrap text-white backdrop-blur-sm transition-opacity {dimming &&
 								active !== a.id
 									? 'opacity-40'
 									: ''}"
-								style:left="{px(c[0]) + 6}px"
-								style:top="{py(c[1]) + 6}px"
+								style:left="{l.x}px"
+								style:top="{l.y}px"
+								style:width="{l.w}px"
+								style:height="{LABEL_H}px"
 							>
 								<span class="size-1.5 shrink-0 rounded-full" style:background={overlayColor(a.category, colors)}></span>
-								<span class="truncate">{labelFor ? labelFor(a) : a.label}</span>
+								<span class="overflow-hidden">{l.text}</span>
 							</span>
 						{/if}
 					{/each}
