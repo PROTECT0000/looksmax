@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Skincare product catalog: search + category / price filters; tap a product for details and "add to routine".
+	// Skincare product catalog: search + one row of type chips (incl. "prescription"); tap a product for details.
 	import { Search } from '@lucide/svelte';
 	import Header from '#lib/components/ui/Header.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
@@ -15,24 +15,22 @@
 	import type { Product } from '#lib/api/types.js';
 
 	const CATEGORIES = ['cleanser', 'toner', 'serum', 'treatment', 'exfoliant', 'moisturizer', 'sunscreen', 'other'];
-	const PRICES = ['low', 'mid', 'high'];
 
 	let q = $state('');
 	let query = $state('');
-	let category = $state('');
-	let price = $state('');
-	let rx = $state('');
+	// One filter: '' (all), a category, or 'rx' (prescription only).
+	let filter = $state('');
+	const category = $derived(filter === 'rx' ? '' : filter);
+	const rx = $derived(filter === 'rx' ? 'only' : '');
 
 	const results = resource(() =>
 		api.get<Product[]>('/skincare/products', {
-			query: { q: query || undefined, category: category || undefined, max_price_tier: price || undefined, rx: rx || undefined, limit: 60 }
+			query: { q: query || undefined, category: category || undefined, rx: rx || undefined, limit: 60 }
 		})
 	);
 	$effect(() => {
 		void query;
-		void category;
-		void price;
-		void rx;
+		void filter;
 		results.load();
 	});
 	const setQuery = debounce((v: string) => (query = v.trim()), 300);
@@ -63,27 +61,15 @@
 			<ChoiceChips
 				size="sm"
 				label={t('me.skin.step_category')}
-				options={[{ value: '', label: t('me.skin.catalog.all') }, ...CATEGORIES.map((c) => ({ value: c, label: tOr(`me.skin.cat.${c}`, c) }))]}
-				bind:value={category}
+				options={[
+					{ value: '', label: t('me.skin.catalog.all') },
+					...CATEGORIES.map((c) => ({ value: c, label: tOr(`me.skin.cat.${c}`, c) })),
+					{ value: 'rx', label: t('me.skin.catalog.rx') }
+				]}
+				bind:value={filter}
 			/>
 		</div>
 	</div>
-	<ChoiceChips
-		size="sm"
-		label={t('me.skin.catalog.price')}
-		options={[{ value: '', label: t('me.skin.catalog.any_price') }, ...PRICES.map((p) => ({ value: p, label: t(`me.skin.catalog.max_price.${p}`) }))]}
-		bind:value={price}
-	/>
-	<ChoiceChips
-		size="sm"
-		label={t('me.skin.catalog.rx_filter')}
-		options={[
-			{ value: '', label: t('me.skin.catalog.rx_all') },
-			{ value: 'exclude', label: t('me.skin.catalog.rx_otc') },
-			{ value: 'only', label: t('me.skin.catalog.rx') }
-		]}
-		bind:value={rx}
-	/>
 
 	{#if results.initial}
 		{#each [0, 1, 2, 3, 4] as i (i)}<Skeleton class="h-20 w-full" rounded="rounded-2xl" />{/each}
