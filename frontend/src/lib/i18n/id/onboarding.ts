@@ -197,7 +197,6 @@ export const onboarding: Record<keyof typeof en, string> = {
 	'onboarding.s7.rules_title': 'Sebelum mulai foto',
 	'onboarding.s7.rules_subtitle': 'Foto akurat, hasil akurat.',
 	'onboarding.s7.rules_ok': 'Mengerti, mulai foto',
-	'onboarding.s7.rules_view': 'Lihat aturan foto',
 	'onboarding.s7.rules_note': 'Foto yang melanggar aturan akan ditolak.',
 	'onboarding.s7.allowed': 'Boleh',
 	'onboarding.s7.not_allowed': 'Jangan',

@@ -195,7 +195,6 @@ export const onboarding = {
 	'onboarding.s7.rules_title': 'Before you take the photos',
 	'onboarding.s7.rules_subtitle': 'Accurate photos, accurate results.',
 	'onboarding.s7.rules_ok': 'Got it, start the photos',
-	'onboarding.s7.rules_view': 'View photo rules',
 	'onboarding.s7.rules_note': 'Photos that break these rules will be rejected.',
 	'onboarding.s7.allowed': 'Do',
 	'onboarding.s7.not_allowed': 'Don’t',

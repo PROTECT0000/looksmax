@@ -1,8 +1,7 @@
 <script lang="ts">
 	// Step 7: three guided face photos (front + side required, 45° optional).
 	import { onMount, untrack } from 'svelte';
-	import { Check, Info } from '@lucide/svelte';
-	import BottomSheet from '#lib/components/ui/BottomSheet.svelte';
+	import { Check } from '@lucide/svelte';
 	import StepFrame from './StepFrame.svelte';
 	import PhotoRules from './PhotoRules.svelte';
 	import PhotoCapture from '#lib/components/ui/PhotoCapture.svelte';
@@ -24,7 +23,6 @@
 	let photos = $state<Record<Shot, Photo | null>>({ front: null, side: null, angle45: null });
 	let current = $state<Shot>('front');
 	let loading = $state(false);
-	let rulesOpen = $state(false);
 	// Show the photo rules first; skip them when photos already exist (resuming) or were already acknowledged.
 	let briefed = $state(untrack(() => !!pick(d, 'photos.front')) || sessionStorage.getItem('lm_photo_rules_seen') === '1');
 	function startCapture() {
@@ -117,11 +115,5 @@
 	{/key}
 
 
-		<button type="button" class="mx-auto flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-muted active:opacity-60" onclick={() => (rulesOpen = true)}>
-			<Info size={15} />{t('onboarding.s7.rules_view')}
-		</button>
 	</StepFrame>
-	<BottomSheet bind:open={rulesOpen} title={t('onboarding.s7.rules_title')}>
-		<PhotoRules />
-	</BottomSheet>
 {/if}
