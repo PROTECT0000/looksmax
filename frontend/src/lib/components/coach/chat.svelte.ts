@@ -246,7 +246,8 @@ export class Chat {
 				const failed = /error|fail/i.test(str(d.status));
 				if (tb) tb.status = failed ? 'error' : 'ok';
 				const disp = d.display as Display | undefined;
-				if (disp && typeof disp === 'object' && 'kind' in disp && disp.kind !== 'tool_call') {
+				// Cards arrive separately as a `card` event; adding the tool's card display too would show it twice.
+				if (disp && typeof disp === 'object' && 'kind' in disp && disp.kind !== 'tool_call' && disp.kind !== 'card') {
 					const b = displayToBlock(disp);
 					if (b) msg.blocks.push(b);
 				}
