@@ -65,7 +65,7 @@
 						<span class="size-2 rounded-full" style:background={r.color} aria-hidden="true"></span>{r.name}
 					</span>
 					<span class="num text-muted">
-						<span class="font-semibold text-text">{fmt(r.g)}</span>{#if r.target} / {fmt(r.target)}{/if} g
+						<span class="font-semibold text-text">{fmt(r.g)}</span>{#if r.target}{' / '}{fmt(r.target)}{/if} g
 					</span>
 				</div>
 				<div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-3">

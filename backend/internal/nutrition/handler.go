@@ -140,6 +140,8 @@ func (s *Service) history(w http.ResponseWriter, r *http.Request) error {
 			if ok {
 				sum += m.Kcal
 				n++
+			} else {
+				m = Sum(nil)
 			}
 			out.Days = append(out.Days, historyDay{Date: kit.Date(d), Macros: m})
 		}

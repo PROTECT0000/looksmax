@@ -18,6 +18,7 @@
 	import LensStages from '#lib/components/nutrition/LensStages.svelte';
 	import FoodItemSheet from '#lib/components/nutrition/FoodItemSheet.svelte';
 	import MacroLine from '#lib/components/nutrition/MacroLine.svelte';
+	import NutrientTiles from '#lib/components/nutrition/NutrientTiles.svelte';
 	import { MEALS, foodPer100, mealForNow, scaleMacros, sumMacros } from '#lib/components/nutrition/util.js';
 	import { ApiError, api, postSSE } from '#lib/api/client.js';
 	import { errorMessage } from '#lib/api/resource.svelte.js';
@@ -364,6 +365,7 @@
 		<Card class="mt-4">
 			<p class="mb-3 text-[13px] font-medium text-muted">{t('lens.this_meal')}</p>
 			<MacroBar protein={totals.protein_g} fat={totals.fat_g} carbs={totals.carbs_g} />
+			<NutrientTiles class="mt-3" m={totals} />
 			<p class="mt-4 mb-2 text-[13px] font-medium text-muted">{t('lens.log_as')}</p>
 			<ChoiceChips label={t('lens.log_as')} size="sm" options={MEALS.map((m) => ({ value: m, label: t(`meal.${m}`) }))} bind:value={meal} />
 		</Card>

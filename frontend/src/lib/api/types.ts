@@ -310,6 +310,10 @@ export interface Macros {
 	carbs_g: number;
 	fat_g: number;
 	fiber_g: number;
+	/** Total sugars in g; null/absent when unknown (e.g. items logged before sugar was tracked). */
+	sugar_g?: number | null;
+	/** Sodium in mg; null/absent when unknown. */
+	sodium_mg?: number | null;
 }
 export interface Targets {
 	goal: string;
@@ -320,6 +324,9 @@ export interface Targets {
 	carbs_g: number;
 	fat_g: number;
 	fiber_g: number;
+	/** Daily upper limits (WHO guidance), not goals: stay under them. */
+	sugar_limit_g?: number;
+	sodium_limit_mg?: number;
 }
 export type Meal = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 export interface FoodLogItem extends Macros {
@@ -361,6 +368,8 @@ export interface Food {
 	carbs_per_100g: number;
 	fat_per_100g: number;
 	fiber_per_100g: number;
+	sugar_per_100g?: number | null;
+	sodium_mg_per_100g?: number | null;
 	default_serving_g: number;
 	serving_label: string;
 }

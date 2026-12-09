@@ -57,6 +57,7 @@ func LatestTargets(ctx context.Context, tx pgx.Tx) (*Targets, error) {
 	if err != nil {
 		return nil, err
 	}
+	t = t.WithLimits()
 	return &t, nil
 }
 
@@ -149,9 +150,10 @@ func (s *Service) CreateLogTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, tz 
 		if it.AIOriginal != nil {
 			ai = kit.JSONB(it.AIOriginal)
 		}
-		_, err := tx.Exec(ctx, `INSERT INTO food_log_items (food_log_id, user_id, food_id, name, grams, kcal, protein_g, carbs_g, fat_g, fiber_g, estimated, box, ai_original, sort)
-			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)`,
-			id, uid, it.FoodID, it.Name, kit.Round1(it.Grams), n.Kcal, n.ProteinG, n.CarbsG, n.FatG, n.FiberG, it.Estimated, box, ai, i)
+		_, err := tx.Exec(ctx, `INSERT INTO food_log_items (food_log_id, user_id, food_id, name, grams, kcal, protein_g, carbs_g, fat_g, fiber_g,
+				sugar_g, sodium_mg, estimated, box, ai_original, sort)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)`,
+			id, uid, it.FoodID, it.Name, kit.Round1(it.Grams), n.Kcal, n.ProteinG, n.CarbsG, n.FatG, n.FiberG, n.SugarG, n.SodiumMg, it.Estimated, box, ai, i)
 		if err != nil {
 			return uuid.Nil, err
 		}
@@ -210,7 +212,7 @@ func LoadLogsTx(ctx context.Context, tx pgx.Tx, where string, args ...any) ([]Fo
 		ids[i] = l.ID
 	}
 	irows, err := tx.Query(ctx, `SELECT food_log_id, id, food_id, name, grams::float8, kcal::float8, protein_g::float8, carbs_g::float8,
-		fat_g::float8, fiber_g::float8, estimated, box FROM food_log_items WHERE food_log_id = ANY($1) ORDER BY sort`, ids)
+		fat_g::float8, fiber_g::float8, sugar_g::float8, sodium_mg::float8, estimated, box FROM food_log_items WHERE food_log_id = ANY($1) ORDER BY sort`, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -218,7 +220,7 @@ func LoadLogsTx(ctx context.Context, tx pgx.Tx, where string, args ...any) ([]Fo
 	for irows.Next() {
 		var logID uuid.UUID
 		var it LogItem
-		if err := irows.Scan(&logID, &it.ID, &it.FoodID, &it.Name, &it.Grams, &it.Kcal, &it.ProteinG, &it.CarbsG, &it.FatG, &it.FiberG, &it.Estimated, &it.Box); err != nil {
+		if err := irows.Scan(&logID, &it.ID, &it.FoodID, &it.Name, &it.Grams, &it.Kcal, &it.ProteinG, &it.CarbsG, &it.FatG, &it.FiberG, &it.SugarG, &it.SodiumMg, &it.Estimated, &it.Box); err != nil {
 			return nil, err
 		}
 		l := &logs[idx[logID]]
@@ -241,19 +243,24 @@ func (s *Service) AttachPhotos(ctx context.Context, uid uuid.UUID, logs []FoodLo
 	}
 }
 
+// nutrientSums is the shared SELECT list of the day total queries. Sugar and sodium stay NULL (unknown) when no
+// item of the day has them, except that a day without any items sums to zero.
+const nutrientSums = `coalesce(sum(i.kcal), 0)::float8, coalesce(sum(i.protein_g), 0)::float8, coalesce(sum(i.carbs_g), 0)::float8,
+	coalesce(sum(i.fat_g), 0)::float8, coalesce(sum(i.fiber_g), 0)::float8,
+	CASE WHEN count(i.id) = 0 THEN 0 ELSE sum(i.sugar_g) END::float8, CASE WHEN count(i.id) = 0 THEN 0 ELSE sum(i.sodium_mg) END::float8`
+
 // DayTotalsTx sums the non-deleted logs of a date.
 func DayTotalsTx(ctx context.Context, tx pgx.Tx, date time.Time) (Macros, error) {
 	var m Macros
-	err := tx.QueryRow(ctx, `SELECT coalesce(sum(i.kcal), 0)::float8, coalesce(sum(i.protein_g), 0)::float8, coalesce(sum(i.carbs_g), 0)::float8,
-		coalesce(sum(i.fat_g), 0)::float8, coalesce(sum(i.fiber_g), 0)::float8
+	err := tx.QueryRow(ctx, `SELECT `+nutrientSums+`
 		FROM food_log_items i JOIN food_logs l ON l.id = i.food_log_id WHERE l.logged_on = $1 AND l.deleted_at IS NULL`, date).
-		Scan(&m.Kcal, &m.ProteinG, &m.CarbsG, &m.FatG, &m.FiberG)
+		Scan(macroDest(&m)...)
 	return m.Round(), err
 }
 
-// DayTotalsRangeTx returns per-day totals for [from, to].
+// DayTotalsRangeTx returns per-day totals for [from, to] (days without logs are absent).
 func DayTotalsRangeTx(ctx context.Context, tx pgx.Tx, from, to time.Time) (map[string]Macros, error) {
-	rows, err := tx.Query(ctx, `SELECT l.logged_on, sum(i.kcal)::float8, sum(i.protein_g)::float8, sum(i.carbs_g)::float8, sum(i.fat_g)::float8, sum(i.fiber_g)::float8
+	rows, err := tx.Query(ctx, `SELECT l.logged_on, `+nutrientSums+`
 		FROM food_log_items i JOIN food_logs l ON l.id = i.food_log_id
 		WHERE l.logged_on BETWEEN $1 AND $2 AND l.deleted_at IS NULL GROUP BY l.logged_on`, from, to)
 	if err != nil {
@@ -264,12 +271,16 @@ func DayTotalsRangeTx(ctx context.Context, tx pgx.Tx, from, to time.Time) (map[s
 	for rows.Next() {
 		var d time.Time
 		var m Macros
-		if err := rows.Scan(&d, &m.Kcal, &m.ProteinG, &m.CarbsG, &m.FatG, &m.FiberG); err != nil {
+		if err := rows.Scan(append([]any{&d}, macroDest(&m)...)...); err != nil {
 			return nil, err
 		}
 		out[d.Format(kit.DateLayout)] = m.Round()
 	}
 	return out, rows.Err()
+}
+
+func macroDest(m *Macros) []any {
+	return []any{&m.Kcal, &m.ProteinG, &m.CarbsG, &m.FatG, &m.FiberG, &m.SugarG, &m.SodiumMg}
 }
 
 // WeightPoint is a body weight measurement with its EMA trend.

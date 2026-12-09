@@ -11,6 +11,7 @@
 	import { haptic } from '#lib/util/haptics.js';
 	import type { Food, FoodLensItem } from '#lib/api/types.js';
 	import FoodSuggest from './FoodSuggest.svelte';
+	import NutrientTiles from './NutrientTiles.svelte';
 
 	let {
 		open = $bindable(false),
@@ -141,18 +142,11 @@
 						{#if syncing}<span class="size-3 animate-spin rounded-full border-2 border-muted border-t-transparent"></span>{t('lens.updating')}{/if}
 					</span>
 				</div>
-				<div class="mt-1.5 flex items-end justify-between gap-3">
-					<p class="num text-[44px] leading-none font-semibold tracking-tight">
-						{fmt(item.nutrition.kcal)}<span class="ml-1 text-sm font-medium tracking-normal text-muted">{t('unit.kcal')}</span>
-					</p>
-					<div class="text-right">
-						<p class="text-xs font-medium text-muted">{t('macro.fiber')}</p>
-						<p class="num mt-0.5 text-[15px] font-semibold">
-							{fmt(item.nutrition.fiber_g)}<span class="ml-0.5 text-xs font-medium text-muted">g</span>
-						</p>
-					</div>
-				</div>
+				<p class="num mt-1.5 text-[44px] leading-none font-semibold tracking-tight">
+					{fmt(item.nutrition.kcal)}<span class="ml-1 text-sm font-medium tracking-normal text-muted">{t('unit.kcal')}</span>
+				</p>
 				<MacroBar class="mt-4" protein={item.nutrition.protein_g} fat={item.nutrition.fat_g} carbs={item.nutrition.carbs_g} />
+				<NutrientTiles class="mt-3" m={item.nutrition} />
 				{#if item.estimated}
 					<p
 						class="mt-4 flex gap-2 rounded-2xl px-3 py-2.5 text-[13px] leading-snug"

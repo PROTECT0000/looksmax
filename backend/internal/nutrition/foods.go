@@ -14,12 +14,13 @@ import (
 const MatchThreshold = 0.55
 
 const foodColumns = `id, slug, name, coalesce(local_name, ''), aliases, category, kcal_per_100g::float8, protein_per_100g::float8,
-	carbs_per_100g::float8, fat_per_100g::float8, fiber_per_100g::float8, default_serving_g::float8, serving_label`
+	carbs_per_100g::float8, fat_per_100g::float8, fiber_per_100g::float8, sugar_per_100g::float8, sodium_mg_per_100g::float8,
+	default_serving_g::float8, serving_label`
 
 func scanFood(r pgx.Row) (Food, error) {
 	var f Food
 	err := r.Scan(&f.ID, &f.Slug, &f.Name, &f.LocalName, &f.Aliases, &f.Category, &f.KcalPer100g, &f.ProteinPer100g,
-		&f.CarbsPer100g, &f.FatPer100g, &f.FiberPer100g, &f.DefaultServingG, &f.ServingLabel)
+		&f.CarbsPer100g, &f.FatPer100g, &f.FiberPer100g, &f.SugarPer100g, &f.SodiumMgPer100g, &f.DefaultServingG, &f.ServingLabel)
 	return f, err
 }
 

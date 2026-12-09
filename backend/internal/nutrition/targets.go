@@ -35,6 +35,12 @@ const (
 	FatMinPerKg     = 0.6
 	FatShare        = 0.25 // preferred share of calories from fat
 	FiberPer1000    = 14.0
+
+	// Daily guidance limits (WHO): free sugars below 10% of energy, about 50 g/day, ideally below 25 g;
+	// sodium below 2000 mg/day (5 g salt). They are the same for every user and are not stored.
+	SugarLimitG      = 50
+	SugarIdealLimitG = 25
+	SodiumLimitMg    = 2000
 )
 
 type Targets struct {
@@ -46,6 +52,15 @@ type Targets struct {
 	CarbsG   int    `json:"carbs_g"`
 	FatG     int    `json:"fat_g"`
 	FiberG   int    `json:"fiber_g"`
+	// Daily guidance limits (upper bounds, not goals).
+	SugarLimitG   int `json:"sugar_limit_g"`
+	SodiumLimitMg int `json:"sodium_limit_mg"`
+}
+
+// WithLimits fills the fixed daily sugar and sodium limits.
+func (t Targets) WithLimits() Targets {
+	t.SugarLimitG, t.SodiumLimitMg = SugarLimitG, SodiumLimitMg
+	return t
 }
 
 type TargetInput struct {
@@ -85,6 +100,7 @@ func ReferenceWeight(weightKG, heightCM float64) float64 {
 //   - clamped to the safety floor (1500 kcal male / 1200 kcal female), rounded to 10 kcal
 //   - protein 1.6–2.2 g/kg of reference weight; fat max(0.6 g/kg, 25% kcal); carbs = remaining kcal;
 //     fiber 14 g per 1000 kcal.
+//   - sugar limit 50 g and sodium limit 2000 mg per day (WHO guidance, same for everyone).
 func ComputeTargets(in TargetInput) (Targets, error) {
 	if in.WeightKG < 30 || in.WeightKG > 350 || in.HeightCM < 120 || in.HeightCM > 250 || in.Age < 18 || in.Age > 100 {
 		return Targets{}, fmt.Errorf("nutrition: incomplete or out-of-range profile (weight, height and age 18+ required)")
@@ -118,7 +134,7 @@ func ComputeTargets(in TargetInput) (Targets, error) {
 	return Targets{
 		Goal: goal, BMR: int(math.Round(bmr)), TDEE: int(math.Round(tdee)), Calories: int(cal),
 		ProteinG: int(protein), CarbsG: int(carbs), FatG: int(fat), FiberG: int(math.Round(FiberPer1000 * cal / 1000)),
-	}, nil
+	}.WithLimits(), nil
 }
 
 // GoalFromProfile maps the free-text onboarding goal and focus areas to a nutrition goal.

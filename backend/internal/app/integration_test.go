@@ -197,12 +197,12 @@ func fakeHandler(req llm.Request) (*llm.Response, error) {
 		}
 		return j(map[string]any{"days": days, "tips": []string{"Drink water."}}), nil
 	case "food_parse_text":
-		est := map[string]float64{"kcal": 150, "protein_g": 8, "carbs_g": 15, "fat_g": 6, "fiber_g": 1}
+		est := map[string]float64{"kcal": 150, "protein_g": 8, "carbs_g": 15, "fat_g": 6, "fiber_g": 1, "sugar_g": 2, "sodium_mg": 450}
 		return j(map[string]any{"items": []any{
 			map[string]any{"name": "Fried rice", "local_name": "nasi goreng", "quantity": "1 plate", "grams": 250, "est_per_100g": est},
 			map[string]any{"name": "Zorblax stew", "local_name": "", "quantity": "1 bowl", "grams": 200, "est_per_100g": est}}}), nil
 	case "food_detect", "food_detect_region":
-		est := map[string]float64{"kcal": 180, "protein_g": 6, "carbs_g": 25, "fat_g": 6, "fiber_g": 1}
+		est := map[string]float64{"kcal": 180, "protein_g": 6, "carbs_g": 25, "fat_g": 6, "fiber_g": 1, "sugar_g": 2, "sodium_mg": 480}
 		name, local := "Fried rice", "nasi goreng"
 		if req.Task == "food_detect_region" {
 			name, local = "Fried egg", "telur ceplok"

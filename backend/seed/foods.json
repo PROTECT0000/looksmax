@@ -16,6 +16,8 @@
     "carbs_per_100g": 28.2,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 0.1,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 150,
     "serving_label": "1 plate (150 g)"
   },
@@ -34,6 +36,8 @@
     "carbs_per_100g": 26.0,
     "fat_per_100g": 0.9,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 0.4,
+    "sodium_mg_per_100g": 4,
     "default_serving_g": 150,
     "serving_label": "1 plate (150 g)"
   },
@@ -52,6 +56,8 @@
     "carbs_per_100g": 30.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 230,
     "default_serving_g": 200,
     "serving_label": "1 plate (200 g)"
   },
@@ -70,6 +76,8 @@
     "carbs_per_100g": 30.0,
     "fat_per_100g": 4.8,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 210,
     "default_serving_g": 200,
     "serving_label": "1 plate (200 g)"
   },
@@ -90,6 +98,8 @@
     "carbs_per_100g": 24.0,
     "fat_per_100g": 5.8,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 250,
     "serving_label": "1 plate (250 g)"
   },
@@ -109,6 +119,8 @@
     "carbs_per_100g": 22.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 350,
     "serving_label": "1 plate (350 g)"
   },
@@ -127,6 +139,8 @@
     "carbs_per_100g": 28.0,
     "fat_per_100g": 3.8,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 300,
     "default_serving_g": 200,
     "serving_label": "1 plate (200 g)"
   },
@@ -145,6 +159,8 @@
     "carbs_per_100g": 22.0,
     "fat_per_100g": 7.0,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 400,
     "serving_label": "1 plate (400 g)"
   },
@@ -163,6 +179,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 10.0,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 350,
     "serving_label": "1 plate (350 g)"
   },
@@ -181,6 +199,8 @@
     "carbs_per_100g": 23.5,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 0.1,
+    "sodium_mg_per_100g": 5,
     "default_serving_g": 150,
     "serving_label": "1 roll (150 g)"
   },
@@ -199,6 +219,8 @@
     "carbs_per_100g": 23.5,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 0.1,
+    "sodium_mg_per_100g": 5,
     "default_serving_g": 150,
     "serving_label": "1 piece (150 g)"
   },
@@ -218,6 +240,8 @@
     "carbs_per_100g": 11.5,
     "fat_per_100g": 2.2,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 0.6,
+    "sodium_mg_per_100g": 320,
     "default_serving_g": 350,
     "serving_label": "1 bowl (350 g)"
   },
@@ -237,6 +261,8 @@
     "carbs_per_100g": 38.0,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 1.7,
+    "sodium_mg_per_100g": 14,
     "default_serving_g": 100,
     "serving_label": "1 piece (100 g)"
   },
@@ -256,6 +282,8 @@
     "carbs_per_100g": 17.7,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 2.5,
+    "sugar_per_100g": 5.7,
+    "sodium_mg_per_100g": 27,
     "default_serving_g": 150,
     "serving_label": "1 medium (150 g)"
   },
@@ -275,6 +303,8 @@
     "carbs_per_100g": 19.5,
     "fat_per_100g": 1.3,
     "fiber_per_100g": 2.4,
+    "sugar_per_100g": 4.5,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 100,
     "serving_label": "1 ear, kernels (100 g)"
   },
@@ -293,6 +323,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 0.9,
+    "sodium_mg_per_100g": 5,
     "default_serving_g": 150,
     "serving_label": "1 medium (150 g)"
   },
@@ -312,6 +344,8 @@
     "carbs_per_100g": 6.5,
     "fat_per_100g": 10.5,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 560,
     "default_serving_g": 75,
     "serving_label": "1 piece (75 g)"
   },
@@ -330,6 +364,8 @@
     "carbs_per_100g": 3.5,
     "fat_per_100g": 11.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 200,
     "serving_label": "1 bowl (200 g)"
   },
@@ -349,6 +385,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 8.5,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 470,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -367,6 +405,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 13.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 4.5,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 180,
     "serving_label": "10 skewers with sauce (180 g)"
   },
@@ -385,6 +425,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 200,
     "serving_label": "10 skewers with sauce (200 g)"
   },
@@ -403,6 +445,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 9.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 6.0,
+    "sodium_mg_per_100g": 560,
     "default_serving_g": 120,
     "serving_label": "1 portion (120 g)"
   },
@@ -421,6 +465,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 15.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 6.0,
+    "sodium_mg_per_100g": 900,
     "default_serving_g": 40,
     "serving_label": "1 portion (40 g)"
   },
@@ -439,6 +485,8 @@
     "carbs_per_100g": 5.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -456,6 +504,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 430,
     "default_serving_g": 300,
     "serving_label": "1 bowl (300 g)"
   },
@@ -474,6 +524,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 11.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 3.5,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 80,
     "serving_label": "1 portion (80 g)"
   },
@@ -492,6 +544,8 @@
     "carbs_per_100g": 35.0,
     "fat_per_100g": 20.0,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 25.0,
+    "sodium_mg_per_100g": 1050,
     "default_serving_g": 20,
     "serving_label": "2 tbsp (20 g)"
   },
@@ -510,6 +564,8 @@
     "carbs_per_100g": 3.5,
     "fat_per_100g": 9.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -529,6 +585,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 16.0,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 80,
     "serving_label": "1 piece, edible part (80 g)"
   },
@@ -547,6 +605,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 500,
     "default_serving_g": 100,
     "serving_label": "1 piece, edible part (100 g)"
   },
@@ -564,6 +624,8 @@
     "carbs_per_100g": 1.0,
     "fat_per_100g": 9.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 100,
     "serving_label": "1 piece (100 g)"
   },
@@ -582,6 +644,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 16.0,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 650,
     "default_serving_g": 150,
     "serving_label": "1 portion without rice (150 g)"
   },
@@ -599,6 +663,8 @@
     "carbs_per_100g": 5.0,
     "fat_per_100g": 15.0,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 600,
     "default_serving_g": 150,
     "serving_label": "1 portion without rice (150 g)"
   },
@@ -618,6 +684,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 12.5,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 5.5,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 180,
     "serving_label": "10 skewers with sauce (180 g)"
   },
@@ -635,6 +703,8 @@
     "carbs_per_100g": 2.0,
     "fat_per_100g": 7.0,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 150,
     "serving_label": "10 skewers (150 g)"
   },
@@ -653,6 +723,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 11.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 440,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -670,6 +742,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 9.5,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 560,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -687,6 +761,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 10.0,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 6.5,
+    "sodium_mg_per_100g": 620,
     "default_serving_g": 120,
     "serving_label": "1 portion (120 g)"
   },
@@ -705,6 +781,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 11.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 120,
     "serving_label": "1 portion (120 g)"
   },
@@ -723,6 +801,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 23.5,
     "fiber_per_100g": 0.2,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 120,
     "serving_label": "1 piece, edible part (120 g)"
   },
@@ -742,6 +822,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 14.5,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 100,
     "serving_label": "1 piece, edible part (100 g)"
   },
@@ -761,6 +843,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 5.5,
     "fiber_per_100g": 0.2,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 430,
     "default_serving_g": 150,
     "serving_label": "1 portion, edible part (150 g)"
   },
@@ -779,6 +863,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 16.5,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 560,
     "default_serving_g": 150,
     "serving_label": "1 portion without rice (150 g)"
   },
@@ -797,6 +883,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 19.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 400,
     "default_serving_g": 100,
     "serving_label": "1 fish, edible part (100 g)"
   },
@@ -815,6 +903,8 @@
     "carbs_per_100g": 14.0,
     "fat_per_100g": 13.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 600,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -834,6 +924,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 12.5,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 550,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -852,6 +944,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 5.0,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 120,
     "serving_label": "1 parcel (120 g)"
   },
@@ -870,6 +964,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -887,6 +983,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 8.5,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 9.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -905,6 +1003,8 @@
     "carbs_per_100g": 15.0,
     "fat_per_100g": 28.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 7.0,
+    "sodium_mg_per_100g": 1300,
     "default_serving_g": 30,
     "serving_label": "2 tbsp (30 g)"
   },
@@ -924,6 +1024,8 @@
     "carbs_per_100g": 1.5,
     "fat_per_100g": 14.5,
     "fiber_per_100g": 0.1,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 60,
     "serving_label": "1 omelette (60 g)"
   },
@@ -942,6 +1044,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 18.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 80,
     "serving_label": "1 slice (80 g)"
   },
@@ -961,6 +1065,8 @@
     "carbs_per_100g": 0.8,
     "fat_per_100g": 15.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.4,
+    "sodium_mg_per_100g": 207,
     "default_serving_g": 50,
     "serving_label": "1 egg (50 g)"
   },
@@ -981,6 +1087,8 @@
     "carbs_per_100g": 1.1,
     "fat_per_100g": 10.6,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 1.1,
+    "sodium_mg_per_100g": 124,
     "default_serving_g": 50,
     "serving_label": "1 large egg (50 g)"
   },
@@ -999,6 +1107,8 @@
     "carbs_per_100g": 5.0,
     "fat_per_100g": 13.5,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 70,
     "serving_label": "1 egg with sauce (70 g)"
   },
@@ -1017,6 +1127,8 @@
     "carbs_per_100g": 1.0,
     "fat_per_100g": 14.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.6,
+    "sodium_mg_per_100g": 1800,
     "default_serving_g": 60,
     "serving_label": "1 egg (60 g)"
   },
@@ -1035,6 +1147,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 19.0,
     "fiber_per_100g": 4.0,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 250,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -1052,6 +1166,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 7.0,
     "fiber_per_100g": 3.5,
+    "sugar_per_100g": 12.0,
+    "sodium_mg_per_100g": 350,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -1069,6 +1185,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 14.5,
     "fiber_per_100g": 2.5,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -1087,6 +1205,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 12.0,
     "fiber_per_100g": 3.5,
+    "sugar_per_100g": 12.0,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 50,
     "serving_label": "2 tbsp (50 g)"
   },
@@ -1105,6 +1225,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 12.5,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 230,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -1122,6 +1244,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 7.0,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 8.5,
+    "sodium_mg_per_100g": 330,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -1141,6 +1265,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 12.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -1160,6 +1286,8 @@
     "carbs_per_100g": 0.8,
     "fat_per_100g": 4.7,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.6,
+    "sodium_mg_per_100g": 7,
     "default_serving_g": 100,
     "serving_label": "1 block (100 g)"
   },
@@ -1179,6 +1307,8 @@
     "carbs_per_100g": 7.6,
     "fat_per_100g": 10.8,
     "fiber_per_100g": 4.0,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 9,
     "default_serving_g": 100,
     "serving_label": "1 slab (100 g)"
   },
@@ -1197,6 +1327,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 1.8,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 5.5,
+    "sodium_mg_per_100g": 50,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -1215,6 +1347,8 @@
     "carbs_per_100g": 11.0,
     "fat_per_100g": 7.5,
     "fiber_per_100g": 3.5,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 300,
     "serving_label": "1 plate (300 g)"
   },
@@ -1233,6 +1367,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 5.5,
     "fiber_per_100g": 4.0,
+    "sugar_per_100g": 5.5,
+    "sodium_mg_per_100g": 360,
     "default_serving_g": 250,
     "serving_label": "1 plate (250 g)"
   },
@@ -1250,6 +1386,8 @@
     "carbs_per_100g": 9.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 3.5,
+    "sugar_per_100g": 4.0,
+    "sodium_mg_per_100g": 340,
     "default_serving_g": 200,
     "serving_label": "1 plate (200 g)"
   },
@@ -1267,6 +1405,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 2.5,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 300,
     "serving_label": "1 plate (300 g)"
   },
@@ -1285,6 +1425,8 @@
     "carbs_per_100g": 6.5,
     "fat_per_100g": 0.5,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 320,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -1303,6 +1445,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 4.8,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 330,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -1321,6 +1465,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 1.2,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 1.8,
+    "sodium_mg_per_100g": 340,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -1339,6 +1485,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 0.8,
+    "sodium_mg_per_100g": 280,
     "default_serving_g": 200,
     "serving_label": "1 bowl (200 g)"
   },
@@ -1358,6 +1506,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 4.0,
     "fiber_per_100g": 2.2,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -1376,6 +1526,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 3.0,
     "fiber_per_100g": 2.5,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -1395,6 +1547,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 2.5,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 200,
     "serving_label": "1 portion (200 g)"
   },
@@ -1413,6 +1567,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 3.5,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 280,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -1431,6 +1587,8 @@
     "carbs_per_100g": 9.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -1449,6 +1607,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 7.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 14.0,
+    "sodium_mg_per_100g": 330,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -1467,6 +1627,8 @@
     "carbs_per_100g": 7.0,
     "fat_per_100g": 0.8,
     "fiber_per_100g": 3.5,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 10,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -1485,6 +1647,8 @@
     "carbs_per_100g": 6.0,
     "fat_per_100g": 5.5,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -1503,6 +1667,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 2.5,
+    "sugar_per_100g": 4.5,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -1520,6 +1686,8 @@
     "carbs_per_100g": 22.0,
     "fat_per_100g": 9.5,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 4.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -1539,6 +1707,8 @@
     "carbs_per_100g": 17.0,
     "fat_per_100g": 8.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -1557,6 +1727,8 @@
     "carbs_per_100g": 3.5,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 1.8,
+    "sodium_mg_per_100g": 15,
     "default_serving_g": 50,
     "serving_label": "1 portion (50 g)"
   },
@@ -1576,6 +1748,8 @@
     "carbs_per_100g": 4.5,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 4.1,
+    "sodium_mg_per_100g": 6,
     "default_serving_g": 50,
     "serving_label": "1 handful (50 g)"
   },
@@ -1594,6 +1768,8 @@
     "carbs_per_100g": 3.6,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.7,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 100,
     "serving_label": "1 medium (100 g)"
   },
@@ -1612,6 +1788,8 @@
     "carbs_per_100g": 9.6,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 2.8,
+    "sugar_per_100g": 4.7,
+    "sodium_mg_per_100g": 69,
     "default_serving_g": 60,
     "serving_label": "1 medium (60 g)"
   },
@@ -1630,6 +1808,8 @@
     "carbs_per_100g": 7.2,
     "fat_per_100g": 0.4,
     "fiber_per_100g": 3.3,
+    "sugar_per_100g": 1.4,
+    "sodium_mg_per_100g": 41,
     "default_serving_g": 90,
     "serving_label": "1 cup (90 g)"
   },
@@ -1649,6 +1829,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 3.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.8,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 350,
     "serving_label": "1 bowl without rice (350 g)"
   },
@@ -1666,6 +1848,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 460,
     "default_serving_g": 350,
     "serving_label": "1 bowl (350 g)"
   },
@@ -1684,6 +1868,8 @@
     "carbs_per_100g": 3.5,
     "fat_per_100g": 5.8,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 400,
     "default_serving_g": 400,
     "serving_label": "1 bowl (400 g)"
   },
@@ -1702,6 +1888,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 400,
     "serving_label": "1 bowl (400 g)"
   },
@@ -1720,6 +1908,8 @@
     "carbs_per_100g": 3.5,
     "fat_per_100g": 1.8,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 350,
     "serving_label": "1 bowl (350 g)"
   },
@@ -1738,6 +1928,8 @@
     "carbs_per_100g": 2.5,
     "fat_per_100g": 5.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.8,
+    "sodium_mg_per_100g": 440,
     "default_serving_g": 350,
     "serving_label": "1 bowl without rice (350 g)"
   },
@@ -1755,6 +1947,8 @@
     "carbs_per_100g": 3.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 460,
     "default_serving_g": 350,
     "serving_label": "1 bowl (350 g)"
   },
@@ -1775,6 +1969,8 @@
     "carbs_per_100g": 9.0,
     "fat_per_100g": 3.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.8,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 400,
     "serving_label": "1 bowl (400 g)"
   },
@@ -1793,6 +1989,8 @@
     "carbs_per_100g": 21.0,
     "fat_per_100g": 4.8,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 3.5,
+    "sodium_mg_per_100g": 560,
     "default_serving_g": 300,
     "serving_label": "1 bowl (300 g)"
   },
@@ -1812,6 +2010,8 @@
     "carbs_per_100g": 24.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 3.5,
+    "sodium_mg_per_100g": 620,
     "default_serving_g": 250,
     "serving_label": "1 plate (250 g)"
   },
@@ -1831,6 +2031,8 @@
     "carbs_per_100g": 13.0,
     "fat_per_100g": 3.2,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 350,
     "serving_label": "1 bowl (350 g)"
   },
@@ -1848,6 +2050,8 @@
     "carbs_per_100g": 22.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 650,
     "default_serving_g": 300,
     "serving_label": "1 plate (300 g)"
   },
@@ -1867,6 +2071,8 @@
     "carbs_per_100g": 24.0,
     "fat_per_100g": 5.5,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 3.5,
+    "sodium_mg_per_100g": 600,
     "default_serving_g": 250,
     "serving_label": "1 plate (250 g)"
   },
@@ -1885,6 +2091,8 @@
     "carbs_per_100g": 25.0,
     "fat_per_100g": 5.0,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 560,
     "default_serving_g": 250,
     "serving_label": "1 plate (250 g)"
   },
@@ -1906,6 +2114,8 @@
     "carbs_per_100g": 28.0,
     "fat_per_100g": 10.0,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 680,
     "default_serving_g": 170,
     "serving_label": "1 pack, cooked (170 g)"
   },
@@ -1926,6 +2136,8 @@
     "carbs_per_100g": 10.5,
     "fat_per_100g": 3.3,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.8,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 400,
     "serving_label": "1 pack with broth (400 g)"
   },
@@ -1943,6 +2155,8 @@
     "carbs_per_100g": 22.0,
     "fat_per_100g": 5.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 700,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -1961,6 +2175,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 250,
     "serving_label": "1 plate (250 g)"
   },
@@ -1978,6 +2194,8 @@
     "carbs_per_100g": 24.0,
     "fat_per_100g": 11.0,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 200,
     "serving_label": "1 plate (200 g)"
   },
@@ -1997,6 +2215,8 @@
     "carbs_per_100g": 32.0,
     "fat_per_100g": 4.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 4.0,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 150,
     "serving_label": "1 portion with cuko (150 g)"
   },
@@ -2014,6 +2234,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 520,
     "default_serving_g": 100,
     "serving_label": "5 pieces (100 g)"
   },
@@ -2031,6 +2253,8 @@
     "carbs_per_100g": 35.0,
     "fat_per_100g": 3.0,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 4.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 150,
     "serving_label": "1 portion (150 g)"
   },
@@ -2048,6 +2272,8 @@
     "carbs_per_100g": 33.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 330,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -2067,6 +2293,8 @@
     "carbs_per_100g": 45.0,
     "fat_per_100g": 14.0,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 25.0,
+    "sodium_mg_per_100g": 280,
     "default_serving_g": 100,
     "serving_label": "2 slices (100 g)"
   },
@@ -2085,6 +2313,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 15.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 100,
     "serving_label": "2 slices (100 g)"
   },
@@ -2104,6 +2334,8 @@
     "carbs_per_100g": 26.0,
     "fat_per_100g": 12.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -2122,6 +2354,8 @@
     "carbs_per_100g": 28.0,
     "fat_per_100g": 13.5,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 400,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -2140,6 +2374,8 @@
     "carbs_per_100g": 30.0,
     "fat_per_100g": 16.0,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -2159,6 +2395,8 @@
     "carbs_per_100g": 36.0,
     "fat_per_100g": 9.0,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 14.0,
+    "sodium_mg_per_100g": 120,
     "default_serving_g": 70,
     "serving_label": "1 piece (70 g)"
   },
@@ -2179,6 +2417,8 @@
     "carbs_per_100g": 28.0,
     "fat_per_100g": 16.5,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -2197,6 +2437,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 18.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 360,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -2215,6 +2457,8 @@
     "carbs_per_100g": 40.0,
     "fat_per_100g": 13.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 420,
     "default_serving_g": 40,
     "serving_label": "1 piece (40 g)"
   },
@@ -2234,6 +2478,8 @@
     "carbs_per_100g": 42.0,
     "fat_per_100g": 12.0,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 180,
     "default_serving_g": 100,
     "serving_label": "3 pieces (100 g)"
   },
@@ -2254,6 +2500,8 @@
     "carbs_per_100g": 65.0,
     "fat_per_100g": 25.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 1100,
     "default_serving_g": 15,
     "serving_label": "3 pieces (15 g)"
   },
@@ -2272,6 +2520,8 @@
     "carbs_per_100g": 0.5,
     "fat_per_100g": 32.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.2,
+    "sodium_mg_per_100g": 1200,
     "default_serving_g": 15,
     "serving_label": "1 handful (15 g)"
   },
@@ -2289,6 +2539,8 @@
     "carbs_per_100g": 63.0,
     "fat_per_100g": 21.0,
     "fiber_per_100g": 5.0,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 850,
     "default_serving_g": 15,
     "serving_label": "1 handful (15 g)"
   },
@@ -2308,6 +2560,8 @@
     "carbs_per_100g": 45.0,
     "fat_per_100g": 30.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 500,
     "default_serving_g": 20,
     "serving_label": "1 piece (20 g)"
   },
@@ -2327,6 +2581,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 8.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 6.0,
+    "sodium_mg_per_100g": 1400,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -2346,6 +2602,8 @@
     "carbs_per_100g": 7.0,
     "fat_per_100g": 8.5,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 3.5,
+    "sodium_mg_per_100g": 900,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -2363,6 +2621,8 @@
     "carbs_per_100g": 7.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 4.0,
+    "sodium_mg_per_100g": 700,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -2381,6 +2641,8 @@
     "carbs_per_100g": 60.0,
     "fat_per_100g": 0.5,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 50.0,
+    "sodium_mg_per_100g": 3800,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -2399,6 +2661,8 @@
     "carbs_per_100g": 4.9,
     "fat_per_100g": 0.6,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 1.7,
+    "sodium_mg_per_100g": 5500,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -2417,6 +2681,8 @@
     "carbs_per_100g": 5.5,
     "fat_per_100g": 23.8,
     "fiber_per_100g": 2.2,
+    "sugar_per_100g": 3.3,
+    "sodium_mg_per_100g": 15,
     "default_serving_g": 50,
     "serving_label": "1/4 cup (50 g)"
   },
@@ -2437,6 +2703,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 100.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 0,
     "default_serving_g": 14,
     "serving_label": "1 tbsp (14 g)"
   },
@@ -2455,6 +2723,8 @@
     "carbs_per_100g": 100.0,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 99.8,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 12,
     "serving_label": "1 tbsp (12 g)"
   },
@@ -2474,6 +2744,8 @@
     "carbs_per_100g": 92.0,
     "fat_per_100g": 0.5,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 85.0,
+    "sodium_mg_per_100g": 30,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -2492,6 +2764,8 @@
     "carbs_per_100g": 54.4,
     "fat_per_100g": 8.7,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 54.0,
+    "sodium_mg_per_100g": 127,
     "default_serving_g": 20,
     "serving_label": "1 tbsp (20 g)"
   },
@@ -2510,6 +2784,8 @@
     "carbs_per_100g": 40.0,
     "fat_per_100g": 7.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 20.0,
+    "sodium_mg_per_100g": 80,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -2528,6 +2804,8 @@
     "carbs_per_100g": 42.0,
     "fat_per_100g": 5.0,
     "fiber_per_100g": 1.2,
+    "sugar_per_100g": 20.0,
+    "sodium_mg_per_100g": 60,
     "default_serving_g": 40,
     "serving_label": "4 pieces (40 g)"
   },
@@ -2546,6 +2824,8 @@
     "carbs_per_100g": 42.0,
     "fat_per_100g": 15.5,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 18.0,
+    "sodium_mg_per_100g": 60,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -2564,6 +2844,8 @@
     "carbs_per_100g": 32.0,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 14.0,
+    "sodium_mg_per_100g": 160,
     "default_serving_g": 60,
     "serving_label": "1 piece (60 g)"
   },
@@ -2582,6 +2864,8 @@
     "carbs_per_100g": 38.0,
     "fat_per_100g": 2.5,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 18.0,
+    "sodium_mg_per_100g": 40,
     "default_serving_g": 80,
     "serving_label": "2 pieces (80 g)"
   },
@@ -2600,6 +2884,8 @@
     "carbs_per_100g": 36.0,
     "fat_per_100g": 6.0,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 18.0,
+    "sodium_mg_per_100g": 70,
     "default_serving_g": 50,
     "serving_label": "1 piece (50 g)"
   },
@@ -2617,6 +2903,8 @@
     "carbs_per_100g": 60.0,
     "fat_per_100g": 10.0,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 28.0,
+    "sodium_mg_per_100g": 110,
     "default_serving_g": 40,
     "serving_label": "1 piece (40 g)"
   },
@@ -2634,6 +2922,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 4.0,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 11.0,
+    "sodium_mg_per_100g": 90,
     "default_serving_g": 200,
     "serving_label": "1 bowl (200 g)"
   },
@@ -2653,6 +2943,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 3.5,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 9.0,
+    "sodium_mg_per_100g": 40,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -2671,6 +2963,8 @@
     "carbs_per_100g": 24.0,
     "fat_per_100g": 4.0,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 16.0,
+    "sodium_mg_per_100g": 30,
     "default_serving_g": 250,
     "serving_label": "1 bowl (250 g)"
   },
@@ -2689,6 +2983,8 @@
     "carbs_per_100g": 42.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 16.0,
+    "sodium_mg_per_100g": 5,
     "default_serving_g": 100,
     "serving_label": "1 piece (100 g)"
   },
@@ -2708,6 +3004,8 @@
     "carbs_per_100g": 49.0,
     "fat_per_100g": 3.2,
     "fiber_per_100g": 2.7,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 490,
     "default_serving_g": 30,
     "serving_label": "1 slice (30 g)"
   },
@@ -2726,6 +3024,8 @@
     "carbs_per_100g": 47.0,
     "fat_per_100g": 13.0,
     "fiber_per_100g": 2.0,
+    "sugar_per_100g": 20.0,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 120,
     "serving_label": "1 serving, 2 thick slices (120 g)"
   },
@@ -2745,6 +3045,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 9.5,
+    "sodium_mg_per_100g": 3,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -2764,6 +3066,8 @@
     "carbs_per_100g": 0.3,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 3,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -2783,6 +3087,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 7.8,
+    "sodium_mg_per_100g": 10,
     "default_serving_g": 350,
     "serving_label": "1 bottle (350 ml)"
   },
@@ -2800,6 +3106,8 @@
     "carbs_per_100g": 13.0,
     "fat_per_100g": 2.8,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 11.5,
+    "sodium_mg_per_100g": 40,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -2820,6 +3128,8 @@
     "carbs_per_100g": 0.3,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 200,
     "serving_label": "1 cup (200 ml)"
   },
@@ -2839,6 +3149,8 @@
     "carbs_per_100g": 11.5,
     "fat_per_100g": 2.5,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 10.0,
+    "sodium_mg_per_100g": 45,
     "default_serving_g": 250,
     "serving_label": "1 cup (250 ml)"
   },
@@ -2857,6 +3169,8 @@
     "carbs_per_100g": 11.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 0.1,
+    "sugar_per_100g": 10.0,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -2875,6 +3189,8 @@
     "carbs_per_100g": 15.0,
     "fat_per_100g": 7.5,
     "fiber_per_100g": 2.5,
+    "sugar_per_100g": 11.0,
+    "sodium_mg_per_100g": 25,
     "default_serving_g": 300,
     "serving_label": "1 glass (300 ml)"
   },
@@ -2893,6 +3209,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 4.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 15.0,
+    "sodium_mg_per_100g": 30,
     "default_serving_g": 300,
     "serving_label": "1 glass (300 ml)"
   },
@@ -2911,6 +3229,8 @@
     "carbs_per_100g": 18.0,
     "fat_per_100g": 2.2,
     "fiber_per_100g": 0.8,
+    "sugar_per_100g": 15.0,
+    "sodium_mg_per_100g": 25,
     "default_serving_g": 300,
     "serving_label": "1 bowl (300 ml)"
   },
@@ -2929,6 +3249,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 0.5,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 8.0,
+    "sodium_mg_per_100g": 60,
     "default_serving_g": 300,
     "serving_label": "1 glass (300 ml)"
   },
@@ -2946,6 +3268,8 @@
     "carbs_per_100g": 3.7,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 1.1,
+    "sugar_per_100g": 2.6,
+    "sodium_mg_per_100g": 105,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -2964,6 +3288,8 @@
     "carbs_per_100g": 9.0,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 8.5,
+    "sodium_mg_per_100g": 3,
     "default_serving_g": 200,
     "serving_label": "1 cup (200 ml)"
   },
@@ -2982,6 +3308,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.2,
+    "sugar_per_100g": 9.0,
+    "sodium_mg_per_100g": 5,
     "default_serving_g": 200,
     "serving_label": "1 glass (200 ml)"
   },
@@ -3001,6 +3329,8 @@
     "carbs_per_100g": 22.8,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 2.6,
+    "sugar_per_100g": 12.2,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 100,
     "serving_label": "1 medium, peeled (100 g)"
   },
@@ -3019,6 +3349,8 @@
     "carbs_per_100g": 10.8,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 1.7,
+    "sugar_per_100g": 7.8,
+    "sodium_mg_per_100g": 8,
     "default_serving_g": 150,
     "serving_label": "1 slice (150 g)"
   },
@@ -3037,6 +3369,8 @@
     "carbs_per_100g": 15.0,
     "fat_per_100g": 0.4,
     "fiber_per_100g": 1.6,
+    "sugar_per_100g": 13.7,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 200,
     "serving_label": "1 medium, flesh (200 g)"
   },
@@ -3054,6 +3388,8 @@
     "carbs_per_100g": 7.2,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 6.2,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 200,
     "serving_label": "1 slice (200 g)"
   },
@@ -3074,6 +3410,8 @@
     "carbs_per_100g": 11.8,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 2.4,
+    "sugar_per_100g": 9.4,
+    "sodium_mg_per_100g": 0,
     "default_serving_g": 130,
     "serving_label": "1 medium (130 g)"
   },
@@ -3092,6 +3430,8 @@
     "carbs_per_100g": 13.8,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 2.4,
+    "sugar_per_100g": 10.4,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 180,
     "serving_label": "1 medium (180 g)"
   },
@@ -3110,6 +3450,8 @@
     "carbs_per_100g": 20.9,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.4,
+    "sugar_per_100g": 14.0,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 80,
     "serving_label": "2 fruits, flesh (80 g)"
   },
@@ -3127,6 +3469,8 @@
     "carbs_per_100g": 20.9,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.9,
+    "sugar_per_100g": 14.0,
+    "sodium_mg_per_100g": 11,
     "default_serving_g": 100,
     "serving_label": "6 fruits, flesh (100 g)"
   },
@@ -3145,6 +3489,8 @@
     "carbs_per_100g": 27.0,
     "fat_per_100g": 5.3,
     "fiber_per_100g": 3.8,
+    "sugar_per_100g": 12.0,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 100,
     "serving_label": "4 pods, flesh (100 g)"
   },
@@ -3163,6 +3509,8 @@
     "carbs_per_100g": 13.1,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 1.4,
+    "sugar_per_100g": 9.9,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 150,
     "serving_label": "1 cup chunks (150 g)"
   },
@@ -3181,6 +3529,8 @@
     "carbs_per_100g": 13.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 8.0,
+    "sodium_mg_per_100g": 0,
     "default_serving_g": 200,
     "serving_label": "1/2 fruit (200 g)"
   },
@@ -3199,6 +3549,8 @@
     "carbs_per_100g": 8.5,
     "fat_per_100g": 14.7,
     "fiber_per_100g": 6.7,
+    "sugar_per_100g": 0.7,
+    "sodium_mg_per_100g": 7,
     "default_serving_g": 100,
     "serving_label": "1/2 fruit (100 g)"
   },
@@ -3219,6 +3571,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 7.0,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 150,
     "serving_label": "1 cup (150 g)"
   },
@@ -3237,6 +3591,8 @@
     "carbs_per_100g": 18.1,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.9,
+    "sugar_per_100g": 15.5,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 100,
     "serving_label": "1 bunch (100 g)"
   },
@@ -3256,6 +3612,8 @@
     "carbs_per_100g": 21.0,
     "fat_per_100g": 49.7,
     "fiber_per_100g": 8.0,
+    "sugar_per_100g": 4.2,
+    "sodium_mg_per_100g": 6,
     "default_serving_g": 30,
     "serving_label": "1 handful (30 g)"
   },
@@ -3275,6 +3633,8 @@
     "carbs_per_100g": 32.7,
     "fat_per_100g": 46.4,
     "fiber_per_100g": 3.0,
+    "sugar_per_100g": 5.9,
+    "sodium_mg_per_100g": 12,
     "default_serving_g": 30,
     "serving_label": "1 handful (30 g)"
   },
@@ -3293,6 +3653,8 @@
     "carbs_per_100g": 21.6,
     "fat_per_100g": 49.9,
     "fiber_per_100g": 12.5,
+    "sugar_per_100g": 4.4,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 28,
     "serving_label": "1 handful, 23 nuts (28 g)"
   },
@@ -3311,6 +3673,8 @@
     "carbs_per_100g": 13.7,
     "fat_per_100g": 65.2,
     "fiber_per_100g": 6.7,
+    "sugar_per_100g": 2.6,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 28,
     "serving_label": "1 handful (28 g)"
   },
@@ -3329,6 +3693,8 @@
     "carbs_per_100g": 42.1,
     "fat_per_100g": 30.7,
     "fiber_per_100g": 34.4,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 16,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -3347,6 +3713,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 50.0,
     "fiber_per_100g": 6.0,
+    "sugar_per_100g": 9.0,
+    "sodium_mg_per_100g": 430,
     "default_serving_g": 32,
     "serving_label": "2 tbsp (32 g)"
   },
@@ -3366,6 +3734,8 @@
     "carbs_per_100g": 20.1,
     "fat_per_100g": 0.4,
     "fiber_per_100g": 7.9,
+    "sugar_per_100g": 1.8,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 150,
     "serving_label": "3/4 cup (150 g)"
   },
@@ -3385,6 +3755,8 @@
     "carbs_per_100g": 27.4,
     "fat_per_100g": 2.6,
     "fiber_per_100g": 7.6,
+    "sugar_per_100g": 4.8,
+    "sodium_mg_per_100g": 7,
     "default_serving_g": 150,
     "serving_label": "3/4 cup (150 g)"
   },
@@ -3402,6 +3774,8 @@
     "carbs_per_100g": 14.3,
     "fat_per_100g": 9.6,
     "fiber_per_100g": 6.0,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 30,
     "serving_label": "2 tbsp (30 g)"
   },
@@ -3420,6 +3794,8 @@
     "carbs_per_100g": 25.6,
     "fat_per_100g": 1.0,
     "fiber_per_100g": 1.6,
+    "sugar_per_100g": 0.4,
+    "sodium_mg_per_100g": 4,
     "default_serving_g": 150,
     "serving_label": "1 cup (150 g)"
   },
@@ -3439,6 +3815,8 @@
     "carbs_per_100g": 12.0,
     "fat_per_100g": 1.5,
     "fiber_per_100g": 1.7,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 4,
     "default_serving_g": 240,
     "serving_label": "1 bowl (240 g)"
   },
@@ -3459,6 +3837,8 @@
     "carbs_per_100g": 67.7,
     "fat_per_100g": 6.5,
     "fiber_per_100g": 10.1,
+    "sugar_per_100g": 1.0,
+    "sodium_mg_per_100g": 6,
     "default_serving_g": 40,
     "serving_label": "1/2 cup (40 g)"
   },
@@ -3476,6 +3856,8 @@
     "carbs_per_100g": 21.3,
     "fat_per_100g": 1.9,
     "fiber_per_100g": 2.8,
+    "sugar_per_100g": 0.9,
+    "sodium_mg_per_100g": 7,
     "default_serving_g": 185,
     "serving_label": "1 cup (185 g)"
   },
@@ -3495,6 +3877,8 @@
     "carbs_per_100g": 43.0,
     "fat_per_100g": 3.5,
     "fiber_per_100g": 6.0,
+    "sugar_per_100g": 5.6,
+    "sodium_mg_per_100g": 450,
     "default_serving_g": 32,
     "serving_label": "1 slice (32 g)"
   },
@@ -3513,6 +3897,8 @@
     "carbs_per_100g": 45.8,
     "fat_per_100g": 21.0,
     "fiber_per_100g": 2.6,
+    "sugar_per_100g": 11.3,
+    "sodium_mg_per_100g": 470,
     "default_serving_g": 60,
     "serving_label": "1 medium (60 g)"
   },
@@ -3533,6 +3919,8 @@
     "carbs_per_100g": 30.9,
     "fat_per_100g": 0.9,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 0.6,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 140,
     "serving_label": "1 cup (140 g)"
   },
@@ -3551,6 +3939,8 @@
     "carbs_per_100g": 20.7,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 3.3,
+    "sugar_per_100g": 6.5,
+    "sodium_mg_per_100g": 36,
     "default_serving_g": 150,
     "serving_label": "1 medium (150 g)"
   },
@@ -3569,6 +3959,8 @@
     "carbs_per_100g": 21.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 2.2,
+    "sugar_per_100g": 1.2,
+    "sodium_mg_per_100g": 10,
     "default_serving_g": 170,
     "serving_label": "1 medium (170 g)"
   },
@@ -3587,6 +3979,8 @@
     "carbs_per_100g": 15.0,
     "fat_per_100g": 4.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 320,
     "default_serving_g": 150,
     "serving_label": "1 cup (150 g)"
   },
@@ -3606,6 +4000,8 @@
     "carbs_per_100g": 84.0,
     "fat_per_100g": 0.4,
     "fiber_per_100g": 3.3,
+    "sugar_per_100g": 9.0,
+    "sodium_mg_per_100g": 730,
     "default_serving_g": 30,
     "serving_label": "1 cup (30 g)"
   },
@@ -3623,6 +4019,8 @@
     "carbs_per_100g": 64.0,
     "fat_per_100g": 20.0,
     "fiber_per_100g": 7.0,
+    "sugar_per_100g": 22.0,
+    "sodium_mg_per_100g": 30,
     "default_serving_g": 50,
     "serving_label": "1/2 cup (50 g)"
   },
@@ -3641,6 +4039,8 @@
     "carbs_per_100g": 28.0,
     "fat_per_100g": 9.7,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 7.0,
+    "sodium_mg_per_100g": 440,
     "default_serving_g": 120,
     "serving_label": "3 small pancakes (120 g)"
   },
@@ -3660,6 +4060,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 3.6,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 74,
     "default_serving_g": 120,
     "serving_label": "1 fillet (120 g)"
   },
@@ -3678,6 +4080,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 10.9,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 95,
     "default_serving_g": 100,
     "serving_label": "1 thigh, edible (100 g)"
   },
@@ -3696,6 +4100,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 12.4,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 61,
     "default_serving_g": 120,
     "serving_label": "1 fillet (120 g)"
   },
@@ -3715,6 +4121,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 0.8,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 250,
     "default_serving_g": 100,
     "serving_label": "1 can, drained (100 g)"
   },
@@ -3734,6 +4142,8 @@
     "carbs_per_100g": 4.0,
     "fat_per_100g": 11.0,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 2.0,
+    "sodium_mg_per_100g": 410,
     "default_serving_g": 100,
     "serving_label": "1/2 can (100 g)"
   },
@@ -3753,6 +4163,8 @@
     "carbs_per_100g": 0.2,
     "fat_per_100g": 0.3,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 220,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -3771,6 +4183,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 2.7,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 56,
     "default_serving_g": 120,
     "serving_label": "1 fillet (120 g)"
   },
@@ -3791,6 +4205,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 11.5,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 60,
     "default_serving_g": 150,
     "serving_label": "1 steak (150 g)"
   },
@@ -3810,6 +4226,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 15.4,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 75,
     "default_serving_g": 100,
     "serving_label": "1 portion (100 g)"
   },
@@ -3828,6 +4246,8 @@
     "carbs_per_100g": 0.7,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.7,
+    "sodium_mg_per_100g": 166,
     "default_serving_g": 99,
     "serving_label": "3 large whites (99 g)"
   },
@@ -3848,6 +4268,8 @@
     "carbs_per_100g": 8.0,
     "fat_per_100g": 5.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 6.0,
+    "sodium_mg_per_100g": 250,
     "default_serving_g": 30,
     "serving_label": "1 scoop (30 g)"
   },
@@ -3865,6 +4287,8 @@
     "carbs_per_100g": 40.0,
     "fat_per_100g": 12.0,
     "fiber_per_100g": 8.0,
+    "sugar_per_100g": 15.0,
+    "sodium_mg_per_100g": 300,
     "default_serving_g": 60,
     "serving_label": "1 bar (60 g)"
   },
@@ -3885,6 +4309,8 @@
     "carbs_per_100g": 4.8,
     "fat_per_100g": 3.3,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 4.8,
+    "sodium_mg_per_100g": 43,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -3904,6 +4330,8 @@
     "carbs_per_100g": 5.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 42,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -3923,6 +4351,8 @@
     "carbs_per_100g": 3.6,
     "fat_per_100g": 0.4,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 3.2,
+    "sodium_mg_per_100g": 36,
     "default_serving_g": 170,
     "serving_label": "1 cup (170 g)"
   },
@@ -3942,6 +4372,8 @@
     "carbs_per_100g": 1.3,
     "fat_per_100g": 33.1,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 650,
     "default_serving_g": 20,
     "serving_label": "1 slice (20 g)"
   },
@@ -3959,6 +4391,8 @@
     "carbs_per_100g": 3.4,
     "fat_per_100g": 4.3,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 3.0,
+    "sodium_mg_per_100g": 360,
     "default_serving_g": 113,
     "serving_label": "1/2 cup (113 g)"
   },
@@ -3977,6 +4411,8 @@
     "carbs_per_100g": 0.1,
     "fat_per_100g": 81.1,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.1,
+    "sodium_mg_per_100g": 640,
     "default_serving_g": 10,
     "serving_label": "1 pat (10 g)"
   },
@@ -3995,6 +4431,8 @@
     "carbs_per_100g": 23.6,
     "fat_per_100g": 11.0,
     "fiber_per_100g": 0.7,
+    "sugar_per_100g": 21.0,
+    "sodium_mg_per_100g": 80,
     "default_serving_g": 70,
     "serving_label": "1 scoop (70 g)"
   },
@@ -4013,6 +4451,8 @@
     "carbs_per_100g": 3.6,
     "fat_per_100g": 0.4,
     "fiber_per_100g": 2.2,
+    "sugar_per_100g": 0.4,
+    "sodium_mg_per_100g": 79,
     "default_serving_g": 30,
     "serving_label": "1 cup (30 g)"
   },
@@ -4032,6 +4472,8 @@
     "carbs_per_100g": 3.3,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 1.8,
+    "sugar_per_100g": 1.5,
+    "sodium_mg_per_100g": 20,
     "default_serving_g": 100,
     "serving_label": "1 bowl (100 g)"
   },
@@ -4050,6 +4492,8 @@
     "carbs_per_100g": 0.0,
     "fat_per_100g": 100.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.0,
+    "sodium_mg_per_100g": 2,
     "default_serving_g": 14,
     "serving_label": "1 tbsp (14 g)"
   },
@@ -4067,6 +4511,8 @@
     "carbs_per_100g": 82.4,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.2,
+    "sugar_per_100g": 82.0,
+    "sodium_mg_per_100g": 4,
     "default_serving_g": 21,
     "serving_label": "1 tbsp (21 g)"
   },
@@ -4085,6 +4531,8 @@
     "carbs_per_100g": 0.6,
     "fat_per_100g": 75.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 0.6,
+    "sodium_mg_per_100g": 635,
     "default_serving_g": 14,
     "serving_label": "1 tbsp (14 g)"
   },
@@ -4103,6 +4551,8 @@
     "carbs_per_100g": 27.0,
     "fat_per_100g": 0.1,
     "fiber_per_100g": 0.3,
+    "sugar_per_100g": 22.0,
+    "sodium_mg_per_100g": 900,
     "default_serving_g": 15,
     "serving_label": "1 tbsp (15 g)"
   },
@@ -4122,6 +4572,8 @@
     "carbs_per_100g": 17.0,
     "fat_per_100g": 4.2,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 3.5,
+    "sodium_mg_per_100g": 380,
     "default_serving_g": 350,
     "serving_label": "1 plate (350 g)"
   },
@@ -4141,6 +4593,8 @@
     "carbs_per_100g": 33.0,
     "fat_per_100g": 10.0,
     "fiber_per_100g": 2.3,
+    "sugar_per_100g": 3.6,
+    "sodium_mg_per_100g": 600,
     "default_serving_g": 107,
     "serving_label": "1 slice (107 g)"
   },
@@ -4160,6 +4614,8 @@
     "carbs_per_100g": 29.0,
     "fat_per_100g": 9.5,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 470,
     "default_serving_g": 110,
     "serving_label": "1 burger (110 g)"
   },
@@ -4179,6 +4635,8 @@
     "carbs_per_100g": 41.0,
     "fat_per_100g": 15.0,
     "fiber_per_100g": 3.8,
+    "sugar_per_100g": 0.3,
+    "sodium_mg_per_100g": 210,
     "default_serving_g": 117,
     "serving_label": "1 medium (117 g)"
   },
@@ -4199,6 +4657,8 @@
     "carbs_per_100g": 10.0,
     "fat_per_100g": 18.5,
     "fiber_per_100g": 0.5,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 600,
     "default_serving_g": 120,
     "serving_label": "1 piece, edible part (120 g)"
   },
@@ -4217,6 +4677,8 @@
     "carbs_per_100g": 16.0,
     "fat_per_100g": 19.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 0.5,
+    "sodium_mg_per_100g": 570,
     "default_serving_g": 96,
     "serving_label": "6 pieces (96 g)"
   },
@@ -4235,6 +4697,8 @@
     "carbs_per_100g": 24.0,
     "fat_per_100g": 17.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 4.0,
+    "sodium_mg_per_100g": 720,
     "default_serving_g": 100,
     "serving_label": "1 hot dog (100 g)"
   },
@@ -4255,6 +4719,8 @@
     "carbs_per_100g": 20.0,
     "fat_per_100g": 10.0,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 2.5,
+    "sodium_mg_per_100g": 550,
     "default_serving_g": 250,
     "serving_label": "1 wrap (250 g)"
   },
@@ -4274,6 +4740,8 @@
     "carbs_per_100g": 26.0,
     "fat_per_100g": 3.0,
     "fiber_per_100g": 1.0,
+    "sugar_per_100g": 5.0,
+    "sodium_mg_per_100g": 430,
     "default_serving_g": 180,
     "serving_label": "8 pieces (180 g)"
   },
@@ -4293,6 +4761,8 @@
     "carbs_per_100g": 11.0,
     "fat_per_100g": 3.7,
     "fiber_per_100g": 0.6,
+    "sugar_per_100g": 0.8,
+    "sodium_mg_per_100g": 480,
     "default_serving_g": 500,
     "serving_label": "1 bowl (500 g)"
   },
@@ -4312,6 +4782,8 @@
     "carbs_per_100g": 49.0,
     "fat_per_100g": 23.0,
     "fiber_per_100g": 1.5,
+    "sugar_per_100g": 26.0,
+    "sodium_mg_per_100g": 320,
     "default_serving_g": 60,
     "serving_label": "1 donut (60 g)"
   },
@@ -4331,6 +4803,8 @@
     "carbs_per_100g": 59.4,
     "fat_per_100g": 29.7,
     "fiber_per_100g": 3.4,
+    "sugar_per_100g": 51.5,
+    "sodium_mg_per_100g": 79,
     "default_serving_g": 40,
     "serving_label": "1 bar (40 g)"
   },
@@ -4349,6 +4823,8 @@
     "carbs_per_100g": 45.9,
     "fat_per_100g": 42.6,
     "fiber_per_100g": 10.9,
+    "sugar_per_100g": 24.0,
+    "sodium_mg_per_100g": 20,
     "default_serving_g": 20,
     "serving_label": "2 squares (20 g)"
   },
@@ -4369,6 +4845,8 @@
     "carbs_per_100g": 10.6,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 10.6,
+    "sodium_mg_per_100g": 4,
     "default_serving_g": 330,
     "serving_label": "1 can (330 ml)"
   },
@@ -4387,6 +4865,8 @@
     "carbs_per_100g": 10.4,
     "fat_per_100g": 0.2,
     "fiber_per_100g": 0.2,
+    "sugar_per_100g": 8.4,
+    "sodium_mg_per_100g": 1,
     "default_serving_g": 250,
     "serving_label": "1 glass (250 ml)"
   },
@@ -4406,6 +4886,8 @@
     "carbs_per_100g": 4.4,
     "fat_per_100g": 2.8,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 4.4,
+    "sodium_mg_per_100g": 40,
     "default_serving_g": 350,
     "serving_label": "1 grande cup (350 ml)"
   },
@@ -4424,6 +4906,8 @@
     "carbs_per_100g": 3.4,
     "fat_per_100g": 2.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 3.4,
+    "sodium_mg_per_100g": 32,
     "default_serving_g": 250,
     "serving_label": "1 cup (250 ml)"
   },
@@ -4444,6 +4928,8 @@
     "carbs_per_100g": 15.5,
     "fat_per_100g": 2.2,
     "fiber_per_100g": 0.2,
+    "sugar_per_100g": 12.0,
+    "sodium_mg_per_100g": 30,
     "default_serving_g": 500,
     "serving_label": "1 cup (500 ml)"
   },
@@ -4463,6 +4949,8 @@
     "carbs_per_100g": 11.0,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 11.0,
+    "sodium_mg_per_100g": 85,
     "default_serving_g": 250,
     "serving_label": "1 can (250 ml)"
   },
@@ -4482,6 +4970,8 @@
     "carbs_per_100g": 6.4,
     "fat_per_100g": 0.0,
     "fiber_per_100g": 0.0,
+    "sugar_per_100g": 6.0,
+    "sodium_mg_per_100g": 40,
     "default_serving_g": 500,
     "serving_label": "1 bottle (500 ml)"
   }

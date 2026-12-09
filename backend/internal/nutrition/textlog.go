@@ -21,11 +21,20 @@ type Per100Estimate struct {
 	CarbsG   float64 `json:"carbs_g"`
 	FatG     float64 `json:"fat_g"`
 	FiberG   float64 `json:"fiber_g"`
+	SugarG   float64 `json:"sugar_g" jsonschema:"description=Total sugars in g per 100 g (part of carbs_g)"`
+	SodiumMg float64 `json:"sodium_mg" jsonschema:"description=Sodium in mg per 100 g\\, including salt\\, soy sauce\\, stock and sauces"`
 }
 
 func (e Per100Estimate) Macros() Macros {
-	return Macros{e.Kcal, e.ProteinG, e.CarbsG, e.FatG, e.FiberG}
+	return Macros{e.Kcal, e.ProteinG, e.CarbsG, e.FatG, e.FiberG, Opt(e.SugarG), Opt(e.SodiumMg)}
 }
+
+// Plausibility limits for model estimates.
+const (
+	MaxSodiumPer100Mg = 8000.0 // soy sauce is about 5500 mg per 100 g
+	MaxItemSodiumMg   = 5000.0
+	MaxItemSugarG     = 200.0
+)
 
 // ValidatePer100 checks that a per-100 g estimate is physically plausible.
 func ValidatePer100(e Per100Estimate) error {
@@ -38,6 +47,30 @@ func ValidatePer100(e Per100Estimate) error {
 	calc := 4*e.ProteinG + 4*e.CarbsG + 9*e.FatG
 	if math.Abs(calc-e.Kcal) > 0.3*math.Max(e.Kcal, calc)+25 {
 		return fmt.Errorf("kcal %.0f inconsistent with macros (%.0f)", e.Kcal, calc)
+	}
+	if e.SugarG < 0 || e.SugarG > 100 {
+		return fmt.Errorf("sugar_g must be 0-100 per 100 g")
+	}
+	if e.SugarG > e.CarbsG*1.05+2 {
+		return fmt.Errorf("sugar_g %.1f cannot exceed carbs_g %.1f (sugar is part of carbs)", e.SugarG, e.CarbsG)
+	}
+	if e.SodiumMg < 0 || e.SodiumMg > MaxSodiumPer100Mg {
+		return fmt.Errorf("sodium_mg must be 0-%.0f per 100 g", MaxSodiumPer100Mg)
+	}
+	return nil
+}
+
+// ValidateEstimate checks a per-100 g estimate and the per-item sugar and sodium it implies for grams
+// (sodium 0-5000 mg, sugar 0-200 g per item).
+func ValidateEstimate(e Per100Estimate, grams float64) error {
+	if err := ValidatePer100(e); err != nil {
+		return err
+	}
+	if v := e.SodiumMg * grams / 100; v > MaxItemSodiumMg {
+		return fmt.Errorf("sodium %.0f mg for %.0f g exceeds %.0f mg per item; check sodium_mg per 100 g", v, grams, MaxItemSodiumMg)
+	}
+	if v := e.SugarG * grams / 100; v > MaxItemSugarG {
+		return fmt.Errorf("sugar %.0f g for %.0f g exceeds %.0f g per item; check sugar_g per 100 g", v, grams, MaxItemSugarG)
 	}
 	return nil
 }
@@ -68,7 +101,7 @@ func validateParsed(p *parsedText) error {
 		if it.Grams <= 0 || it.Grams > 2000 {
 			return fmt.Errorf("item %d (%s): grams must be between 1 and 2000", i, it.Name)
 		}
-		if err := ValidatePer100(it.EstPer100g); err != nil {
+		if err := ValidateEstimate(it.EstPer100g, it.Grams); err != nil {
 			return fmt.Errorf("item %d (%s): %v", i, it.Name, err)
 		}
 	}
@@ -118,6 +151,7 @@ func (s *Service) resolveParsed(ctx context.Context, tx pgx.Tx, it parsedItem) (
 	}
 	// ai_original carries top-level nutrition keys (kcal, protein_g, ...) of what the pipeline proposed.
 	ai["kcal"], ai["protein_g"], ai["carbs_g"], ai["fat_g"], ai["fiber_g"] = ri.Nutrition.Kcal, ri.Nutrition.ProteinG, ri.Nutrition.CarbsG, ri.Nutrition.FatG, ri.Nutrition.FiberG
+	ai["sugar_g"], ai["sodium_mg"] = ri.Nutrition.SugarG, ri.Nutrition.SodiumMg
 	return ri, nil
 }
 

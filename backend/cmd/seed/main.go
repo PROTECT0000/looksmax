@@ -32,6 +32,8 @@ type food struct {
 	Carbs           float64  `json:"carbs_per_100g"`
 	Fat             float64  `json:"fat_per_100g"`
 	Fiber           float64  `json:"fiber_per_100g"`
+	Sugar           *float64 `json:"sugar_per_100g"`
+	SodiumMg        *float64 `json:"sodium_mg_per_100g"`
 	DefaultServingG float64  `json:"default_serving_g"`
 	ServingLabel    string   `json:"serving_label"`
 }
@@ -137,15 +139,16 @@ func run(ctx context.Context, dir string, skipEmbed bool) error {
 		// Embeddings are cleared only when the embedded text changes.
 		for _, f := range foods {
 			if _, err := tx.Exec(ctx, `INSERT INTO foods (slug, name, local_name, aliases, category, kcal_per_100g, protein_per_100g, carbs_per_100g,
-					fat_per_100g, fiber_per_100g, default_serving_g, serving_label, source)
-				VALUES ($1, $2, nullif($3, ''), $4, $5, $6, $7, $8, $9, $10, $11, $12, 'seed')
+					fat_per_100g, fiber_per_100g, sugar_per_100g, sodium_mg_per_100g, default_serving_g, serving_label, source)
+				VALUES ($1, $2, nullif($3, ''), $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, 'seed')
 				ON CONFLICT (slug) DO UPDATE SET name = EXCLUDED.name, local_name = EXCLUDED.local_name, aliases = EXCLUDED.aliases,
 					category = EXCLUDED.category, kcal_per_100g = EXCLUDED.kcal_per_100g, protein_per_100g = EXCLUDED.protein_per_100g,
 					carbs_per_100g = EXCLUDED.carbs_per_100g, fat_per_100g = EXCLUDED.fat_per_100g, fiber_per_100g = EXCLUDED.fiber_per_100g,
+					sugar_per_100g = EXCLUDED.sugar_per_100g, sodium_mg_per_100g = EXCLUDED.sodium_mg_per_100g,
 					default_serving_g = EXCLUDED.default_serving_g, serving_label = EXCLUDED.serving_label,
 					embedding = CASE WHEN (foods.name, foods.local_name, foods.aliases, foods.category) IS NOT DISTINCT FROM
 						(EXCLUDED.name, EXCLUDED.local_name, EXCLUDED.aliases, EXCLUDED.category) THEN foods.embedding END`,
-				f.Slug, f.Name, f.LocalName, nn(f.Aliases), f.Category, f.Kcal, f.Protein, f.Carbs, f.Fat, f.Fiber, f.DefaultServingG, f.ServingLabel); err != nil {
+				f.Slug, f.Name, f.LocalName, nn(f.Aliases), f.Category, f.Kcal, f.Protein, f.Carbs, f.Fat, f.Fiber, f.Sugar, f.SodiumMg, f.DefaultServingG, f.ServingLabel); err != nil {
 				return fmt.Errorf("food %s: %w", f.Slug, err)
 			}
 		}

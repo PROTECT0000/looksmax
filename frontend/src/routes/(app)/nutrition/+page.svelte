@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CalendarDays, Plus, ScanLine, Search, Trash2, Type, Utensils } from '@lucide/svelte';
+	import { CalendarDays, Info, Plus, ScanLine, Search, Trash2, Type, Utensils } from '@lucide/svelte';
 	import Header from '#lib/components/ui/Header.svelte';
 	import Card from '#lib/components/ui/Card.svelte';
 	import IconButton from '#lib/components/ui/IconButton.svelte';
@@ -16,6 +16,7 @@
 	import { movingAverage, rollingBand, type TrendPoint } from '#lib/components/charts/util.js';
 	import DateStrip from '#lib/components/nutrition/DateStrip.svelte';
 	import MacroLine from '#lib/components/nutrition/MacroLine.svelte';
+	import NutrientRows from '#lib/components/nutrition/NutrientRows.svelte';
 	import TextLogSheet from '#lib/components/nutrition/TextLogSheet.svelte';
 	import FoodSearchSheet from '#lib/components/nutrition/FoodSearchSheet.svelte';
 	import { MEALS, mealForNow, sumMacros } from '#lib/components/nutrition/util.js';
@@ -136,10 +137,21 @@
 				carbs={d.totals.carbs_g}
 				targets={{ protein: d.targets.protein_g, fat: d.targets.fat_g, carbs: d.targets.carbs_g }}
 			/>
-			<div class="mt-3 flex items-baseline justify-between border-t border-border pt-3 text-[13px]">
-				<span class="font-medium">{t('macro.fiber')}</span>
-				<span class="num text-muted"><span class="font-semibold text-text">{fmt(d.totals.fiber_g)}</span> / {fmt(d.targets.fiber_g)} g</span>
+			<NutrientRows class="mt-3" totals={d.totals} targets={d.targets} keys={['fiber']} />
+		</Card>
+		<Card class="transition-opacity {day.loading ? 'opacity-60' : ''}">
+			<div class="mb-3 flex items-center gap-1.5">
+				<h2 class="text-[15px] font-semibold">{t('nutrition.limits_title')}</h2>
+				<button
+					type="button"
+					class="-m-2 grid place-items-center p-2 text-muted active:text-text"
+					aria-label={t('nutrition.limit_tip')}
+					onclick={() => toast.show(t('nutrition.limit_tip'))}
+				>
+					<Info size={14} aria-hidden="true" />
+				</button>
 			</div>
+			<NutrientRows totals={d.totals} targets={d.targets} keys={['sugar', 'sodium']} />
 		</Card>
 	{/if}
 
@@ -211,7 +223,7 @@
 									{/each}
 								</ul>
 								{#if log.note}<p class="mt-2 text-xs text-muted">{log.note}</p>{/if}
-								<MacroLine class="mt-2" m={log.totals} />
+								<MacroLine class="mt-2" m={log.totals} limits />
 							</div>
 						{/each}
 					{/if}

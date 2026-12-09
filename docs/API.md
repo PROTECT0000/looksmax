@@ -77,12 +77,12 @@ InsightKey ∈ `tasks, calories, macros, weight_trend, workouts_week, habit_grid
 `GET /hair/styles?q=&texture=&face_shape=` → `[Hairstyle {id, slug, name, description, face_shapes, hair_textures, lengths, maintenance, tags}]`; `GET /hair/styles/{id}/similar`
 
 ## Nutrition [B]
-`GET /nutrition/targets` → `Targets {goal, bmr, tdee, calories, protein_g, carbs_g, fat_g, fiber_g}`; `POST /nutrition/targets/recompute {goal?}` → `Targets`
-`GET /nutrition/day?date=` → `{date, targets, totals: Macros, remaining: Macros, logs: [FoodLog]}`
-`Macros {kcal, protein_g, carbs_g, fat_g, fiber_g}`; `FoodLog {id, meal, logged_at, source, photo?: Photo, note, totals: Macros, items: [{id, name, grams, kcal, protein_g, carbs_g, fat_g, fiber_g, estimated, box?}]}`
+`GET /nutrition/targets` → `Targets {goal, bmr, tdee, calories, protein_g, carbs_g, fat_g, fiber_g, sugar_limit_g, sodium_limit_mg}` (`sugar_limit_g` = 50, `sodium_limit_mg` = 2000: fixed WHO daily upper limits, not goals; ideal free sugar < 25 g); `POST /nutrition/targets/recompute {goal?}` → `Targets`
+`GET /nutrition/day?date=` → `{date, targets, totals: Macros, remaining: Macros, logs: [FoodLog]}` (`targets` includes `sugar_limit_g`/`sodium_limit_mg`; `remaining.sugar_g`/`remaining.sodium_mg` = limit − consumed, negative when over)
+`Macros {kcal, protein_g, carbs_g, fat_g, fiber_g, sugar_g, sodium_mg}` (`sugar_g` in g, `sodium_mg` in mg; both `null` when unknown, e.g. items logged before they were tracked; sums skip unknown items and an empty sum is 0); `FoodLog {id, meal, logged_at, source, photo?: Photo, note, totals: Macros, items: [{id, name, grams, kcal, protein_g, carbs_g, fat_g, fiber_g, sugar_g, sodium_mg, estimated, box?}]}`
 `GET /nutrition/history?days=30` → `{days: [{date} & Macros], average_kcal, weight: [{date, weight_kg, trend_kg}]}`
 `POST /nutrition/logs/text {text, meal, date?}` → `FoodLog`; `POST /nutrition/logs {meal, date?, items: [{food_id?, name, grams}]}` → `FoodLog`; `DELETE /nutrition/logs/{id}`
-`GET /foods/search?q=` → `[Food {id, name, local_name, category, kcal_per_100g, protein_per_100g, carbs_per_100g, fat_per_100g, fiber_per_100g, default_serving_g, serving_label}]`
+`GET /foods/search?q=` → `[Food {id, name, local_name, category, kcal_per_100g, protein_per_100g, carbs_per_100g, fat_per_100g, fiber_per_100g, sugar_per_100g, sodium_mg_per_100g, default_serving_g, serving_label}]` (sugar/sodium `null` when unknown)
 `GET /nutrition/meal-plan` → `MealPlan {id, week_start, days: [{date, meals: [{meal, name, description, items: [{name, grams}], kcal, protein_g, carbs_g, fat_g}]}], tips: [string]}` (404 if none); `POST /nutrition/meal-plan` → `{job_id}`
 
 ### Food Lens [B]

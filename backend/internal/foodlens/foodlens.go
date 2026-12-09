@@ -67,7 +67,7 @@ type AIOriginal struct {
 	Grams     float64    `json:"grams"`
 	FoodID    *uuid.UUID `json:"food_id,omitempty"`
 	Box       []float64  `json:"box,omitempty"`
-	// Macros are inlined so ai_original has top-level kcal/protein_g/... keys (analytics views rely on "kcal").
+	// Macros are inlined so ai_original has top-level kcal/protein_g/.../sugar_g/sodium_mg keys (analytics views rely on "kcal").
 	nutrition.Macros
 }
 
@@ -181,7 +181,7 @@ func validateDetectBoxes(o *detectOut, mode string, w, h int, maxItems int, chec
 		if it.Confidence < 0 || it.Confidence > 1 {
 			return fmt.Errorf("item %d (%s): confidence must be 0..1", i, it.Name)
 		}
-		if err := nutrition.ValidatePer100(it.EstPer100g); err != nil {
+		if err := nutrition.ValidateEstimate(it.EstPer100g, it.Grams); err != nil {
 			return fmt.Errorf("item %d (%s): %v", i, it.Name, err)
 		}
 	}
