@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Landing mock of Food Lens using the real VisionOverlay on an illustrated plate. Placeholder data only.
+	// Landing mock of Food Lens using the real VisionOverlay on an AI-generated meal photo. Placeholder data only.
 	import { onMount } from 'svelte';
 	import { ScanLine } from '@lucide/svelte';
 	import VisionOverlay from '#lib/components/vision/VisionOverlay.svelte';
@@ -10,40 +10,23 @@
 	import { fmt, t } from '#lib/i18n/i18n.svelte.js';
 	import { prefersReducedMotion } from '#lib/util/haptics.js';
 	import type { Annotation } from '#lib/api/types.js';
-	import { plateArt } from './art.js';
+	import { itemKcal as kcal, itemMacro as macro, mealItems, mealPhoto, mealTotals } from './meal.js';
 
-	type Item = { id: string; name: string; box: number[]; grams: number; per100: [number, number, number, number]; estimated?: boolean };
-	// per100: kcal, protein, carbs, fat
-	const base: Item[] = [
-		{ id: 'rice', name: 'Nasi putih', box: [0.2425, 0.403, 0.4875, 0.657], grams: 150, per100: [130, 2.7, 28.6, 0.3] },
-		{ id: 'rendang', name: 'Rendang', box: [0.55, 0.25, 0.731, 0.437], grams: 90, per100: [195, 19, 4.5, 11] },
-		{ id: 'egg', name: 'Telur balado', box: [0.5875, 0.56, 0.7425, 0.747], grams: 60, per100: [175, 10.8, 5, 12.5] },
-		{ id: 'nangka', name: 'Gulai nangka', box: [0.31, 0.677, 0.54, 0.83], grams: 100, per100: [120, 2, 12, 7.5], estimated: true },
-		{ id: 'sambal', name: 'Sambal hijau', box: [0.35, 0.233, 0.4475, 0.353], grams: 20, per100: [175, 2, 10, 15] }
-	];
-	let items = $state(base.map((i) => ({ ...i })));
+	let items = $state(mealItems.map((i) => ({ ...i })));
 	let shown = $state(0);
 	let stage = $state<'detecting' | 'matching' | 'ready'>('detecting');
 	let selectedId = $state<string | null>(null);
-
-	const kcal = (i: Item) => (i.per100[0] * i.grams) / 100;
-	const macro = (i: Item, k: 1 | 2 | 3) => (i.per100[k] * i.grams) / 100;
 
 	const annotations = $derived<Annotation[]>(
 		items.slice(0, shown).map((i) => ({
 			id: i.id,
 			kind: 'box',
-			label: i.name,
+			label: t(i.name),
 			category: i.estimated ? 'estimated' : 'food',
 			coords: i.box
 		}))
 	);
-	const totals = $derived({
-		kcal: items.reduce((a, i) => a + kcal(i), 0),
-		p: items.reduce((a, i) => a + macro(i, 1), 0),
-		c: items.reduce((a, i) => a + macro(i, 2), 0),
-		f: items.reduce((a, i) => a + macro(i, 3), 0)
-	});
+	const totals = $derived(mealTotals(items));
 	const target = 2350;
 	const consumedBefore = 720;
 
@@ -59,22 +42,22 @@
 		timers.push(setTimeout(() => (stage = 'ready'), 1500 + items.length * 240));
 		// Open one popover to show the detail view, but only where it doesn't cover the summary.
 		if (matchMedia('(min-width: 1024px)').matches)
-			timers.push(setTimeout(() => selectedId === null && (selectedId = 'rendang'), 2400 + items.length * 240));
+			timers.push(setTimeout(() => selectedId === null && (selectedId = 'nasi'), 2400 + items.length * 240));
 		return () => timers.forEach(clearTimeout);
 	});
 </script>
 
 <div class="relative">
 	<VisionOverlay
-		src={plateArt.src}
-		width={plateArt.width}
-		height={plateArt.height}
+		src={mealPhoto.src}
+		width={mealPhoto.width}
+		height={mealPhoto.height}
 		alt={t('landing.lens_photo_alt')}
 		{annotations}
 		bind:selectedId
 		labelFor={(a) => {
 			const it = items.find((i) => i.id === a.id);
-			return it ? `${it.name} · ${fmt(kcal(it))}` : a.label;
+			return it ? `${t(it.name)} · ${fmt(kcal(it))}` : a.label;
 		}}
 		rounded="rounded-[24px]"
 	>
@@ -83,7 +66,7 @@
 			{#if it}
 				<div class="flex items-start justify-between gap-2">
 					<div>
-						<p class="text-[15px] font-semibold">{it.name}</p>
+						<p class="text-[15px] font-semibold">{t(it.name)}</p>
 						<p class="num mt-0.5 text-xs text-muted">{fmt(it.grams)} g</p>
 					</div>
 					{#if it.estimated}<Badge tone="warning">{t('common.estimated')}</Badge>{/if}
@@ -96,15 +79,15 @@
 					<span><span class="font-semibold text-text">{fmt(macro(it, 2))}</span> g {t('macro.carbs')}</span>
 					<span><span class="font-semibold text-text">{fmt(macro(it, 3))}</span> g {t('macro.fat')}</span>
 				</div>
-				<Slider label="{it.name} g" min={10} max={400} step={5} bind:value={it.grams} />
-				{#if it.id === 'rendang'}<p class="text-xs text-muted">{t('landing.lens_hidden')}</p>{/if}
+				<Slider label="{t(it.name)} g" min={10} max={400} step={5} bind:value={it.grams} />
+				{#if it.id === 'nasi'}<p class="text-xs text-muted">{t('landing.lens_hidden')}</p>{/if}
 			{/if}
 		{/snippet}
 	</VisionOverlay>
 
 	<div class="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1.5 text-xs font-medium text-white backdrop-blur" aria-live="polite">
 		{#if stage === 'ready'}
-			<ScanLine size={14} />{t('landing.lens_ready')}
+			<ScanLine size={14} />{t('landing.lens_ready', { n: items.length })}
 		{:else}
 			<span class="size-3 animate-spin rounded-full border-2 border-white border-t-transparent"></span>
 			{t(stage === 'detecting' ? 'landing.lens_detecting' : 'landing.lens_matching')}

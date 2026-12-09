@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Landing page: the only full-width, responsive page. Mocks use illustrated, placeholder data.
+	// Landing page: the only full-width, responsive page. Mocks use AI-generated photos and placeholder data.
 	import { Check, CircleCheck, Flame, ShieldCheck, Sigma, Lock, Wrench } from '@lucide/svelte';
 	import Logo from '#lib/components/brand/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -8,23 +8,14 @@
 	import Ring from '#lib/components/charts/Ring.svelte';
 	import FoodLensDemo from '#lib/components/landing/FoodLensDemo.svelte';
 	import FaceDemo from '#lib/components/landing/FaceDemo.svelte';
-	import { movingAverage, rollingBand, type TrendPoint } from '#lib/components/charts/util.js';
+	import HeroPhones from '#lib/components/landing/HeroPhones.svelte';
+	import LandingFooter from '#lib/components/landing/LandingFooter.svelte';
+	import { weightSeries } from '#lib/components/landing/series.js';
 	import { fmt, t } from '#lib/i18n/i18n.svelte.js';
-	import { addDays, isoDate } from '#lib/util/date.js';
-
+	import { prefersReducedMotion } from '#lib/util/haptics.js';
 
 	// Placeholder weight series: 90 days, slow cut from ~78.6 kg with daily water noise.
-	const weight: TrendPoint[] = (() => {
-		let seed = 11;
-		const r = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-		const start = addDays(isoDate(), -89);
-		const raw = Array.from({ length: 90 }, (_, i) => 78.6 - i * 0.037 + (r() - 0.5) * 1.1 + Math.sin(i / 6) * 0.25);
-		const trend = movingAverage(raw, 10);
-		return rollingBand(
-			raw.map((v, i) => ({ date: addDays(start, i), value: Math.round(v * 10) / 10, trend: trend[i] })),
-			7
-		);
-	})();
+	const weight = weightSeries();
 	let range = $state<'1m' | '3m'>('3m');
 	const change30 = (weight[89].trend ?? 0) - (weight[59].trend ?? 0);
 
@@ -41,6 +32,22 @@
 		{ kg: 24, reps: 9, rpe: 8 },
 		{ kg: 26, reps: 8, rpe: 8.5, pr: true }
 	];
+
+	const nav = [
+		{ href: '#features', key: 'landing.nav_features' },
+		{ href: '#food-lens', key: 'landing.nav_lens' },
+		{ href: '#coach', key: 'landing.nav_coach' }
+	];
+
+	// Smooth in-page anchor scrolling on this page only, unless the user prefers reduced motion.
+	$effect(() => {
+		if (prefersReducedMotion()) return;
+		const html = document.documentElement;
+		html.style.scrollBehavior = 'smooth';
+		return () => {
+			html.style.scrollBehavior = '';
+		};
+	});
 </script>
 
 <svelte:head>
@@ -49,12 +56,17 @@
 </svelte:head>
 
 <div class="min-h-dvh bg-bg text-text [font-feature-settings:'cv11']">
-	<header class="sticky top-0 z-30 border-b border-border/60 bg-bg/80 backdrop-blur-xl">
+	<header data-theme="dark" class="sticky top-0 z-30 border-b border-white/10 bg-black/85 text-white backdrop-blur-xl">
 		<div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 md:px-8">
 			<a href="/" aria-label="Looksmax"><Logo /></a>
-			<div class="flex items-center gap-2">
+			<nav class="hidden items-center gap-8 md:flex" aria-label={t('landing.nav_label')}>
+				{#each nav as n (n.href)}
+					<a href={n.href} class="text-[14px] font-medium text-white/65 transition-colors hover:text-white">{t(n.key)}</a>
+				{/each}
+			</nav>
+			<div class="flex items-center gap-1 sm:gap-2">
 				<LanguagePicker />
-				<a href="/login" class="hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold text-muted hover:text-text sm:inline-flex">
+				<a href="/login" class="hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold text-white/65 hover:text-white sm:inline-flex">
 					{t('landing.nav_login')}
 				</a>
 				<Button href="/register" size="sm">{t('landing.cta')}</Button>
@@ -63,18 +75,32 @@
 	</header>
 
 	<main>
-		<!-- Hero: the headline on the left, a working Food Lens demo on the right. -->
-		<section class="mx-auto grid max-w-[1200px] items-center gap-12 px-5 pt-12 pb-20 md:px-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16 lg:pt-20 lg:pb-28">
-			<div class="max-w-[620px]">
-				<h1 class="text-[44px] leading-[0.98] font-semibold tracking-[-0.045em] text-balance sm:text-[60px] lg:text-[72px]">
-					{t('landing.hero_title')}
+		<!-- Hero: a bold all-caps headline, one CTA and three phones showing real app screens. -->
+		<section data-theme="dark" class="relative overflow-hidden bg-black text-white">
+			<div class="mx-auto flex max-w-[1200px] flex-col items-center px-5 pt-16 text-center md:px-8 md:pt-24">
+				<h1 class="text-[clamp(44px,9.5vw,132px)] leading-[0.88] font-black tracking-[-0.045em] text-balance uppercase">
+					{t('landing.hero_headline')}
 				</h1>
-				<p class="mt-6 max-w-[54ch] text-[17px] leading-relaxed text-muted sm:text-lg">{t('landing.hero_sub')}</p>
-				<div class="mt-8 flex flex-wrap items-center gap-3">
-					<Button href="/register" size="lg">{t('landing.cta')}</Button>
-					<Button href="/login" size="lg" variant="secondary">{t('landing.nav_login')}</Button>
-				</div>
-				<p class="mt-4 text-sm text-subtle">{t('landing.hero_note')}</p>
+				<p class="mt-6 text-[13px] font-light tracking-[0.38em] text-white/70 uppercase sm:text-[15px]">{t('landing.hero_kicker')}</p>
+				<a
+					href="/register"
+					class="mt-9 inline-flex min-h-13 items-center justify-center rounded-full bg-white px-8 text-[16px] font-semibold text-black transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
+				>
+					{t('landing.cta_free')}
+				</a>
+				<p class="mt-4 text-[13px] text-white/45">{t('landing.hero_note')}</p>
+			</div>
+			<div class="mt-14 pb-12 md:mt-20 md:pb-16">
+				<HeroPhones />
+			</div>
+		</section>
+
+		<!-- Food Lens: the working demo on the meal photo. -->
+		<section id="food-lens" class="mx-auto grid max-w-[1200px] scroll-mt-20 items-center gap-12 px-5 py-20 md:px-8 lg:grid-cols-[1fr_minmax(0,520px)] lg:gap-16 lg:py-28" aria-labelledby="lens-title">
+			<div class="max-w-[560px]">
+				<p class="text-[13px] font-semibold tracking-[0.3em] text-muted uppercase">{t('landing.lens_eyebrow')}</p>
+				<h2 id="lens-title" class="mt-4 text-[36px] leading-[1.02] font-semibold tracking-[-0.035em] text-balance sm:text-[52px]">{t('landing.lens_title')}</h2>
+				<p class="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-muted">{t('landing.lens_body')}</p>
 			</div>
 			<figure class="w-full">
 				<FoodLensDemo />
@@ -82,14 +108,14 @@
 			</figure>
 		</section>
 
-		<section class="mx-auto max-w-[1200px] px-5 pb-24 md:px-8" aria-labelledby="features-title">
+		<section id="features" class="mx-auto max-w-[1200px] scroll-mt-20 px-5 pb-24 md:px-8" aria-labelledby="features-title">
 			<h2 id="features-title" class="mb-8 max-w-[18ch] text-[32px] leading-[1.05] font-semibold tracking-[-0.03em] sm:text-[44px]">
 				{t('landing.features_title')}
 			</h2>
 
 			<div class="grid gap-4 md:grid-cols-12">
 				<!-- Face report -->
-				<article class="overflow-hidden rounded-[28px] bg-surface p-6 md:col-span-7 md:p-8">
+				<article id="face" class="scroll-mt-20 overflow-hidden rounded-[28px] bg-surface p-6 md:col-span-7 md:p-8">
 					<div class="grid gap-6 sm:grid-cols-[minmax(0,260px)_1fr] sm:items-center">
 						<div class="mx-auto w-full max-w-[260px]"><FaceDemo /></div>
 						<div>
@@ -99,16 +125,16 @@
 								<div>
 									<p class="text-[13px] font-medium text-muted">{t('landing.score_overall')}</p>
 									<p class="num mt-1 text-[44px] leading-none font-semibold tracking-tight">
-										6.8<span class="ml-1 text-[13px] font-medium tracking-normal text-muted">/10</span>
+										8.1<span class="ml-1 text-[13px] font-medium tracking-normal text-muted">/10</span>
 									</p>
 								</div>
 								<div>
 									<p class="text-[13px] font-medium text-muted">{t('landing.score_potential')}</p>
-									<p class="num mt-1 text-[28px] leading-none font-semibold tracking-tight text-muted">8.1</p>
+									<p class="num mt-1 text-[28px] leading-none font-semibold tracking-tight text-muted">8.6</p>
 								</div>
 							</div>
 							<dl class="mt-5 flex flex-col gap-2.5">
-								{#each [['landing.score_skin', 7.2], ['landing.score_jawline', 6.4], ['landing.score_symmetry', 8.0]] as [k, v] (k)}
+								{#each [['landing.score_skin', 8.4], ['landing.score_jawline', 8.9], ['landing.score_symmetry', 8.6]] as [k, v] (k)}
 									<div class="grid grid-cols-[88px_1fr_32px] items-center gap-3 text-[13px]">
 										<dt class="text-muted">{t(k as string)}</dt>
 										<dd class="h-1.5 overflow-hidden rounded-full bg-surface-3">
@@ -123,7 +149,7 @@
 				</article>
 
 				<!-- Coach -->
-				<article class="flex flex-col rounded-[28px] bg-surface p-6 md:col-span-5 md:p-8">
+				<article id="coach" class="scroll-mt-20 flex flex-col rounded-[28px] bg-surface p-6 md:col-span-5 md:p-8">
 					<h3 class="text-2xl leading-tight font-semibold tracking-[-0.02em]">{t('landing.coach_title')}</h3>
 					<p class="mt-2 text-[15px] leading-relaxed text-muted">{t('landing.coach_body')}</p>
 					<div class="mt-6 flex flex-1 flex-col justify-end gap-3 text-[14px] leading-relaxed">
@@ -163,7 +189,7 @@
 				</article>
 
 				<!-- Workout logger -->
-				<article class="rounded-[28px] bg-surface p-6 md:col-span-4">
+				<article id="workout" class="scroll-mt-20 rounded-[28px] bg-surface p-6 md:col-span-4">
 					<h3 class="text-xl leading-tight font-semibold tracking-[-0.02em]">{t('landing.workout_title')}</h3>
 					<p class="mt-2 text-sm leading-relaxed text-muted">{t('landing.workout_body')}</p>
 					<div class="mt-5 rounded-[20px] bg-surface-2 p-4">
@@ -196,7 +222,7 @@
 				</article>
 
 				<!-- Daily plan -->
-				<article class="rounded-[28px] bg-surface p-6 md:col-span-4">
+				<article id="plan" class="scroll-mt-20 rounded-[28px] bg-surface p-6 md:col-span-4">
 					<h3 class="text-xl leading-tight font-semibold tracking-[-0.02em]">{t('landing.plan_title')}</h3>
 					<p class="mt-2 text-sm leading-relaxed text-muted">{t('landing.plan_body')}</p>
 					<div class="mt-5 flex items-center gap-2 text-[13px] font-medium">
@@ -229,7 +255,7 @@
 			</div>
 		</section>
 
-		<section class="border-y border-border/70 bg-surface/40" aria-labelledby="safety-title">
+		<section id="safety" class="scroll-mt-16 border-y border-border/70 bg-surface/40" aria-labelledby="safety-title">
 			<div class="mx-auto grid max-w-[1200px] gap-10 px-5 py-16 md:grid-cols-[260px_1fr] md:px-8">
 				<h2 id="safety-title" class="text-[28px] leading-tight font-semibold tracking-[-0.03em]">{t('landing.safety_title')}</h2>
 				<div class="grid gap-8 sm:grid-cols-3">
@@ -245,7 +271,7 @@
 			</div>
 		</section>
 
-		<section class="mx-auto max-w-[1200px] px-5 py-24 md:px-8">
+		<section id="start" class="mx-auto max-w-[1200px] scroll-mt-16 px-5 py-24 md:px-8">
 			<div class="max-w-[640px]">
 				<h2 class="text-[36px] leading-[1.02] font-semibold tracking-[-0.035em] sm:text-[52px]">{t('landing.final_title')}</h2>
 				<p class="mt-4 text-[17px] leading-relaxed text-muted">{t('landing.final_body')}</p>
@@ -254,10 +280,5 @@
 		</section>
 	</main>
 
-	<footer class="border-t border-border/70">
-		<div class="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between md:px-8">
-			<Logo size={22} />
-			<p>{t('landing.footer')}</p>
-		</div>
-	</footer>
+	<LandingFooter />
 </div>
