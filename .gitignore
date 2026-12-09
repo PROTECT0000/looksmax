@@ -7,3 +7,4 @@ backend/internal/web/dist/*
 /bin/
 *.log
 .DS_Store
+deploy/prod/.env

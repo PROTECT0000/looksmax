@@ -1,0 +1,28 @@
+# HTTPS via Let's Encrypt for the app domain and the media (S3) subdomain.
+{$APP_DOMAIN} {
+	encode zstd gzip
+	# Grafana (served from /grafana, its own login).
+	handle /grafana* {
+		reverse_proxy grafana:3000
+	}
+	handle {
+		reverse_proxy api:8080 {
+			flush_interval -1
+		}
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+}
+
+# Presigned media URLs are signed for this host; the Host header is passed through unchanged.
+s3.{$APP_DOMAIN} {
+	@get method GET HEAD
+	handle @get {
+		reverse_proxy rustfs:9000
+	}
+	respond 405
+}

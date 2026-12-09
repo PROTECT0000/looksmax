@@ -73,6 +73,7 @@ func serve(ctx context.Context, cfg config.Config) error {
 	store, err := storage.NewS3(ctx, storage.S3Config{
 		Endpoint: cfg.S3Endpoint, AccessKey: cfg.S3AccessKey, SecretKey: cfg.S3SecretKey,
 		Bucket: cfg.S3Bucket, Region: cfg.S3Region, UseSSL: cfg.S3UseSSL,
+		PublicEndpoint: cfg.S3PublicEndpoint, PublicUseSSL: cfg.S3PublicUseSSL,
 	})
 	if err != nil {
 		return err

@@ -27,7 +27,11 @@ type Config struct {
 	S3SecretKey string
 	S3Bucket    string
 	S3UseSSL    bool
-	S3Region    string
+	// S3PublicEndpoint (host[:port]) signs browser-facing presigned URLs when the API reaches storage on a
+	// private address (e.g. rustfs:9000 in Docker) but browsers load media through a public host.
+	S3PublicEndpoint string
+	S3PublicUseSSL   bool
+	S3Region         string
 
 	LLM       LLMConfig
 	Embedding EmbeddingConfig
@@ -96,6 +100,8 @@ func Load() (Config, error) {
 		S3SecretKey:      env("S3_SECRET_KEY", "looksmax-secret"),
 		S3Bucket:         env("S3_BUCKET", "looksmax"),
 		S3UseSSL:         envBool("S3_USE_SSL", false),
+		S3PublicEndpoint: env("S3_PUBLIC_ENDPOINT", ""),
+		S3PublicUseSSL:   envBool("S3_PUBLIC_USE_SSL", true),
 		S3Region:         env("S3_REGION", "us-east-1"),
 		LLM: LLMConfig{
 			Provider:           env("LLM_PROVIDER", "anthropic"),

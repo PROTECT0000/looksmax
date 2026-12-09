@@ -22,13 +22,18 @@ type Store interface {
 }
 
 type S3 struct {
-	client *minio.Client
-	bucket string
+	client  *minio.Client
+	presign *minio.Client // signs browser-facing URLs; same as client unless a public endpoint is set
+	bucket  string
 }
 
 type S3Config struct {
 	Endpoint, AccessKey, SecretKey, Bucket, Region string
 	UseSSL                                         bool
+	// PublicEndpoint is the host browsers use to reach the bucket (behind a reverse proxy that keeps the Host
+	// header). Presigning is offline (the region is fixed), so this client never needs to reach that host.
+	PublicEndpoint string
+	PublicUseSSL   bool
 }
 
 // NewS3 connects and creates the (private) bucket if it does not exist.
@@ -51,7 +56,18 @@ func NewS3(ctx context.Context, cfg S3Config) (*S3, error) {
 			return nil, fmt.Errorf("s3 make bucket: %w", err)
 		}
 	}
-	return &S3{client: c, bucket: cfg.Bucket}, nil
+	presign := c
+	if cfg.PublicEndpoint != "" {
+		if presign, err = minio.New(cfg.PublicEndpoint, &minio.Options{
+			Creds:        credentials.NewStaticV4(cfg.AccessKey, cfg.SecretKey, ""),
+			Secure:       cfg.PublicUseSSL,
+			Region:       cfg.Region,
+			BucketLookup: minio.BucketLookupPath,
+		}); err != nil {
+			return nil, fmt.Errorf("s3 public client: %w", err)
+		}
+	}
+	return &S3{client: c, presign: presign, bucket: cfg.Bucket}, nil
 }
 
 func (s *S3) Put(ctx context.Context, key string, r io.Reader, size int64, contentType string) error {
@@ -78,7 +94,7 @@ func (s *S3) DeletePrefix(ctx context.Context, prefix string) error {
 }
 
 func (s *S3) PresignGet(ctx context.Context, key string, ttl time.Duration) (string, error) {
-	u, err := s.client.PresignedGetObject(ctx, s.bucket, key, ttl, url.Values{})
+	u, err := s.presign.PresignedGetObject(ctx, s.bucket, key, ttl, url.Values{})
 	if err != nil {
 		return "", err
 	}
