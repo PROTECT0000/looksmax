@@ -122,7 +122,7 @@ func TestRunPlainAnswerAndTrace(t *testing.T) {
 		t.Fatalf("new messages %+v", res.NewMessages)
 	}
 	run, ok := st.Run(res.RunID)
-	if !ok || run.Status != StatusSucceeded || run.PromptVersion != "coach@v3" || run.Steps != 1 || run.CostUSD <= 0 || run.Model == "" {
+	if !ok || run.Status != StatusSucceeded || run.PromptVersion != "coach@v4" || run.Steps != 1 || run.CostUSD <= 0 || run.Model == "" {
 		t.Fatalf("run record %+v", run)
 	}
 	if steps := st.Steps(); len(steps) != 1 || steps[0].Kind != "llm" {
@@ -758,7 +758,7 @@ func TestSealServerToolUses(t *testing.T) {
 
 func TestCoachPromptWebSearchSection(t *testing.T) {
 	plain, version, err := prompts.Render("coach", map[string]any{"Locale": "en"}) // key absent must not fail
-	if err != nil || strings.Contains(plain, "Web search:") || version != "coach@v3" {
+	if err != nil || strings.Contains(plain, "Web search:") || version != "coach@v4" {
 		t.Fatalf("plain render: %v %s", err, version)
 	}
 	with, _, err := prompts.Render("coach", map[string]any{"Locale": "id", "WebSearch": true})

@@ -1,6 +1,7 @@
 package workout
 
 import (
+	"errors"
 	"context"
 	"encoding/json"
 	"fmt"
@@ -199,6 +200,24 @@ func (s *Service) Tools() []agent.Tool {
 					return err
 				})
 				return agent.ToolResult{Content: map[string]any{"alternatives": out}}, err
+			}),
+		agent.NewTool(agent.Spec{Name: "get_workout_program", Label: "Checking your workout program", Kind: agent.KindRead,
+			Description: "Get the user's active workout program: each training day with its exercises, sets, rep range, RPE and rest. Use it before suggesting what to train today or changing the program."},
+			func(ctx context.Context, env agent.ToolEnv, _ struct{}) (agent.ToolResult, error) {
+				var out map[string]any
+				err := env.Tx(ctx, func(tx pgx.Tx) error {
+					p, err := ActiveProgramTx(ctx, tx)
+					if errors.Is(err, pgx.ErrNoRows) {
+						out = map[string]any{"found": false}
+						return nil
+					}
+					if err != nil {
+						return err
+					}
+					out = map[string]any{"found": true, "program": p}
+					return nil
+				})
+				return agent.ToolResult{Content: out}, err
 			}),
 		agent.NewTool(agent.Spec{Name: "get_workout_history", Label: "Checking your training history", Kind: agent.KindRead,
 			Description: "Get finished workout sessions (volume, sets) and weekly volume, plus personal records."},

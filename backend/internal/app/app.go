@@ -149,7 +149,7 @@ var CoachTools = []string{
 	"get_profile", "get_active_plan", "get_today_tasks", "get_latest_analysis", "get_recent_logs", "search_my_history",
 	"recall_memories", "save_memory", "forget_memory",
 	"search_foods", "search_hairstyles", "search_products", "find_product_dupes", "search_exercises", "find_exercise_alternatives",
-	"get_workout_history", "suggest_next_loads", "log_workout_set", "propose_workout_change",
+	"get_workout_program", "get_workout_history", "suggest_next_loads", "log_workout_set", "propose_workout_change",
 	"compute_nutrition_targets", "check_ingredient_conflicts", "analyze_food_photo", "log_food",
 	"propose_plan_change", "propose_routine_change",
 }

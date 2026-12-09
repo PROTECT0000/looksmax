@@ -18,7 +18,7 @@ func TestRegisterToolsAndProfiles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(tools) != 25 {
+	if len(tools) != len(CoachTools) {
 		t.Fatalf("coach tools = %d", len(tools))
 	}
 	for _, tool := range tools {

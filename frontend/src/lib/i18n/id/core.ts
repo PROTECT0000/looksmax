@@ -169,6 +169,7 @@ export const core: Record<keyof typeof en, string> = {
 	'tool.find_product_dupes': 'Mencari dupe yang lebih murah…',
 	'tool.search_exercises': 'Mencari gerakan latihan…',
 	'tool.find_exercise_alternatives': 'Mencari alternatif…',
+	'tool.get_workout_program': 'Mengecek program latihanmu…',
 	'tool.get_workout_history': 'Mengecek riwayat latihanmu…',
 	'tool.suggest_next_loads': 'Menghitung beban berikutnya…',
 	'tool.log_workout_set': 'Mencatat set kamu…',

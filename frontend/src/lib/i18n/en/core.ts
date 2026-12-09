@@ -168,6 +168,7 @@ export const core = {
 	'tool.find_product_dupes': 'Finding cheaper dupes…',
 	'tool.search_exercises': 'Searching exercises…',
 	'tool.find_exercise_alternatives': 'Finding alternatives…',
+	'tool.get_workout_program': 'Checking your program…',
 	'tool.get_workout_history': 'Checking your workouts…',
 	'tool.suggest_next_loads': 'Calculating next loads…',
 	'tool.log_workout_set': 'Logging your set…',
