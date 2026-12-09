@@ -32,7 +32,6 @@
 	const categories = $derived([...new Set(allAnn.map((x) => x.category ?? 'other'))]);
 	let hidden = $state<string[]>([]);
 	const shown = $derived(allAnn.filter((x) => !hidden.includes(x.category ?? 'other')));
-	const markers = $derived(shown.filter((x) => x.category !== 'thirds' && x.category !== 'fifths'));
 	let selectedId = $state<string | null>(null);
 
 	function toggle(c: string) {
@@ -49,7 +48,6 @@
 	const thirds = $derived(a?.result.thirds);
 	const thirdsTotal = $derived(thirds ? thirds.upper + thirds.middle + thirds.lower || 1 : 1);
 	const priorityTone = { 1: 'energy', 2: 'warning', 3: 'neutral' } as const;
-	const annTitle = (x: Annotation) => String(((x.payload ?? {}) as Record<string, unknown>).title ?? x.label);
 </script>
 
 {#snippet improvementList(items: Improvement[])}
@@ -125,24 +123,6 @@
 						</button>
 					{/each}
 				</div>
-			{/if}
-			{#if markers.length}
-				<ul class="divide-y divide-border overflow-hidden rounded-[20px] bg-surface" aria-label={t('vision.list')}>
-					{#each markers as m (m.id)}
-						<li>
-							<button
-								type="button"
-								class="flex min-h-12 w-full items-center gap-3 px-4 py-2.5 text-left text-[14px] {selectedId === m.id ? 'bg-surface-2' : ''}"
-								aria-pressed={selectedId === m.id}
-								onclick={() => (selectedId = selectedId === m.id ? null : m.id)}
-							>
-								<span class="size-2 shrink-0 rounded-full" style:background={overlayColor(m.category)}></span>
-								<span class="flex-1">{annTitle(m)}</span>
-								<span class="text-xs text-muted">{tOr(`me.layer.${m.category}`, m.category ?? '')}</span>
-							</button>
-						</li>
-					{/each}
-				</ul>
 			{/if}
 		</section>
 
