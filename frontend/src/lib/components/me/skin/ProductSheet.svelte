@@ -80,7 +80,7 @@
 		try {
 			const steps: RoutineStep[] = [
 				...routine[slot],
-				{ order: routine[slot].length + 1, category: p.category, name, product_id: p.id, instructions, frequency }
+				{ order: routine[slot].length + 1, category: p.category, name, product_id: p.id, instructions, frequency, rx_accepted: p.rx || undefined }
 			];
 			await api.put(`/skincare/routine/${slot}`, { steps });
 			routine = { ...routine, [slot]: steps };

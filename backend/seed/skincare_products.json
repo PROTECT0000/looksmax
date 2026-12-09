@@ -1098,7 +1098,8 @@
   "actives": [
    "adapalene"
   ],
-  "description": "A retinoid gel for acne and clogged pores applied thinly to the whole face at night. Expect an adjustment period of dryness; always wear sunscreen."
+  "description": "Gentler retinoid for comedonal and inflammatory acne; more stable and less irritating than tretinoin. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy.",
+  "rx": true
  },
  {
   "slug": "azelaic-acid-10-cream",
@@ -1425,28 +1426,6 @@
    "tretinoin"
   ],
   "description": "High-strength tretinoin for stubborn acne or advanced photoaging, under a doctor's supervision. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
- },
- {
-  "slug": "rx-adapalene-01-gel",
-  "name": "Adapalene 0.1% Gel",
-  "brand": "",
-  "category": "treatment",
-  "price_tier": "low",
-  "rx": true,
-  "ingredients": [
-   "Adapalene 0.1%",
-   "Aqua",
-   "Carbomer 940",
-   "Propylene Glycol",
-   "Poloxamer 182",
-   "Methylparaben",
-   "Disodium EDTA",
-   "Sodium Hydroxide"
-  ],
-  "actives": [
-   "adapalene"
-  ],
-  "description": "Gentler retinoid for comedonal and inflammatory acne; more stable and less irritating than tretinoin. Prescription retinoid. Use at night on dry skin, pea-sized amount for the whole face, start 2-3 nights a week. Causes dryness and peeling in the first weeks; daily sunscreen is required. Not for use during pregnancy."
  },
  {
   "slug": "rx-adapalene-03-gel",

@@ -68,6 +68,10 @@ type Step struct {
 	ProductID    *uuid.UUID `json:"product_id,omitempty"`
 	Instructions string     `json:"instructions"`
 	Frequency    string     `json:"frequency"`
+	// Rx is set by the server when the step's product is prescription-only. RxAccepted records that the user
+	// confirmed they will use it only with a doctor's prescription; until then the step is a pending suggestion.
+	Rx         bool `json:"rx,omitempty"`
+	RxAccepted bool `json:"rx_accepted,omitempty"`
 }
 
 type Routine struct {
@@ -242,7 +246,41 @@ func LoadRoutineTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID) (Routine, erro
 			r.PM = steps
 		}
 	}
-	return r, rows.Err()
+	if err := rows.Err(); err != nil {
+		return r, err
+	}
+	rows.Close()
+	if err := markRx(ctx, tx, r.AM); err != nil {
+		return r, err
+	}
+	return r, markRx(ctx, tx, r.PM)
+}
+
+// markRx sets Step.Rx from the catalog (prescription-only products); steps without an Rx product lose RxAccepted.
+func markRx(ctx context.Context, tx pgx.Tx, steps []Step) error {
+	var ids []uuid.UUID
+	for _, st := range steps {
+		if st.ProductID != nil {
+			ids = append(ids, *st.ProductID)
+		}
+	}
+	rx := map[uuid.UUID]bool{}
+	if len(ids) > 0 {
+		ps, err := ProductsByID(ctx, tx, ids)
+		if err != nil {
+			return err
+		}
+		for _, p := range ps {
+			rx[p.ID] = p.Rx
+		}
+	}
+	for i := range steps {
+		steps[i].Rx = steps[i].ProductID != nil && rx[*steps[i].ProductID]
+		if !steps[i].Rx {
+			steps[i].RxAccepted = false
+		}
+	}
+	return nil
 }
 
 // ValidateSteps checks a routine slot (2..10 steps, known categories/frequencies, AM sunscreen).
@@ -271,6 +309,10 @@ func normalizeOrder(steps []Step) []Step {
 
 // SaveSlotTx replaces one routine slot.
 func SaveSlotTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, slot string, steps []Step) error {
+	steps = kit.Clone(steps)
+	if err := markRx(ctx, tx, steps); err != nil {
+		return err
+	}
 	_, err := tx.Exec(ctx, `INSERT INTO skincare_routines (user_id, slot, steps, updated_at) VALUES ($1, $2, $3, now())
 		ON CONFLICT (user_id, slot) DO UPDATE SET steps = EXCLUDED.steps, updated_at = now()`, uid, slot, kit.JSONB(normalizeOrder(steps)))
 	return err
@@ -371,7 +413,9 @@ func (s *Service) GenerateRoutine(ctx context.Context, job jobs.Job, rep jobs.Re
 		queries := append([]string{p.Skin.SkinType + " skin"}, p.Skin.Concerns...)
 		for _, cat := range []string{"cleanser", "moisturizer", "sunscreen", "serum", "exfoliant", "treatment"} {
 			for _, q := range queries {
-				ps, err := s.SearchProducts(ctx, tx, q+" "+cat, cat, p.BudgetTier, RxExclude, 3) // generated routines never pick prescription products
+				// Prescription treatments are offered as candidates; a chosen one stays a pending suggestion until the
+				// user confirms it (Step.RxAccepted) after a warning to see a doctor.
+				ps, err := s.SearchProducts(ctx, tx, q+" "+cat, cat, p.BudgetTier, RxAny, 3)
 				if err != nil {
 					return err
 				}
@@ -398,6 +442,9 @@ func (s *Service) GenerateRoutine(ctx context.Context, job jobs.Job, rep jobs.Re
 		tag := ""
 		if i < len(owned) {
 			tag = " [user owns this]"
+		}
+		if pr.Rx {
+			tag += " [PRESCRIPTION]"
 		}
 		tier := ""
 		if pr.PriceTier != nil {

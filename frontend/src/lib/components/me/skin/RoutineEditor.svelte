@@ -1,6 +1,6 @@
 <script lang="ts">
 	// AM or PM routine steps with an edit mode: hold-and-drag to reorder, edit in a sheet, add, remove → PUT /skincare/routine/{slot}.
-	import { Pencil, Plus, Trash2 } from '@lucide/svelte';
+	import { CircleAlert, Pencil, Plus, Trash2 } from '@lucide/svelte';
 	import SortableList from '#lib/components/ui/SortableList.svelte';
 	import Combobox from '#lib/components/ui/Combobox.svelte';
 	import StepNameInput, { type Picked } from './StepNameInput.svelte';
@@ -42,6 +42,26 @@
 			toast.error(t('common.error'));
 		} finally {
 			saving = false;
+		}
+	}
+
+	// Prescription steps suggested by the generator stay pending until the user agrees (or removes them).
+	let rxBusy = $state(false);
+	async function decideRx(i: number, accept: boolean) {
+		rxBusy = true;
+		const sorted = [...steps].sort((a, b) => a.order - b.order);
+		const next = (accept ? sorted.map((s, k) => (k === i ? { ...s, rx_accepted: true } : s)) : sorted.filter((_, k) => k !== i)).map((s, k) => ({
+			...s,
+			order: k + 1
+		}));
+		try {
+			await api.put(`/skincare/routine/${slot}`, { steps: next });
+			onsaved?.(next);
+			if (!accept) toast.success(t('me.skin.rx.removed'));
+		} catch {
+			toast.error(t('common.error'));
+		} finally {
+			rxBusy = false;
 		}
 	}
 
@@ -127,6 +147,7 @@
 		<div class="min-w-0 flex-1">
 			<p class="text-xs font-medium text-muted">{tOr(`me.skin.cat.${s.category}`, s.category)}</p>
 			<p class="text-[15px] leading-snug font-semibold">{s.name}</p>
+			{#if s.rx}<p class="text-[12px] font-semibold text-negative">{t('me.skin.catalog.rx')}</p>{/if}
 			{#if s.instructions && !editing}<p class="mt-1 text-[13px] leading-relaxed text-muted">{s.instructions}</p>{/if}
 			{#if s.frequency !== 'daily'}<Badge tone="neutral" class="mt-2">{t(`me.skin.freq.${s.frequency}`)}</Badge>{/if}
 		</div>
@@ -157,8 +178,20 @@
 	{:else}
 		<ol class="flex flex-col gap-2">
 			{#each view as s, i (`${s.order}-${s.name}`)}
-				<li class="flex items-start gap-3 rounded-[20px] bg-surface p-4">
-					{@render stepBody(s, i)}
+				<li class="flex flex-col gap-3 rounded-[20px] bg-surface p-4">
+					<div class="flex items-start gap-3">{@render stepBody(s, i)}</div>
+					{#if s.rx && !s.rx_accepted}
+						<div class="rounded-2xl bg-negative/10 p-3">
+							<p class="flex gap-2 text-[13px] leading-snug">
+								<CircleAlert size={17} class="mt-0.5 shrink-0 text-negative" />
+								<span><span class="font-semibold">{t('me.skin.catalog.rx_title')}</span> <span class="text-muted">{t('me.skin.rx.ask')}</span></span>
+							</p>
+							<div class="mt-3 flex gap-2">
+								<Button variant="secondary" size="sm" class="flex-1" disabled={rxBusy} onclick={() => decideRx(i, false)}>{t('me.skin.rx.decline')}</Button>
+								<Button size="sm" class="flex-1" disabled={rxBusy} onclick={() => decideRx(i, true)}>{t('me.skin.rx.accept')}</Button>
+							</div>
+						</div>
+					{/if}
 				</li>
 			{/each}
 		</ol>

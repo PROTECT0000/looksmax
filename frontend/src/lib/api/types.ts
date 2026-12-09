@@ -233,6 +233,10 @@ export interface RoutineStep {
 	product_id?: string | null;
 	instructions: string;
 	frequency: Frequency;
+	/** Set by the server when the product is prescription-only. */
+	rx?: boolean;
+	/** The user confirmed they will use it only with a doctor's prescription. */
+	rx_accepted?: boolean;
 }
 export interface SkinRoutine {
 	skin_type: string;
