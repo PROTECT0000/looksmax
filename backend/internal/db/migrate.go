@@ -20,5 +20,6 @@ func Migrate(ctx context.Context, ownerURL string) error {
 	if err := goose.SetDialect("postgres"); err != nil {
 		return err
 	}
-	return goose.UpContext(ctx, sqlDB, "migrations")
+	// AllowMissing: migrations are numbered in per-area ranges (001xx domain, 002xx analytics) and may land out of order.
+	return goose.UpContext(ctx, sqlDB, "migrations", goose.WithAllowMissing())
 }
