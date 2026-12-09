@@ -43,7 +43,7 @@
 		onclick={() => (open = !open)}
 	>
 		<h1 class="text-[17px] font-semibold">
-			{t('coach.title')} <span class="text-muted">{t(instant ? 'coach.mode.instant' : 'coach.mode.standard')}</span>
+			{t('coach.title')}-{t(instant ? 'coach.mode.instant' : 'coach.mode.standard')}
 		</h1>
 		<ChevronDown size={17} class="text-muted transition-transform {open ? 'rotate-180' : ''}" />
 	</button>
@@ -59,7 +59,7 @@
 					onclick={() => pick(m.instant)}
 				>
 					<span class="min-w-0 flex-1">
-						<span class="block text-[15px] font-semibold">{t('coach.title')} {t(`coach.mode.${m.key}`)}</span>
+						<span class="block text-[15px] font-semibold">{t('coach.title')}-{t(`coach.mode.${m.key}`)}</span>
 						<span class="mt-0.5 block text-[12px] leading-snug text-muted">{t(`coach.mode.${m.key}_desc`)}</span>
 					</span>
 					{#if on}<Check size={18} class="mt-0.5 shrink-0" />{/if}
