@@ -61,6 +61,7 @@ func (s *Service) now() time.Time {
 func (s *Service) Routes(r chi.Router) {
 	r.Get("/coach/conversations", httpx.Handler(s.listConversations))
 	r.Post("/coach/conversations", httpx.Handler(s.createConversation))
+	r.Delete("/coach/conversations/{id}", httpx.Handler(s.deleteConversation))
 	r.Get("/coach/conversations/{id}/messages", httpx.Handler(s.listMessages))
 	r.Post("/coach/conversations/{id}/messages", s.postMessage) // SSE
 	r.Post("/coach/actions/{id}", httpx.Handler(s.decide))
@@ -646,6 +647,35 @@ func (s *Service) undo(w http.ResponseWriter, r *http.Request) error {
 		_, err := tx.Exec(r.Context(), `UPDATE undo_entries SET undone_at = now() WHERE kind = $1 AND target_id = $2 AND undone_at IS NULL`, in.Kind, in.TargetID)
 		return err
 	})
+	w.WriteHeader(http.StatusNoContent)
+	return nil
+}
+
+// deleteConversation removes a conversation, its messages (cascade) and their personal-search documents.
+// Continuation threads that pointed at it keep their own messages (parent_id is set to NULL).
+func (s *Service) deleteConversation(w http.ResponseWriter, r *http.Request) error {
+	id, err := kit.PathUUID(r, "id")
+	if err != nil {
+		return err
+	}
+	uid := httpx.UserID(r.Context())
+	err = s.DB.WithUserTx(r.Context(), uid, func(tx pgx.Tx) error {
+		if _, err := tx.Exec(r.Context(), `DELETE FROM user_documents WHERE kind = 'chat'
+			AND source_id IN (SELECT id FROM messages WHERE conversation_id = $1)`, id); err != nil {
+			return err
+		}
+		tag, err := tx.Exec(r.Context(), `DELETE FROM conversations WHERE id = $1`, id)
+		if err != nil {
+			return err
+		}
+		if tag.RowsAffected() == 0 {
+			return httpx.ErrNotFound
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
 	w.WriteHeader(http.StatusNoContent)
 	return nil
 }

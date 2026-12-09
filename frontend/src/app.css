@@ -37,6 +37,8 @@
 	--animate-pop: pop 260ms var(--ease-out-quint);
 	--animate-fade-up: fade-up 220ms var(--ease-out-quint);
 	--animate-shimmer: shimmer 1.4s linear infinite;
+	--animate-fade-in: fade-in 180ms ease-out;
+	--animate-slide-in-left: slide-in-left 260ms var(--ease-out-quint);
 }
 
 @keyframes pop {
@@ -59,6 +61,18 @@
 	to {
 		opacity: 1;
 		transform: none;
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes slide-in-left {
+	from {
+		transform: translateX(-100%);
 	}
 }
 

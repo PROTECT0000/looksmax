@@ -8,7 +8,6 @@
 	import FoodScanCard from './FoodScanCard.svelte';
 	import SafetyNotice from './SafetyNotice.svelte';
 	import UndoChip from './UndoChip.svelte';
-	import FeedbackThumbs from './FeedbackThumbs.svelte';
 	import type { Block, Chat, ToolBlock, UIMessage } from './chat.svelte.js';
 	import type { FoodScan } from '#lib/api/types.js';
 	import { t } from '#lib/i18n/i18n.svelte.js';
@@ -28,7 +27,6 @@
 		}
 		return out;
 	});
-	const hasText = $derived(msg.blocks.some((b) => b.type === 'text' && b.text.trim()));
 	const thinking = $derived(msg.streaming && !msg.blocks.some((b) => b.type === 'text' || (b.type === 'tool' && b.status === 'running')));
 </script>
 
@@ -91,8 +89,5 @@
 			</div>
 		{/if}
 		{#if msg.stopped}<p class="text-xs text-subtle">{t('coach.stopped')}</p>{/if}
-		{#if !msg.streaming && msg.id && hasText}
-			<FeedbackThumbs targetKind="message" targetId={msg.id} class="-ml-2" />
-		{/if}
 	</div>
 {/if}

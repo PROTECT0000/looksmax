@@ -21,7 +21,6 @@ export const coach: Record<keyof typeof en, string> = {
 	'coach.send': 'Kirim',
 	'coach.stop': 'Berhenti',
 	'coach.stopped': 'Dihentikan',
-	'coach.typing': 'Sedang membalas…',
 	'coach.thinking': 'Sedang berpikir',
 	'coach.error': 'Balasannya terputus. Coba lagi.',
 	'coach.tools_used': 'Memakai {n} alat',
@@ -56,5 +55,10 @@ export const coach: Record<keyof typeof en, string> = {
 	'coach.mode.standard_desc': 'Mikir lebih dalam dan bisa cari di web.',
 	'coach.mode.instant': 'Instant',
 	'coach.mode.instant_desc': 'Jawab cepat. Tanpa cari di web.',
+	'coach.history': 'Riwayat chat',
+	'coach.no_history': 'Belum ada chat.',
+	'coach.delete': 'Hapus',
+	'coach.delete_confirm': 'Hapus chat ini?',
+	'coach.delete_named': 'Hapus chat: {name}',
 	'coach.sources': 'Sumber',
 };

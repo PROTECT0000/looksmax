@@ -31,8 +31,8 @@
 				class="flex min-h-36 flex-col justify-between rounded-[20px] bg-surface-2 p-4 text-left transition active:scale-[0.98] active:bg-surface-3"
 				onclick={() => go(item)}
 			>
-				<span class="grid size-11 place-items-center rounded-full bg-surface-3">
-					<Icon size={20} style="color: {item.color}" />
+				<span class="grid h-7 place-items-start">
+					<Icon size={24} style="color: {item.color}" />
 				</span>
 				<span>
 					<span class="block text-[15px] font-semibold">{t(`capture.${item.key}`)}</span>

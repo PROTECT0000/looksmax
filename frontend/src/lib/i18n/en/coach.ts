@@ -19,7 +19,6 @@ export const coach = {
 	'coach.send': 'Send',
 	'coach.stop': 'Stop',
 	'coach.stopped': 'Stopped',
-	'coach.typing': 'Replying…',
 	'coach.thinking': 'Thinking',
 	'coach.error': 'The reply didn’t finish. Try again.',
 	'coach.tools_used': 'Tools used: {n}',
@@ -54,5 +53,10 @@ export const coach = {
 	'coach.mode.standard_desc': 'Thinks deeper and can search the web.',
 	'coach.mode.instant': 'Instant',
 	'coach.mode.instant_desc': 'Answers fast. No web search.',
+	'coach.history': 'Chat history',
+	'coach.no_history': 'No chats yet.',
+	'coach.delete': 'Delete',
+	'coach.delete_confirm': 'Delete this chat?',
+	'coach.delete_named': 'Delete chat: {name}',
 	'coach.sources': 'Sources',
 };
