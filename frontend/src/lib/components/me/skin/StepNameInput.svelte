@@ -1,5 +1,6 @@
 <script lang="ts">
 	// Step name combobox: suggests common actives (tretinoin, azelaic acid, ...) and catalog products as you type.
+	import { ChevronDown } from '@lucide/svelte';
 	import { api } from '#lib/api/client.js';
 	import { t, tOr } from '#lib/i18n/i18n.svelte.js';
 	import { debounce } from '#lib/util/haptics.js';
@@ -36,12 +37,13 @@
 
 	function oninput() {
 		open = true;
-		if (value.trim().length === 0) {
-			actives = [];
-			products = [];
-			return;
-		}
 		fetchSuggestions(value);
+	}
+
+	// Dropdown: opening without typing lists every common active.
+	function openList() {
+		open = true;
+		fetchSuggestions(value.trim());
 	}
 
 	function choose(i: number) {
@@ -77,11 +79,11 @@
 <div class="relative">
 	<input
 		{id}
-		class="field"
+		class="field pr-11"
 		bind:value
 		{oninput}
 		{onkeydown}
-		onfocus={() => value.trim() && (open = true)}
+		onfocus={openList}
 		onblur={() => setTimeout(() => (open = false), 120)}
 		role="combobox"
 		aria-expanded={open && options.length > 0}
@@ -92,15 +94,19 @@
 		placeholder={t('me.skin.step_name_placeholder')}
 		required
 	/>
+	<button
+		type="button"
+		tabindex="-1"
+		class="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted"
+		aria-label={t('me.skin.show_options')}
+		onpointerdown={(e) => e.preventDefault()}
+		onclick={() => (open ? (open = false) : openList())}
+	>
+		<ChevronDown size={18} class="transition-transform {open && options.length ? 'rotate-180' : ''}" />
+	</button>
 	{#if open && options.length > 0}
 		<ul id="{id}-list" role="listbox" class="absolute inset-x-0 top-[calc(100%+6px)] z-30 max-h-72 overflow-y-auto rounded-2xl bg-surface-3 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-1 ring-border">
-			{#if actives.length}
-				<li class="px-4 pt-1.5 pb-1 text-[11px] font-semibold tracking-wide text-subtle uppercase" role="presentation">{t('me.skin.suggest_actives')}</li>
-			{/if}
 			{#each options as o, i (o.type === 'active' ? `a-${o.a.key}` : `p-${o.p.id}`)}
-				{#if o.type === 'product' && i === actives.length}
-					<li class="px-4 pt-2.5 pb-1 text-[11px] font-semibold tracking-wide text-subtle uppercase" role="presentation">{t('me.skin.suggest_products')}</li>
-				{/if}
 				<!-- Keyboard selection is handled by the combobox input (arrows + Enter), as in the ARIA combobox pattern. -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<li

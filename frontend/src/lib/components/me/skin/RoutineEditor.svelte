@@ -2,6 +2,7 @@
 	// AM or PM routine steps with an edit mode: hold-and-drag to reorder, edit in a sheet, add, remove → PUT /skincare/routine/{slot}.
 	import { Pencil, Plus, Trash2 } from '@lucide/svelte';
 	import SortableList from '#lib/components/ui/SortableList.svelte';
+	import Combobox from '#lib/components/ui/Combobox.svelte';
 	import StepNameInput, { type Picked } from './StepNameInput.svelte';
 	import AiSparkle from '#lib/components/brand/AiSparkle.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
@@ -182,10 +183,13 @@
 			<StepNameInput id="step-name" bind:value={fName} onpick={picked} />
 		</FormField>
 		<FormField label={t('me.skin.step_category')} id="step-cat">
-			<input id="step-cat" class="field" bind:value={fCategory} list="skin-cats" required />
-			<datalist id="skin-cats">
-				{#each categories as c (c)}<option value={c}>{tOr(`me.skin.cat.${c}`, c)}</option>{/each}
-			</datalist>
+			<Combobox
+				id="step-cat"
+				bind:value={fCategory}
+				options={categories.map((c) => ({ value: c, label: tOr(`me.skin.cat.${c}`, c) }))}
+				placeholder={t('me.skin.step_category_placeholder')}
+				required
+			/>
 		</FormField>
 		<FormField label={t('me.skin.step_instructions')} id="step-ins">
 			<textarea id="step-ins" class="field" rows="3" bind:value={fInstructions}></textarea>

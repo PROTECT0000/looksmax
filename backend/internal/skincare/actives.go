@@ -75,7 +75,12 @@ var CommonActives = []Active{
 func SearchActives(q string, limit int) []Active {
 	q = strings.ToLower(strings.TrimSpace(q))
 	if q == "" {
-		return nil
+		// Browsing (dropdown opened without typing): the whole curated list in its natural order.
+		out := append([]Active(nil), CommonActives...)
+		if len(out) > limit {
+			out = out[:limit]
+		}
+		return out
 	}
 	type scored struct {
 		a     Active

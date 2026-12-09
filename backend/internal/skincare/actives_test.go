@@ -11,8 +11,8 @@ func TestSearchActives(t *testing.T) {
 			t.Errorf("SearchActives(%q) first = %+v, want %s", q, got, want)
 		}
 	}
-	if got := SearchActives("", 5); got != nil {
-		t.Errorf("empty query should return nil")
+	if got := SearchActives("", 100); len(got) != len(CommonActives) {
+		t.Errorf("empty query should list every active, got %d", len(got))
 	}
 	for _, a := range CommonActives {
 		if !isCategory(a.Category) {

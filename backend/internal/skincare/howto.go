@@ -20,7 +20,7 @@ func (s *Service) activesAutocomplete(w http.ResponseWriter, r *http.Request) er
 	out := struct {
 		Actives  []Active  `json:"actives"`
 		Products []Product `json:"products"`
-	}{Actives: SearchActives(q, 8), Products: []Product{}}
+	}{Actives: SearchActives(q, map[bool]int{true: 100, false: 8}[q == ""]), Products: []Product{}}
 	if out.Actives == nil {
 		out.Actives = []Active{}
 	}
