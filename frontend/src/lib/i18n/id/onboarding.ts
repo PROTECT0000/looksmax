@@ -211,6 +211,8 @@ export const onboarding: Record<keyof typeof en, string> = {
 	'onboarding.s7.rule.neutral': 'Ekspresi netral',
 	'onboarding.s7.rule.visible': 'Seluruh wajah terlihat',
 	'onboarding.s7.rule.cover': 'Jangan pakai kacamata, topi, atau masker',
+	'onboarding.s7.shot_count': 'Foto {n} dari {total}',
+	'onboarding.s7.skip': 'Lewati foto ini',
 	'onboarding.s7.title': 'Foto wajah',
 	'onboarding.s7.subtitle': 'Foto depan dan samping wajib. Cahaya yang bagus bikin analisis jauh lebih akurat.',
 	'onboarding.s7.front': 'Depan',

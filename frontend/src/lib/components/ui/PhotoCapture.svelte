@@ -17,6 +17,9 @@
 		hint,
 		aspect = '3 / 4',
 		onuploaded,
+		controls = true,
+		showLabel = true,
+		busy = $bindable(false),
 		class: cls = ''
 	}: {
 		kind: PhotoKind;
@@ -27,8 +30,27 @@
 		hint?: string;
 		aspect?: string;
 		onuploaded?: (p: Photo) => void;
+		/** Show the built-in take/retake buttons. Set false when the parent renders its own (use openCamera/openLibrary). */
+		controls?: boolean;
+		/** Show label + hint over the empty frame. */
+		showLabel?: boolean;
+		/** True while the picked photo is being processed or uploaded. */
+		busy?: boolean;
 		class?: string;
 	} = $props();
+
+	export function openCamera() {
+		cameraInput?.click();
+	}
+	export function openLibrary() {
+		libraryInput?.click();
+	}
+	export function retryUpload() {
+		if (lastFile) handle(lastFile);
+	}
+	export function failed() {
+		return status === 'error';
+	}
 
 	let cameraInput: HTMLInputElement | undefined = $state();
 	let libraryInput: HTMLInputElement | undefined = $state();
@@ -38,6 +60,9 @@
 	let lastFile = $state<File | null>(null);
 
 	const shown = $derived(preview ?? photo?.url ?? null);
+	$effect(() => {
+		busy = status === 'processing' || status === 'uploading';
+	});
 
 	async function handle(file: File | undefined) {
 		if (!file) return;
@@ -94,7 +119,7 @@
 					<Camera size={36} strokeWidth={1.5} />
 				</div>
 			{/if}
-			{#if label}
+			{#if label && showLabel}
 				<div class="absolute inset-x-0 top-0 p-4 text-center">
 					<p class="text-[15px] font-semibold {guide !== 'none' ? 'text-white' : ''}">{label}</p>
 					{#if hint}<p class="mt-0.5 text-xs {guide !== 'none' ? 'text-white/80' : 'text-muted'}">{hint}</p>{/if}
@@ -107,6 +132,7 @@
 		<p class="text-sm text-negative" role="alert">{errorText}</p>
 	{/if}
 
+	{#if controls}
 	<div class="flex gap-2">
 		{#if shown && status !== 'error'}
 			<Button variant="secondary" block onclick={() => cameraInput?.click()} disabled={status !== 'idle'}>
@@ -122,6 +148,7 @@
 			<Button variant="secondary" onclick={() => handle(lastFile ?? undefined)}>{t('common.retry')}</Button>
 		{/if}
 	</div>
+	{/if}
 
 	<input bind:this={cameraInput} type="file" accept="image/*" capture={facing} class="hidden" onchange={onpick} />
 	<input bind:this={libraryInput} type="file" accept="image/*,.heic,.heif" class="hidden" onchange={onpick} />

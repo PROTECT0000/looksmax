@@ -8,7 +8,8 @@
 	import ProgressBar from '#lib/components/ui/ProgressBar.svelte';
 	import { t } from '#lib/i18n/i18n.svelte.js';
 
-	const TOTAL_STEPS = 8;
+	// Backend onboarding has 8 steps; the face photo step (7) is shown as three screens, so users see 10.
+	const TOTAL_STEPS = 10;
 
 	let {
 		step,
@@ -21,7 +22,10 @@
 		onContinue,
 		hideFooter = false,
 		children,
-		footerExtra
+		footerExtra,
+		footer,
+		onBack,
+		display
 	}: {
 		step: number;
 		title: string;
@@ -34,20 +38,28 @@
 		hideFooter?: boolean;
 		children: Snippet;
 		footerExtra?: Snippet;
+		/** Overrides the back button (e.g. to go back between sub-steps); default goes to the previous step. */
+		onBack?: () => void;
+		/** Replaces the default Continue button inside the sticky footer. */
+		footer?: Snippet;
+		/** Step number shown in the progress (defaults to the backend step, shifted after the photo screens). */
+		display?: number;
 	} = $props();
+
+	const shown = $derived(display ?? (step >= 8 ? step + 2 : step));
 </script>
 
 <div class="flex min-h-[calc(100dvh-max(env(safe-area-inset-top),16px)-max(env(safe-area-inset-bottom),16px))] flex-col">
 	<div class="flex h-11 items-center gap-3">
-		{#if step > 1}
-			<IconButton label={t('common.back')} variant="ghost" class="-ml-2" onclick={() => goto(`/onboarding/${step - 1}`)}>
+		{#if step > 1 || onBack}
+			<IconButton label={t('common.back')} variant="ghost" class="-ml-2" onclick={() => (onBack ? onBack() : goto(`/onboarding/${step - 1}`))}>
 				<ChevronLeft size={24} />
 			</IconButton>
 		{:else}
 			<span class="w-1"></span>
 		{/if}
-		<ProgressBar value={step / TOTAL_STEPS} height={4} label={t('onboarding.progress', { n: step, total: TOTAL_STEPS })} class="flex-1" />
-		<span class="num w-9 text-right text-[13px] font-medium text-muted">{step}/{TOTAL_STEPS}</span>
+		<ProgressBar value={shown / TOTAL_STEPS} height={4} label={t('onboarding.progress', { n: shown, total: TOTAL_STEPS })} class="flex-1" />
+		<span class="num w-11 text-right text-[13px] font-medium text-muted">{shown}/{TOTAL_STEPS}</span>
 	</div>
 
 	<div class="mt-6 mb-6">
@@ -63,7 +75,11 @@
 		<div class="sticky bottom-0 -mx-4 mt-8 bg-gradient-to-t from-bg from-70% to-transparent px-4 pt-6 pb-1">
 			{#if error}<p class="mb-3 text-sm text-negative" role="alert">{error}</p>{/if}
 			{#if footerExtra}{@render footerExtra()}{/if}
-			<Button block size="lg" disabled={!canContinue} {loading} onclick={onContinue}>{continueLabel ?? t('common.continue')}</Button>
+			{#if footer}
+				{@render footer()}
+			{:else}
+				<Button block size="lg" disabled={!canContinue} {loading} onclick={onContinue}>{continueLabel ?? t('common.continue')}</Button>
+			{/if}
 		</div>
 	{/if}
 </div>
