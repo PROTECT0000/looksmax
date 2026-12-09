@@ -286,7 +286,7 @@
 	</section>
 
 	<a href="/nutrition/plan" class="flex min-h-16 items-center gap-3 rounded-[22px] bg-surface px-4 active:bg-surface-2">
-		<span class="grid size-10 place-items-center rounded-full bg-surface-2"><Utensils size={18} /></span>
+		<span class="grid w-6 shrink-0 place-items-center text-muted"><Utensils size={21} /></span>
 		<span class="flex-1">
 			<span class="block text-[15px] font-semibold">{t('nutrition.meal_plan')}</span>
 			<span class="block text-[13px] text-muted">{t('nutrition.meal_plan_sub')}</span>

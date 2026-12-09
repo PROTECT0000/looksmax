@@ -86,7 +86,7 @@
 		<Button href="/me/analysis/{latest.id}" variant="secondary" size="sm" block class="mt-4">{t('me.view_report')}</Button>
 	{:else}
 		<div class="mt-3 flex items-center gap-3">
-			<span class="grid size-11 shrink-0 place-items-center rounded-full bg-surface-2 text-muted"><ScanFace size={20} /></span>
+			<span class="grid w-6 shrink-0 place-items-center text-muted"><ScanFace size={22} /></span>
 			<p class="flex-1 text-sm text-muted">{t('me.no_analysis')}</p>
 		</div>
 		<Button href="/me/progress" variant="secondary" size="sm" block class="mt-4">{t('me.start_analysis')}</Button>
@@ -98,7 +98,7 @@
 		{@const Icon = r.icon}
 		<ListRow href={r.href} title={t(`me.nav.${r.key}`)} subtitle={t(`me.nav.${r.key}_sub`)}>
 			{#snippet leading()}
-				<span class="grid size-9 place-items-center rounded-full bg-surface-2"><Icon size={18} /></span>
+				<span class="grid w-6 shrink-0 place-items-center text-muted"><Icon size={21} /></span>
 			{/snippet}
 		</ListRow>
 	{/each}
@@ -106,7 +106,7 @@
 <ListGroup class="mt-4">
 	<ListRow href="/me/settings" title={t('me.settings.title')}>
 		{#snippet leading()}
-			<span class="grid size-9 place-items-center rounded-full bg-surface-2"><Settings size={18} /></span>
+			<span class="grid w-6 shrink-0 place-items-center text-muted"><Settings size={21} /></span>
 		{/snippet}
 	</ListRow>
 </ListGroup>
