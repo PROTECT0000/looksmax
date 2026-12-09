@@ -3,6 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import { ChevronLeft } from '@lucide/svelte';
 	import { t } from '#lib/i18n/i18n.svelte.js';
+	import { session } from '#lib/api/session.svelte.js';
 
 	let {
 		title,
@@ -10,6 +11,7 @@
 		back,
 		actions,
 		eyebrow,
+		profile = false,
 		class: cls = ''
 	}: {
 		title: string;
@@ -18,8 +20,12 @@
 		back?: string | boolean;
 		actions?: Snippet;
 		eyebrow?: Snippet;
+		/** Show the avatar button that opens the "Me" area (top-level tab screens). */
+		profile?: boolean;
 		class?: string;
 	} = $props();
+
+	const initial = $derived((session.user?.display_name || session.user?.email || '?').trim().charAt(0).toUpperCase());
 </script>
 
 <header class="mb-5 {cls}">
@@ -46,6 +52,19 @@
 			<h1 class="text-[30px] leading-[1.1] font-semibold tracking-[-0.02em]">{title}</h1>
 			{#if subtitle}<p class="mt-1 text-sm text-muted">{subtitle}</p>{/if}
 		</div>
-		{#if actions}<div class="flex shrink-0 items-center gap-2 pb-0.5">{@render actions()}</div>{/if}
+		{#if actions || profile}
+			<div class="flex shrink-0 items-center gap-2 pb-0.5">
+				{#if actions}{@render actions()}{/if}
+				{#if profile}
+					<a
+						href="/me"
+						class="grid size-10 place-items-center rounded-full bg-surface-2 text-[15px] font-semibold active:opacity-70"
+						aria-label={t('nav.me')}
+					>
+						{initial}
+					</a>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </header>

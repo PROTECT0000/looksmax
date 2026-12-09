@@ -73,7 +73,7 @@
 	const thisWeek = $derived(history.data?.weekly.at(-1));
 </script>
 
-<Header title={t('nav.train')}>
+<Header profile title={t('nav.train')}>
 	{#snippet actions()}
 		<IconButton label={t('train.library')} href="/train/exercises"><Search size={20} /></IconButton>
 		<IconButton label={t('train.history')} href="/train/history"><History size={20} /></IconButton>

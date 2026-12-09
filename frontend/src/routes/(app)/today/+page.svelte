@@ -126,7 +126,7 @@
 
 <svelte:head><title>{t('nav.today')} · {t('app.name')}</title></svelte:head>
 
-<Header title={t('nav.today')}>
+<Header profile title={t('nav.today')}>
 	{#snippet eyebrow()}{fmtDate(date, { weekday: 'long', day: 'numeric', month: 'long' })}{/snippet}
 	{#snippet actions()}
 		<IconButton label={t('today.customize.title')} onclick={() => (customizeOpen = true)} disabled={!dash.data}>

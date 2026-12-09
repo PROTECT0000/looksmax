@@ -98,7 +98,7 @@
 	}
 </script>
 
-<Header title={t('nav.nutrition')}>
+<Header profile title={t('nav.nutrition')}>
 	{#snippet actions()}
 		<IconButton label={t('nutrition.meal_plan')} href="/nutrition/plan"><CalendarDays size={20} /></IconButton>
 	{/snippet}

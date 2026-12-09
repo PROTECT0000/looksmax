@@ -38,7 +38,7 @@
 	const sorted = $derived([...(list.data ?? [])].sort((a, b) => b.updated_at.localeCompare(a.updated_at)));
 </script>
 
-<Header title={t('coach.title')} subtitle={t('coach.subtitle')}>
+<Header profile title={t('coach.title')} subtitle={t('coach.subtitle')}>
 	{#snippet actions()}
 		<IconButton label={t('coach.new_chat')} variant="inverse" onclick={() => startChat()} disabled={creating}><Plus size={20} /></IconButton>
 	{/snippet}

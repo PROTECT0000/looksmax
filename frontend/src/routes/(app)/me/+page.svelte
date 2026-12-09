@@ -43,7 +43,7 @@
 	];
 </script>
 
-<Header title={t('nav.me')}>
+<Header back="/today" title={t('nav.me')}>
 	{#snippet actions()}
 		<IconButton label={t('me.settings.title')} href="/me/settings"><Settings size={20} /></IconButton>
 	{/snippet}
