@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Flag button that opens a small language menu (landing page).
+	// Flag button that opens a small language menu (landing page footer).
 	import { Check, ChevronDown } from '@lucide/svelte';
 	import Flag from './Flag.svelte';
 	import { locale, setLocale, t } from '#lib/i18n/i18n.svelte.js';
@@ -9,6 +9,7 @@
 		{ value: 'en', label: 'English' },
 		{ value: 'id', label: 'Bahasa Indonesia' }
 	];
+	let { up = false }: { up?: boolean } = $props();
 	let open = $state(false);
 	let root: HTMLElement | undefined = $state();
 
@@ -38,7 +39,7 @@
 		<ChevronDown size={15} />
 	</button>
 	{#if open}
-		<div role="menu" class="absolute top-[calc(100%+6px)] right-0 z-40 w-56 rounded-2xl bg-surface-2 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-1 ring-border">
+		<div role="menu" class="absolute {up ? 'bottom-[calc(100%+6px)] left-0' : 'top-[calc(100%+6px)] right-0'} z-40 w-56 rounded-2xl bg-surface-2 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-1 ring-border">
 			{#each options as o (o.value)}
 				<button
 					type="button"

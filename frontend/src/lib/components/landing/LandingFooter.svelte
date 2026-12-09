@@ -1,4 +1,5 @@
 <script lang="ts">
+	import LanguagePicker from '#lib/components/brand/LanguagePicker.svelte';
 	// Landing footer: brand + newsletter form (no backend: validates, thanks with a toast, clears) and link columns.
 	import { ArrowRight } from '@lucide/svelte';
 	import { t } from '#lib/i18n/i18n.svelte.js';
@@ -81,7 +82,8 @@
 				</div>
 				{#if invalid}<p id="footer-email-error" class="mt-2 text-[13px] text-negative" role="alert">{t('landing.footer_invalid')}</p>{/if}
 			</form>
-			<p class="mt-10 text-[13px] text-white/45">{t('landing.footer_rights', { year })}</p>
+			<div class="mt-8 -ml-3"><LanguagePicker up /></div>
+			<p class="mt-4 text-[13px] text-white/45">{t('landing.footer_rights', { year })}</p>
 			<p class="mt-1 text-[13px] text-white/45">{t('landing.footer')}</p>
 		</div>
 

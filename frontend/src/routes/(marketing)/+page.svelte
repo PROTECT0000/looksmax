@@ -3,7 +3,6 @@
 	import { Check, CircleCheck, Flame, ShieldCheck, Sigma, Lock, Wrench } from '@lucide/svelte';
 	import Logo from '#lib/components/brand/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
-	import LanguagePicker from '#lib/components/brand/LanguagePicker.svelte';
 	import TrendChart from '#lib/components/charts/TrendChart.svelte';
 	import Ring from '#lib/components/charts/Ring.svelte';
 	import FoodLensDemo from '#lib/components/landing/FoodLensDemo.svelte';
@@ -65,7 +64,6 @@
 				{/each}
 			</nav>
 			<div class="flex items-center gap-1 sm:gap-2">
-				<LanguagePicker />
 				<a href="/login" class="hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold text-white/65 hover:text-white sm:inline-flex">
 					{t('landing.nav_login')}
 				</a>
