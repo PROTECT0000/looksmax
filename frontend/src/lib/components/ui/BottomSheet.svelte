@@ -130,7 +130,7 @@
 			transition:fly={{ y: 480, duration: 260, easing: cubicOut, opacity: 1 }}
 		>
 			<div
-				class="shrink-0 touch-none cursor-grab px-5 pt-2.5 pb-2 active:cursor-grabbing"
+				class="shrink-0 touch-none cursor-grab px-5 pt-2.5 pb-1 active:cursor-grabbing"
 				data-handle
 				role="presentation"
 				onpointerdown={down}
@@ -160,7 +160,7 @@
 					</div>
 				{/if}
 			</div>
-			<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+			<div class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-4"><!-- pt-1 keeps focus rings of the first field from being clipped by the scroll box -->
 				{@render children()}
 			</div>
 			{#if footer}
