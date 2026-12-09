@@ -137,9 +137,20 @@ body {
 	overscroll-behavior-y: none;
 }
 
-:focus-visible {
-	outline: 2px solid var(--lm-text);
-	outline-offset: 2px;
+/*
+ * Keyboard focus ring for controls. Lives in the base layer so utilities (outline-none, ring-*) can override it,
+ * and skips text inputs, which show focus through their own field styling.
+ */
+@layer base {
+	:focus-visible:not(input, textarea, select, [contenteditable]) {
+		outline: 2px solid var(--lm-text);
+		outline-offset: 2px;
+	}
+	input:focus-visible,
+	textarea:focus-visible,
+	select:focus-visible {
+		outline: none;
+	}
 }
 
 /* Hide scrollbars on horizontal scrollers (date strips, chip rows) but keep them scrollable. */

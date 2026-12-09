@@ -81,7 +81,7 @@
 		{#if editing}
 			<!-- svelte-ignore a11y_autofocus -->
 			<input
-				class="num w-full bg-transparent text-center text-[34px] leading-none font-semibold tracking-tight outline-none"
+				class="num h-14 w-full rounded-2xl bg-surface-2 text-center text-[34px] leading-none font-semibold tracking-tight caret-text outline-none"
 				inputmode="decimal"
 				aria-label={label}
 				bind:value={draft}
@@ -92,7 +92,7 @@
 		{:else}
 			<button
 				type="button"
-				class="num text-[34px] leading-none font-semibold tracking-tight"
+				class="num h-14 w-full rounded-2xl text-[34px] leading-none font-semibold tracking-tight active:bg-surface-2"
 				aria-label="{label}: {fmt(value, digits)} {unit}"
 				onclick={() => {
 					draft = String(value);
