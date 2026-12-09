@@ -153,10 +153,11 @@ var ErrInvalidInput = fmt.Errorf("invalid tool input")
 type Registry struct {
 	tools   map[string]Tool
 	actions map[string]ActionExecutor
+	undos   map[string]UndoExecutor
 }
 
 func NewRegistry() *Registry {
-	return &Registry{tools: map[string]Tool{}, actions: map[string]ActionExecutor{}}
+	return &Registry{tools: map[string]Tool{}, actions: map[string]ActionExecutor{}, undos: map[string]UndoExecutor{}}
 }
 
 // Register adds tools; duplicate names panic (programming error).
@@ -207,3 +208,16 @@ func (r *Registry) Action(kind string) (ActionExecutor, bool) {
 
 // UndoExecutor reverts an auto-applied write.
 type UndoExecutor func(ctx context.Context, env ToolEnv, targetID uuid.UUID) error
+
+// RegisterUndo binds an undo kind (ToolResult.Undo.Kind) to its executor.
+func (r *Registry) RegisterUndo(kind string, exec UndoExecutor) {
+	if _, dup := r.undos[kind]; dup {
+		panic("agent: duplicate undo " + kind)
+	}
+	r.undos[kind] = exec
+}
+
+func (r *Registry) Undo(kind string) (UndoExecutor, bool) {
+	u, ok := r.undos[kind]
+	return u, ok
+}
