@@ -165,7 +165,7 @@
 	{/if}
 </div>
 
-<div class="fixed inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),10px)+62px)] z-30 mx-auto w-full max-w-[430px] px-3 pb-1.5">
+<div class="fixed inset-x-0 bottom-[calc(max(env(safe-area-inset-bottom),10px)+70px)] z-30 mx-auto w-full max-w-[430px] px-3 pb-1.5">
 	<div class="rounded-[24px] bg-surface p-1.5 shadow-[0_-4px_24px_rgba(0,0,0,0.25)] ring-1 ring-border">
 		{#if attachment}
 			<div class="relative m-1.5 inline-block">
