@@ -28,16 +28,16 @@
 			{@const Icon = item.icon}
 			<button
 				type="button"
-				class="flex min-h-36 flex-col justify-between rounded-[20px] bg-surface-2 p-4 text-left transition active:scale-[0.98] active:bg-surface-3"
+				class="relative flex min-h-36 flex-col justify-start overflow-hidden rounded-[20px] p-4 text-left ring-1 ring-white/[0.04] transition active:scale-[0.98]"
+				style:background="radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, {item.color} 22%, transparent), transparent 70%), color-mix(in oklab, {item.color} 7%, var(--lm-surface-2))"
 				onclick={() => go(item)}
 			>
-				<span class="grid h-7 place-items-start">
-					<Icon size={24} style="color: {item.color}" />
+				<!-- The icon is a large watermark blended into the card background. -->
+				<span class="pointer-events-none absolute -right-6 -bottom-8 opacity-[0.2]" style:color={item.color} aria-hidden="true">
+					<Icon size={100} strokeWidth={1.25} />
 				</span>
-				<span>
-					<span class="block text-[15px] font-semibold">{t(`capture.${item.key}`)}</span>
-					<span class="mt-0.5 block text-xs leading-snug text-muted">{t(`capture.${item.key}_sub`)}</span>
-				</span>
+				<span class="relative block text-[15px] font-semibold">{t(`capture.${item.key}`)}</span>
+				<span class="relative mt-1 block max-w-[72%] text-xs leading-snug text-muted">{t(`capture.${item.key}_sub`)}</span>
 			</button>
 		{/each}
 	</div>
