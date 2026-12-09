@@ -136,15 +136,23 @@ func (s *Service) log(w http.ResponseWriter, r *http.Request) error {
 		return err
 	}
 	var in struct {
-		Meal  string     `json:"meal"`
-		Date  string     `json:"date"`
-		Items []EditItem `json:"items"`
+		Meal    string     `json:"meal"`
+		Date    string     `json:"date"`
+		Items   []EditItem `json:"items"`
+		Portion *float64   `json:"portion"` // share of the photographed food eaten, default 1
 	}
 	if err := httpx.Decode(r, &in); err != nil {
 		return err
 	}
 	if !kit.OneOf(in.Meal, nutrition.Meals...) {
 		return httpx.Validation(map[string]string{"meal": "must be breakfast, lunch, dinner or snack"})
+	}
+	portion := 1.0
+	if in.Portion != nil {
+		portion = *in.Portion
+	}
+	if portion <= 0 || portion > 3 {
+		return httpx.Validation(map[string]string{"portion": "must be between 0 and 3"})
 	}
 	var date *time.Time
 	if in.Date != "" {
@@ -154,7 +162,7 @@ func (s *Service) log(w http.ResponseWriter, r *http.Request) error {
 		}
 		date = &d
 	}
-	log, err := s.LogScan(r.Context(), httpx.UserID(r.Context()), id, in.Meal, date, in.Items)
+	log, err := s.LogScan(r.Context(), httpx.UserID(r.Context()), id, in.Meal, date, in.Items, portion)
 	if err != nil {
 		return err
 	}

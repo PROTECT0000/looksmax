@@ -97,7 +97,7 @@ FoodLensItem { id, name, local_name?, box: [x1,y1,x2,y2], grams, household?, coo
 ```
 `POST /foodlens/scans/{id}/recalc {items: [{id, name, grams, food_id?, box, removed?: bool}]}` → `FoodScan` (deterministic; rename = re-match by vector search, no LLM)
 `POST /foodlens/scans/{id}/items {box}` → `FoodLensItem` (crops the region and detects one item)
-`POST /foodlens/scans/{id}/log {meal, date?, items: [...same as recalc]}` → `FoodLog`
+`POST /foodlens/scans/{id}/log {meal, date?, items: [...same as recalc], portion?}` (portion = share eaten, default 1, scales logged grams and nutrition) → `FoodLog`
 
 ## Workout [B]
 `GET /workout/program` → `Program {id, name, goal, days_per_week, weeks, notes, days: [{id, day_index, name, weekday?, exercises: [{exercise: ExerciseRef, sets, reps_min, reps_max, rpe, rest_seconds, notes}]}]}` (404 if none)

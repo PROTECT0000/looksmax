@@ -47,6 +47,8 @@
 	let drawMode = $state(false);
 	let adjust = $state(false);
 	let meal = $state<Meal>(mealForNow());
+	// Share of the photographed food actually eaten (1, 0.5 or 0.25); scales grams when saving.
+	let portion = $state(1);
 	let syncing = $state(false);
 	let saving = $state(false);
 	let adding = $state(false);
@@ -211,7 +213,7 @@
 		recalc.cancel();
 		saving = true;
 		try {
-			const log = await api.post<FoodLog>(`/foodlens/scans/${scan.id}/log`, { meal, date: isoDate(), items: edits() });
+			const log = await api.post<FoodLog>(`/foodlens/scans/${scan.id}/log`, { meal, date: isoDate(), items: edits(), portion });
 			toast.success(t('lens.saved', { meal: t(`meal.${meal}`), kcal: fmt(log.totals?.kcal ?? totals.kcal) }));
 			await goto('/nutrition');
 		} catch (e) {
@@ -226,7 +228,13 @@
 	const annotations = $derived<Annotation[]>(
 		items.map((i) => ({ id: i.id, kind: 'box', label: i.name, category: i.estimated ? 'estimated' : 'food', coords: i.box }))
 	);
-	const totals = $derived(sumMacros(items.map((i) => i.nutrition)));
+	const plateTotals = $derived(sumMacros(items.map((i) => i.nutrition)));
+	// What is eaten: the plate scaled by the chosen portion (unknown values stay unknown).
+	const totals = $derived(
+		Object.fromEntries(
+			Object.entries(plateTotals).map(([k, v]) => [k, typeof v === 'number' ? v * portion : v])
+		) as typeof plateTotals
+	);
 	const afterMeal = $derived(scan ? scan.day.consumed_kcal + totals.kcal : 0);
 	const leftAfter = $derived(scan ? scan.day.target_kcal - afterMeal : 0);
 	const rejected = $derived(scan && (scan.status === 'rejected' || scan.status === 'failed'));
@@ -366,6 +374,17 @@
 			<p class="mb-3 text-[13px] font-medium text-muted">{t('lens.this_meal')}</p>
 			<MacroBar protein={totals.protein_g} fat={totals.fat_g} carbs={totals.carbs_g} />
 			<NutrientTiles class="mt-3" m={totals} />
+			<p class="mt-4 mb-2 text-[13px] font-medium text-muted">{t('lens.portion')}</p>
+			<ChoiceChips
+				label={t('lens.portion')}
+				size="sm"
+				options={[
+					{ value: 1, label: t('lens.portion_1') },
+					{ value: 0.5, label: t('lens.portion_half') },
+					{ value: 0.25, label: t('lens.portion_quarter') }
+				]}
+				bind:value={portion}
+			/>
 			<p class="mt-4 mb-2 text-[13px] font-medium text-muted">{t('lens.log_as')}</p>
 			<ChoiceChips label={t('lens.log_as')} size="sm" options={MEALS.map((m) => ({ value: m, label: t(`meal.${m}`) }))} bind:value={meal} />
 		</Card>

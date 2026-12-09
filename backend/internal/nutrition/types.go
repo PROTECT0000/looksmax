@@ -67,6 +67,9 @@ func (m Macros) ForGrams(g float64) Macros {
 		SugarG: optScale(m.SugarG, f), SodiumMg: optScale(m.SodiumMg, f)}.Round()
 }
 
+// Scale multiplies every value by f (e.g. 0.5 for half a portion).
+func (m Macros) Scale(f float64) Macros { return m.ForGrams(f * 100) }
+
 func (m Macros) Add(o Macros) Macros {
 	return Macros{m.Kcal + o.Kcal, m.ProteinG + o.ProteinG, m.CarbsG + o.CarbsG, m.FatG + o.FatG, m.FiberG + o.FiberG,
 		optAdd(m.SugarG, o.SugarG), optAdd(m.SodiumMg, o.SodiumMg)}

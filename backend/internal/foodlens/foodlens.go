@@ -582,7 +582,9 @@ func (s *Service) AddItem(ctx context.Context, uid uuid.UUID, locale string, id 
 }
 
 // LogScan saves the (corrected) scan to the food log and records correction metrics and learned aliases.
-func (s *Service) LogScan(ctx context.Context, uid, id uuid.UUID, meal string, date *time.Time, edits []EditItem) (nutrition.FoodLog, error) {
+// portion is the share of the photographed food actually eaten: it scales the logged grams and nutrition, while
+// the scan itself (and the AI-vs-corrected accuracy metric) keeps describing the whole plate.
+func (s *Service) LogScan(ctx context.Context, uid, id uuid.UUID, meal string, date *time.Time, edits []EditItem, portion float64) (nutrition.FoodLog, error) {
 	var log nutrition.FoodLog
 	var ratios []float64
 	err := s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
@@ -610,8 +612,8 @@ func (s *Service) LogScan(ctx context.Context, uid, id uuid.UUID, meal string, d
 		}
 		resolved := make([]nutrition.ResolvedItem, len(items))
 		for i, it := range items {
-			resolved[i] = nutrition.ResolvedItem{FoodID: it.FoodID, Name: it.Name, Grams: it.Grams, Nutrition: it.Nutrition,
-				Estimated: it.Estimated, Box: it.Box}
+			resolved[i] = nutrition.ResolvedItem{FoodID: it.FoodID, Name: it.Name, Grams: kit.Round1(it.Grams * portion),
+				Nutrition: it.Nutrition.Scale(portion), Estimated: it.Estimated, Box: it.Box}
 			if it.AIOriginal != nil {
 				resolved[i].AIOriginal = it.AIOriginal
 				if it.AIOriginal.Kcal > 0 {
