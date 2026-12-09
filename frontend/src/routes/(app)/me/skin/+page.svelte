@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import AiSparkle from '#lib/components/brand/AiSparkle.svelte';
 	import { page } from '$app/state';
 	import { Droplet, Droplets, FlaskConical, ScanLine, Search } from '@lucide/svelte';
@@ -66,7 +67,7 @@
 	const tools = [
 		{ key: 'scan', icon: ScanLine, open: () => (scanOpen = true) },
 		{ key: 'conflicts', icon: FlaskConical, open: () => (conflictsOpen = true) },
-		{ key: 'products', icon: Search, open: () => ((dupesFor = null), (productsOpen = true)) }
+		{ key: 'products', icon: Search, open: () => goto('/me/skin/catalog') }
 	];
 </script>
 

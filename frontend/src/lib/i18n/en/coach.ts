@@ -61,5 +61,13 @@ export const coach = {
 	'coach.delete': 'Delete',
 	'coach.delete_confirm': 'Delete this chat?',
 	'coach.delete_named': 'Delete chat: {name}',
+	'coach.greeting.morning': 'Good morning',
+	'coach.greeting.afternoon': 'Good afternoon',
+	'coach.greeting.evening': 'Good evening',
+	'coach.greeting.night': 'Good evening',
+	'coach.greeting.morning_name': 'Good morning, {name}',
+	'coach.greeting.afternoon_name': 'Good afternoon, {name}',
+	'coach.greeting.evening_name': 'Good evening, {name}',
+	'coach.greeting.night_name': 'Good evening, {name}',
 	'coach.sources': 'Sources',
 };

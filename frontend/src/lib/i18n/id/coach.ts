@@ -63,5 +63,13 @@ export const coach: Record<keyof typeof en, string> = {
 	'coach.delete': 'Hapus',
 	'coach.delete_confirm': 'Hapus chat ini?',
 	'coach.delete_named': 'Hapus chat: {name}',
+	'coach.greeting.morning': 'Selamat pagi',
+	'coach.greeting.afternoon': 'Selamat siang',
+	'coach.greeting.evening': 'Selamat sore',
+	'coach.greeting.night': 'Selamat malam',
+	'coach.greeting.morning_name': 'Selamat pagi, {name}',
+	'coach.greeting.afternoon_name': 'Selamat siang, {name}',
+	'coach.greeting.evening_name': 'Selamat sore, {name}',
+	'coach.greeting.night_name': 'Selamat malam, {name}',
 	'coach.sources': 'Sumber',
 };

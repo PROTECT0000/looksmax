@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The coach chat screen. Used by /coach (a new draft chat) and /coach/[id] (an existing one).
 	import ModePicker from './ModePicker.svelte';
+	import AiSparkle from '#lib/components/brand/AiSparkle.svelte';
 	import HistoryDrawer from './HistoryDrawer.svelte';
 	import { page } from '$app/state';
 	import { goto, replaceState } from '$app/navigation';
@@ -14,6 +15,7 @@
 	import type { Photo } from '#lib/api/types.js';
 	import { t } from '#lib/i18n/i18n.svelte.js';
 	import { toast } from '#lib/components/ui/toast.svelte.js';
+	import { session } from '#lib/api/session.svelte.js';
 
 	let { id }: { id: string } = $props();
 
@@ -106,7 +108,12 @@
 		}
 	}
 
-	const suggestions = ['coach.suggest.protein', 'coach.suggest.skin', 'coach.suggest.bench'];
+	const greeting = $derived.by(() => {
+		const h = new Date().getHours();
+		const part = h >= 4 && h < 11 ? 'morning' : h >= 11 && h < 15 ? 'afternoon' : h >= 15 && h < 19 ? 'evening' : 'night';
+		const name = session.user?.display_name?.trim().split(/\s+/)[0];
+		return name ? t(`coach.greeting.${part}_name`, { name }) : t(`coach.greeting.${part}`);
+	});
 </script>
 
 <div class="sticky top-0 z-30 -mx-4 -mt-[max(env(safe-area-inset-top),16px)] mb-4 flex items-center gap-1 bg-bg/85 px-2 pt-[max(env(safe-area-inset-top),8px)] pb-2 backdrop-blur-xl">
@@ -145,18 +152,10 @@
 	{:else if chat.loadError}
 		<ErrorState error={chat.loadError} onretry={() => chat.load()} />
 	{:else if chat.messages.length === 0}
-		<div class="flex flex-col gap-3 pt-6">
-			<p class="text-[22px] leading-tight font-semibold tracking-tight">{t('coach.empty_chat_title')}</p>
-			<p class="text-sm text-muted">{t('coach.empty_chat_body')}</p>
-			<div class="mt-2 flex flex-col gap-2">
-				{#each suggestions as key (key)}
-					<button
-						type="button"
-						class="min-h-12 rounded-2xl bg-surface px-4 py-3 text-left text-[15px] leading-snug active:bg-surface-2"
-						onclick={() => send(t(key))}>{t(key)}</button
-					>
-				{/each}
-			</div>
+		<!-- Empty chat: just a time-of-day greeting, centered. -->
+		<div class="flex min-h-[55dvh] flex-col items-center justify-center gap-4 px-6 text-center">
+			<AiSparkle size={40} />
+			<p class="text-[26px] leading-tight font-semibold tracking-tight">{greeting}</p>
 		</div>
 	{:else}
 		{#each chat.messages as msg (msg.key)}
