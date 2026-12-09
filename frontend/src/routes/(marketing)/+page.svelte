@@ -3,18 +3,15 @@
 	import { Check, CircleCheck, Flame, ShieldCheck, Sigma, Lock, Wrench } from '@lucide/svelte';
 	import Logo from '#lib/components/brand/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
-	import SegmentedControl from '#lib/components/ui/SegmentedControl.svelte';
+	import LanguagePicker from '#lib/components/brand/LanguagePicker.svelte';
 	import TrendChart from '#lib/components/charts/TrendChart.svelte';
 	import Ring from '#lib/components/charts/Ring.svelte';
 	import FoodLensDemo from '#lib/components/landing/FoodLensDemo.svelte';
 	import FaceDemo from '#lib/components/landing/FaceDemo.svelte';
 	import { movingAverage, rollingBand, type TrendPoint } from '#lib/components/charts/util.js';
-	import { fmt, locale, setLocale, t } from '#lib/i18n/i18n.svelte.js';
-	import type { Locale } from '#lib/api/types.js';
+	import { fmt, t } from '#lib/i18n/i18n.svelte.js';
 	import { addDays, isoDate } from '#lib/util/date.js';
 
-	let lang = $state<Locale>(locale());
-	$effect(() => setLocale(lang));
 
 	// Placeholder weight series: 90 days, slow cut from ~78.6 kg with daily water noise.
 	const weight: TrendPoint[] = (() => {
@@ -56,16 +53,7 @@
 		<div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 md:px-8">
 			<a href="/" aria-label="Looksmax"><Logo /></a>
 			<div class="flex items-center gap-2">
-				<SegmentedControl
-					size="sm"
-					class="w-[104px]"
-					label={t('landing.language')}
-					options={[
-						{ value: 'en', label: 'EN' },
-						{ value: 'id', label: 'ID' }
-					]}
-					bind:value={lang}
-				/>
+				<LanguagePicker />
 				<a href="/login" class="hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold text-muted hover:text-text sm:inline-flex">
 					{t('landing.nav_login')}
 				</a>
