@@ -338,6 +338,16 @@ func (s *Service) applyStep(ctx context.Context, tx pgx.Tx, uid uuid.UUID, n int
 	return httpx.ErrNotFound
 }
 
+// ApplyStepTx validates and saves onboarding step n (1-7) for the user bound to tx and advances
+// onboarding_step, exactly like PUT /onboarding/steps/{n} (used by the HTTP handler and the demo seeder).
+func (s *Service) ApplyStepTx(ctx context.Context, tx pgx.Tx, uid uuid.UUID, n int, raw json.RawMessage) error {
+	if err := s.applyStep(ctx, tx, uid, n, raw); err != nil {
+		return err
+	}
+	_, err := tx.Exec(ctx, `UPDATE profiles SET onboarding_step = greatest(onboarding_step, $1), updated_at = now()`, n)
+	return err
+}
+
 func (s *Service) putStep(w http.ResponseWriter, r *http.Request) error {
 	n, err := strconv.Atoi(chi.URLParam(r, "n"))
 	if err != nil || n < 1 || n > 7 {
@@ -350,10 +360,7 @@ func (s *Service) putStep(w http.ResponseWriter, r *http.Request) error {
 	uid := httpx.UserID(r.Context())
 	var p profile.Profile
 	err = s.DB.WithUserTx(r.Context(), uid, func(tx pgx.Tx) error {
-		if err := s.applyStep(r.Context(), tx, uid, n, raw); err != nil {
-			return err
-		}
-		if _, err := tx.Exec(r.Context(), `UPDATE profiles SET onboarding_step = greatest(onboarding_step, $1), updated_at = now()`, n); err != nil {
+		if err := s.ApplyStepTx(r.Context(), tx, uid, n, raw); err != nil {
 			return err
 		}
 		var err error

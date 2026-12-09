@@ -2,6 +2,11 @@
 // by slug using the owner role, then embeds rows that lack an embedding when an embedding provider is configured.
 //
 //	seed [-dir ./seed] [-skip-embed]
+//
+// With -demo it instead (re)creates three demo accounts with ~60 days of history ending today (see demo.go).
+// The catalogs must already be seeded. No LLM or embedding API is called.
+//
+//	seed -demo [-demo-password ...] [-demo-domain looksmax.app] [-demo-days 60] [-demo-force]
 package main
 
 import (
@@ -82,11 +87,30 @@ func main() {
 	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, nil)))
 	dir := flag.String("dir", "seed", "directory with foods.json, hairstyles.json, exercises.json, skincare_products.json")
 	skipEmbed := flag.Bool("skip-embed", false, "do not compute embeddings")
+	demo := flag.Bool("demo", false, "seed the demo accounts (after the catalogs) instead of the catalogs")
+	demoPassword := flag.String("demo-password", envOr("DEMO_PASSWORD", defaultDemoPass), "password of every demo account (env DEMO_PASSWORD)")
+	demoDomain := flag.String("demo-domain", envOr("DEMO_EMAIL_DOMAIN", defaultDemoDomain), "email domain of the demo accounts (env DEMO_EMAIL_DOMAIN)")
+	demoDays := flag.Int("demo-days", defaultDemoHistory, "days of history to generate, ending today (Asia/Jakarta)")
+	demoForce := flag.Bool("demo-force", false, "also delete and recreate accounts with a demo email that were not created by the demo seeder")
 	flag.Parse()
+	if *demo {
+		if err := runDemo(context.Background(), demoOptions{Password: *demoPassword, Domain: *demoDomain, Days: *demoDays, Force: *demoForce}); err != nil {
+			slog.Error("demo seed failed", "err", err)
+			os.Exit(1)
+		}
+		return
+	}
 	if err := run(context.Background(), *dir, *skipEmbed); err != nil {
 		slog.Error("seed failed", "err", err)
 		os.Exit(1)
 	}
+}
+
+func envOr(key, def string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return def
 }
 
 func load[T any](dir, name string) ([]T, error) {
