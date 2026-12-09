@@ -1,9 +1,12 @@
 package hair
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/google/uuid"
+
+	"looksmax/internal/ai/prompts"
 )
 
 func TestValidateRec(t *testing.T) {
@@ -39,5 +42,33 @@ func TestAttributeSimilarity(t *testing.T) {
 	b := Hairstyle{Tags: []string{"long"}, Lengths: []string{"long"}}
 	if AttributeSimilarity(a, b) != 0 {
 		t.Fatal("disjoint = 0")
+	}
+}
+
+func TestPreviewQuota(t *testing.T) {
+	if PreviewQuotaExceeded("placeholder", 1000) {
+		t.Fatal("placeholder previews are not limited")
+	}
+	if PreviewQuotaExceeded("openrouter", PreviewDailyLimit-1) {
+		t.Fatal("under the limit")
+	}
+	if !PreviewQuotaExceeded("openrouter", PreviewDailyLimit) {
+		t.Fatal("at the limit")
+	}
+}
+
+func TestPreviewPrompt(t *testing.T) {
+	text, version, err := prompts.Render("hair_preview", map[string]any{"Name": "Textured crop", "Description": "Short textured top",
+		"Barber": "low taper; 2-3 cm on top", "Texture": "wavy"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"Textured crop", "low taper", "wavy hair texture", "Safety rules", "No text"} {
+		if !strings.Contains(text, want) {
+			t.Fatalf("prompt missing %q:\n%s", want, text)
+		}
+	}
+	if version != "hair_preview@v1" {
+		t.Fatal(version)
 	}
 }

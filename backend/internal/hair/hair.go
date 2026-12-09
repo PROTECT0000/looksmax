@@ -1,5 +1,5 @@
-// Package hair serves the hairstyle library (hybrid search, similar styles) and personalised recommendations
-// with barber cards.
+// Package hair serves the hairstyle library (hybrid search, similar styles), personalised recommendations
+// with barber cards and hairstyle try-on previews.
 package hair
 
 import (
@@ -23,8 +23,10 @@ import (
 	"looksmax/internal/app/kit"
 	"looksmax/internal/db"
 	"looksmax/internal/httpx"
+	"looksmax/internal/imagegen"
 	"looksmax/internal/jobs"
 	"looksmax/internal/llm"
+	"looksmax/internal/media"
 	"looksmax/internal/onboarding/profile"
 	"looksmax/internal/vectorsearch"
 )
@@ -41,6 +43,8 @@ type Service struct {
 	LLM    llm.Client
 	Search *vectorsearch.Searcher
 	Jobs   *jobs.Queue
+	Media  *media.Service
+	Images imagegen.Editor // hairstyle try-on; nil = offline placeholder
 	Log    *slog.Logger
 }
 
@@ -441,6 +445,8 @@ func (s *Service) Routes(r chi.Router) {
 	r.Post("/hair/recommendations", httpx.Handler(s.createRec))
 	r.Get("/hair/styles", httpx.Handler(s.styles))
 	r.Get("/hair/styles/{id}/similar", httpx.Handler(s.similar))
+	r.Post("/hair/styles/{id}/preview", httpx.Handler(s.createPreview))
+	r.Get("/hair/previews", httpx.Handler(s.listPreviews))
 }
 
 func (s *Service) getRec(w http.ResponseWriter, r *http.Request) error {

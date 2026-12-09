@@ -31,6 +31,7 @@ type Config struct {
 
 	LLM       LLMConfig
 	Embedding EmbeddingConfig
+	ImageGen  ImageGenConfig
 
 	AIDailyQuota  int // max LLM calls per user per day
 	WorkerCount   int
@@ -38,8 +39,8 @@ type Config struct {
 }
 
 type LLMConfig struct {
-	Provider          string            // anthropic | openai
-	BaseURL           string            // empty = provider default
+	Provider          string // anthropic | openai
+	BaseURL           string // empty = provider default
 	APIKey            string
 	Model             string            // default model for every task
 	ModelOverrides    map[string]string // task -> model, e.g. vision:..., classifier:...
@@ -59,6 +60,13 @@ type EmbeddingConfig struct {
 	Dim     int
 	// SendDimensions sends the "dimensions" request field (OpenAI text-embedding-3 can shorten to 1024).
 	SendDimensions bool
+}
+
+// ImageGenConfig configures the image-edit model (hairstyle try-on). An empty APIKey uses the offline placeholder.
+type ImageGenConfig struct {
+	BaseURL string // OpenRouter-compatible /chat/completions base
+	APIKey  string
+	Model   string
 }
 
 // Enabled reports whether an embedding provider is configured.
@@ -108,6 +116,11 @@ func Load() (Config, error) {
 			Model:          env("EMBEDDING_MODEL", "text-embedding-3-small"),
 			Dim:            envInt("EMBEDDING_DIM", 1024),
 			SendDimensions: envBool("EMBEDDING_SEND_DIMENSIONS", true),
+		},
+		ImageGen: ImageGenConfig{
+			BaseURL: env("IMAGEGEN_BASE_URL", "https://openrouter.ai/api/v1"),
+			APIKey:  env("IMAGEGEN_API_KEY", ""),
+			Model:   env("IMAGEGEN_MODEL", "google/gemini-3.1-flash-image"),
 		},
 		AIDailyQuota:  envInt("AI_DAILY_QUOTA", 200),
 		WorkerCount:   envInt("WORKER_COUNT", 4),

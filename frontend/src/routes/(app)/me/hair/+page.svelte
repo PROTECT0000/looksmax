@@ -12,6 +12,7 @@
 	import JobProgress from '#lib/components/ui/JobProgress.svelte';
 	import BarberCard from '#lib/components/me/hair/BarberCard.svelte';
 	import StyleLibrary from '#lib/components/me/hair/StyleLibrary.svelte';
+	import HairTryOn from '#lib/components/me/hair/HairTryOn.svelte';
 	import { api } from '#lib/api/client.js';
 	import { resource } from '#lib/api/resource.svelte.js';
 	import { JobRunner } from '#lib/api/job.svelte.js';
@@ -98,6 +99,7 @@
 				{#if current.hairstyle.maintenance}<Badge tone="neutral">{t('me.hair.maintenance', { level: tOr(`me.hair.maint.${current.hairstyle.maintenance}`, current.hairstyle.maintenance) })}</Badge>{/if}
 				{#each current.hairstyle.tags ?? [] as tag (tag)}<Badge tone="neutral" dot={false}>{tag}</Badge>{/each}
 			</div>
+			{#key current.hairstyle.id}<HairTryOn styleId={current.hairstyle.id} styleName={current.hairstyle.name} class="mt-4" />{/key}
 		</section>
 
 		<BarberCard card={current.barber_card} styleName={current.hairstyle.name} />

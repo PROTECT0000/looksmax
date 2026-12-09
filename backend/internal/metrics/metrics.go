@@ -61,6 +61,13 @@ var (
 		Namespace: ns, Name: "embedding_duration_seconds", Help: "Embedding request latency.",
 		Buckets: []float64{.01, .05, .1, .25, .5, 1, 2, 5},
 	}, []string{"model"})
+	ImageGenRequests = prometheus.NewCounterVec(prometheus.CounterOpts{
+		Namespace: ns, Name: "imagegen_requests_total", Help: "Image edit calls by provider, model, task and status (ok|error).",
+	}, []string{"provider", "model", "task", "status"})
+	ImageGenDuration = prometheus.NewHistogramVec(prometheus.HistogramOpts{
+		Namespace: ns, Name: "imagegen_duration_seconds", Help: "Image edit latency.",
+		Buckets: []float64{.05, .25, 1, 2, 5, 10, 20, 30, 60, 90, 120},
+	}, []string{"provider", "task"})
 
 	// Agent harness
 	AgentRuns = prometheus.NewCounterVec(prometheus.CounterOpts{
@@ -126,6 +133,7 @@ func init() {
 		HTTPRequests, HTTPDuration, HTTPInFlight,
 		JobsProcessed, JobDuration, JobQueueDepth,
 		LLMRequests, LLMDuration, LLMTimeToFirstToken, LLMTokens, LLMCostUSD, LLMStructuredRepairs, EmbeddingDuration,
+		ImageGenRequests, ImageGenDuration,
 		AgentRuns, AgentRunSteps, AgentRunDuration, AgentToolCalls, AgentToolDuration, SafetyFlags, PendingActions,
 		VectorSearchDuration,
 		Signups, OnboardingCompleted, TasksCompleted, FoodLensScans, FoodLensCorrection, WorkoutSessions, AnalyticsEvents,

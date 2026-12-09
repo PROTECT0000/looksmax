@@ -1,0 +1,18 @@
+Edit this photo of the user so they wear the hairstyle below. This is a realistic try-on preview for a haircut they are considering.
+
+Hairstyle: {{.Name}}
+Description: {{.Description}}
+{{- if .Barber}}
+Barber notes: {{.Barber}}
+{{- end}}
+
+Rules:
+- Change only the hair (cut, length, shape, texture and styling) to match the hairstyle. Keep the user's natural hair color{{if .Texture}} and their {{.Texture}} hair texture{{end}} unless the style requires otherwise.
+- Keep everything else exactly as it is: face, identity, facial features, skin and skin texture, expression, head pose, camera angle, framing, lighting, background and clothing.
+- Do not beautify, slim, smooth or otherwise alter the face or body. The person must be clearly recognizable as the same person.
+- Photorealistic result that looks like a real photo of the same moment, with a natural hairline and believable hair density for this person.
+- No text, captions, logos or watermarks. Output a single image with the same aspect ratio as the input.
+
+Return only the edited image; no written answer is needed.
+
+{{template "safety" .}}

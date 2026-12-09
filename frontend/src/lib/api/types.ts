@@ -79,7 +79,8 @@ export type PhotoKind =
 	| 'food'
 	| 'product'
 	| 'progress'
-	| 'chat';
+	| 'chat'
+	| 'hair_preview';
 
 export interface JobRef {
 	job_id: string;
@@ -307,6 +308,18 @@ export interface HairRecommendations {
 	styles: { hairstyle: Hairstyle; why: string; fit_score: number; barber_card: BarberCard; styling: string }[];
 	routine: { title: string; detail: string; frequency: string }[];
 	hairline_note?: string | null;
+}
+export interface HairPreview {
+	id: string;
+	hairstyle_id: string;
+	photo: Photo;
+	source_photo?: Photo | null;
+	provider: 'openrouter' | 'placeholder';
+	created_at: string;
+}
+export interface HairPreviews {
+	provider: 'openrouter' | 'placeholder';
+	previews: HairPreview[];
 }
 
 // Nutrition

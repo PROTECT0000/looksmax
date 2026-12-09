@@ -582,6 +582,17 @@ func TestDomainFlow(t *testing.T) {
 	}
 	styles := c.mustList("GET", "/hair/styles?q=fade&texture=straight", nil, 200)
 	c.mustList("GET", "/hair/styles/"+styles[0].(map[string]any)["id"].(string)+"/similar", nil, 200)
+	// Try-on preview (offline placeholder editor: no image API key in this config).
+	styleID := styles[0].(map[string]any)["id"].(string)
+	pj := c.must("POST", "/hair/styles/"+styleID+"/preview", map[string]any{}, 202)
+	pres := c.waitJob(pj["job_id"].(string))["result"].(map[string]any)["preview"].(map[string]any)
+	if pres["provider"] != "placeholder" || pres["photo"] == nil || pres["source_photo"] == nil {
+		t.Fatalf("preview %v", pres)
+	}
+	pl := c.must("GET", "/hair/previews?style_id="+styleID, nil, 200)
+	if pl["provider"] != "placeholder" || len(pl["previews"].([]any)) != 1 {
+		t.Fatalf("previews %v", pl)
+	}
 
 	// Workout
 	pg := c.must("GET", "/workout/program", nil, 200)

@@ -6,6 +6,7 @@
 	import EmptyState from '#lib/components/ui/EmptyState.svelte';
 	import ErrorState from '#lib/components/ui/ErrorState.svelte';
 	import Badge from '#lib/components/ui/Badge.svelte';
+	import HairTryOn from './HairTryOn.svelte';
 	import { api } from '#lib/api/client.js';
 	import type { Hairstyle } from '#lib/api/types.js';
 	import { t, tOr } from '#lib/i18n/i18n.svelte.js';
@@ -80,6 +81,7 @@
 		{#if picked.face_shapes?.length}
 			<p class="mt-3 text-[13px] text-muted">{t('me.hair.suits', { shapes: picked.face_shapes.map((s) => tOr(`me.shape.${s}`, s)).join(', ') })}</p>
 		{/if}
+		{#key picked.id}<HairTryOn styleId={picked.id} styleName={picked.name} class="mt-4" />{/key}
 		<h3 class="mt-6 mb-2 px-1 text-[13px] font-medium text-muted">{t('me.hair.similar')}</h3>
 		{#if similar === null}
 			<Skeleton class="h-32 w-full" rounded="rounded-[20px]" />

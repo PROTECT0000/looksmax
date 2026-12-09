@@ -23,6 +23,7 @@ import (
 	"looksmax/internal/db"
 	"looksmax/internal/foodlens"
 	"looksmax/internal/hair"
+	"looksmax/internal/imagegen"
 	"looksmax/internal/jobs"
 	"looksmax/internal/llm"
 	"looksmax/internal/media"
@@ -48,7 +49,9 @@ type Deps struct {
 	Tracker  analytics.Tracker
 	Registry *agent.Registry
 	Runner   agent.Runner // set by the integrator after agent.NewRunner
-	Logger   *slog.Logger
+	// ImageEditor edits images (hairstyle try-on); nil = built from Cfg.ImageGen (placeholder without an API key).
+	ImageEditor imagegen.Editor
+	Logger      *slog.Logger
 
 	once sync.Once
 	svc  *Services
@@ -96,7 +99,10 @@ func (d *Deps) Services() *Services {
 		s.Nutrition = &nutrition.Service{Cfg: d.Cfg, DB: d.DB, LLM: d.LLM, Search: s.Search, Media: s.Media, Jobs: s.Jobs, Tracker: d.Tracker, Log: log.With("module", "nutrition")}
 		s.FoodLens = &foodlens.Service{Cfg: d.Cfg, DB: d.DB, LLM: d.LLM, Search: s.Search, Media: s.Media, Nutrition: s.Nutrition, Tracker: d.Tracker, Log: log.With("module", "foodlens")}
 		s.Skincare = &skincare.Service{Cfg: d.Cfg, DB: d.DB, LLM: d.LLM, Search: s.Search, Media: s.Media, Jobs: s.Jobs, Tracker: d.Tracker, Log: log.With("module", "skincare")}
-		s.Hair = &hair.Service{DB: d.DB, LLM: d.LLM, Search: s.Search, Jobs: s.Jobs, Log: log.With("module", "hair")}
+		if d.ImageEditor == nil {
+			d.ImageEditor = imagegen.New(d.Cfg.ImageGen)
+		}
+		s.Hair = &hair.Service{DB: d.DB, LLM: d.LLM, Search: s.Search, Jobs: s.Jobs, Media: s.Media, Images: d.ImageEditor, Log: log.With("module", "hair")}
 		s.Workout = &workout.Service{DB: d.DB, LLM: d.LLM, Search: s.Search, Jobs: s.Jobs, Tracker: d.Tracker, Log: log.With("module", "workout"),
 			OnProgramChanged: plan.SyncWorkoutTasksTx}
 		s.Analysis = &analysis.Service{Cfg: d.Cfg, DB: d.DB, LLM: d.LLM, Search: s.Search, Media: s.Media, Jobs: s.Jobs, Tracker: d.Tracker, Log: log.With("module", "analysis")}
@@ -213,6 +219,7 @@ func RegisterJobs(d *Deps) {
 	q.Register(skincare.JobRoutine, s.Skincare.GenerateRoutine)
 	q.Register(skincare.JobProductScan, s.Skincare.ScanProduct)
 	q.Register(hair.JobRecommend, s.Hair.Recommend)
+	q.Register(hair.JobPreview, s.Hair.GeneratePreview)
 	q.Register(workout.JobProgram, s.Workout.GenerateProgram)
 	q.Register(memory.JobExtract, s.Memory.Extract)
 	q.Register(JobEmbedUser, func(ctx context.Context, job jobs.Job, _ jobs.Reporter) (any, error) {

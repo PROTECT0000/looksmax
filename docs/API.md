@@ -75,6 +75,8 @@ InsightKey ∈ `tasks, calories, macros, weight_trend, workouts_week, habit_grid
 `GET /hair/recommendations` → `{id, created_at, styles: [{hairstyle: Hairstyle, why, fit_score: 1-10, barber_card: {summary, top, sides, back, fade, clipper_guard, finish, ask_for}, styling}], routine: [{title, detail, frequency}], hairline_note?}` (404 if none)
 `POST /hair/recommendations` → `{job_id}`
 `GET /hair/styles?q=&texture=&face_shape=` → `[Hairstyle {id, slug, name, description, face_shapes, hair_textures, lengths, maintenance, tags}]`; `GET /hair/styles/{id}/similar`
+`POST /hair/styles/{id}/preview {photo_id?}` → 202 `{job_id}`; try-on: the user's front photo (given `photo_id`, kind `face_front|progress`, else the latest one) edited to wear the style. 422 `no_face_photo`, 429 `preview_quota` (10 model previews per user per UTC day; placeholder previews are free). Job result `{preview: HairPreview}`
+`GET /hair/previews?style_id=` → `{provider: "openrouter"|"placeholder", previews: [HairPreview {id, hairstyle_id, photo: Photo (kind hair_preview), source_photo: Photo?, provider, created_at}]}` (latest per style). Provider is `placeholder` (grayscale copy, no API call) until `IMAGEGEN_API_KEY` is set.
 
 ## Nutrition [B]
 `GET /nutrition/targets` → `Targets {goal, bmr, tdee, calories, protein_g, carbs_g, fat_g, fiber_g, sugar_limit_g, sodium_limit_mg}` (`sugar_limit_g` = 50, `sodium_limit_mg` = 2000: fixed WHO daily upper limits, not goals; ideal free sugar < 25 g); `POST /nutrition/targets/recompute {goal?}` → `Targets`
