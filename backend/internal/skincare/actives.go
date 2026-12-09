@@ -98,13 +98,16 @@ var CommonActives = []Active{
 }
 
 // SearchActives ranks actives for a query: name prefix, alias prefix, then substring matches.
-// With an empty query it lists the base actives (dropdown browsing). When the query names an active,
-// its common strengths follow it as separate suggestions ("Niacinamide 10%"); a trailing number in the
-// query ("niacinamide 10") narrows them to matching strengths.
+// Actives with common strengths are only suggested with a strength ("Niacinamide 10%"), never bare, so the
+// user always picks a concrete concentration; actives without strengths are suggested by name. An empty
+// query lists everything (dropdown browsing); a trailing number ("niacinamide 10") narrows the strengths.
 func SearchActives(q string, limit int) []Active {
 	q = strings.ToLower(strings.TrimSpace(q))
 	if q == "" {
-		out := append([]Active(nil), CommonActives...)
+		var out []Active
+		for _, a := range CommonActives {
+			out = append(out, expand(a, "")...)
+		}
 		if len(out) > limit {
 			out = out[:limit]
 		}
@@ -147,25 +150,36 @@ func SearchActives(q string, limit int) []Active {
 	sort.SliceStable(hits, func(i, j int) bool { return hits[i].score < hits[j].score })
 	var out []Active
 	for _, h := range hits {
-		if num == "" {
-			out = append(out, h.a)
-		}
-		for _, st := range h.a.Strengths {
-			if num != "" && !strings.HasPrefix(st, num) {
-				continue
-			}
-			v := h.a
-			v.Name = h.a.Name + " " + st
-			v.Strength = st
-			v.Strengths = nil
-			out = append(out, v)
-		}
+		out = append(out, expand(h.a, num)...)
 		if len(out) >= limit {
 			break
 		}
 	}
 	if len(out) > limit {
 		out = out[:limit]
+	}
+	return out
+}
+
+// expand turns an active into its suggestions: one per strength (filtered by the num prefix), or the bare
+// active when it has no common strengths.
+func expand(a Active, num string) []Active {
+	if len(a.Strengths) == 0 {
+		if num != "" {
+			return nil
+		}
+		return []Active{a}
+	}
+	var out []Active
+	for _, st := range a.Strengths {
+		if num != "" && !strings.HasPrefix(st, num) {
+			continue
+		}
+		v := a
+		v.Name = a.Name + " " + st
+		v.Strength = st
+		v.Strengths = nil
+		out = append(out, v)
 	}
 	return out
 }
