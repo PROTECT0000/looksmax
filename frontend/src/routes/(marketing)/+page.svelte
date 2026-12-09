@@ -57,7 +57,7 @@
 <div class="min-h-dvh bg-bg text-text [font-feature-settings:'cv11']">
 	<header data-theme="dark" class="sticky top-0 z-30 border-b border-white/10 bg-black/85 text-white backdrop-blur-xl">
 		<div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-5 md:px-8">
-			<a href="/" aria-label="Looksmax"><Logo /></a>
+			<a href="/" class="text-[22px] font-black tracking-[-0.02em] text-white uppercase">Looksmax</a>
 			<nav class="hidden items-center gap-8 md:flex" aria-label={t('landing.nav_label')}>
 				{#each nav as n (n.href)}
 					<a href={n.href} class="text-[14px] font-medium text-white/65 transition-colors hover:text-white">{t(n.key)}</a>
