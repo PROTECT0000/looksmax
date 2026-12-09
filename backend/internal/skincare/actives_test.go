@@ -11,6 +11,12 @@ func TestSearchActives(t *testing.T) {
 			t.Errorf("SearchActives(%q) first = %+v, want %s", q, got, want)
 		}
 	}
+	if got := SearchActives("niacinamide 10", 8); len(got) != 1 || got[0].Name != "Niacinamide 10%" {
+		t.Errorf("strength query: got %+v", got)
+	}
+	if got := SearchActives("tret", 8); len(got) != 4 || got[1].Name != "Tretinoin 0.025%" || got[0].Strength != "" {
+		t.Errorf("tret should list base + 3 strengths, got %+v", got)
+	}
 	if got := SearchActives("", 100); len(got) != len(CommonActives) {
 		t.Errorf("empty query should list every active, got %d", len(got))
 	}

@@ -1,6 +1,7 @@
 package skincare
 
 import (
+	"regexp"
 	"sort"
 	"strings"
 )
@@ -15,7 +16,32 @@ type Active struct {
 	Slot         string   `json:"slot"` // am | pm | both
 	Prescription bool     `json:"prescription,omitempty"`
 	Kind         string   `json:"kind"` // retinoid, exfoliant, antibacterial, brightening, soothing, hydrating, barrier, antioxidant, sunscreen, cleanser, other
+	// Strengths are common over-the-counter / prescribed concentrations, e.g. "0.025%".
+	Strengths []string `json:"strengths,omitempty"`
+	// Strength is set on a suggestion that names one concentration (Name then includes it, e.g. "Tretinoin 0.05%").
+	Strength string `json:"strength,omitempty"`
 }
+
+// commonStrengths are typical concentrations per active key.
+var commonStrengths = map[string][]string{
+	"tretinoin": {"0.025%", "0.05%", "0.1%"}, "adapalene": {"0.1%", "0.3%"}, "tazarotene": {"0.045%", "0.1%"}, "trifarotene": {"0.005%"},
+	"retinol": {"0.1%", "0.25%", "0.3%", "0.5%", "1%"}, "retinal": {"0.05%", "0.1%"}, "hpr": {"0.2%", "2%"}, "bakuchiol": {"0.5%", "1%"},
+	"azelaic_acid": {"10%", "15%", "20%"}, "salicylic_acid": {"0.5%", "1%", "2%"}, "glycolic_acid": {"5%", "7%", "10%"},
+	"lactic_acid": {"5%", "10%"}, "mandelic_acid": {"5%", "10%"}, "pha": {"5%", "10%"}, "benzoyl_peroxide": {"2.5%", "5%", "10%"},
+	"clindamycin": {"1%"}, "sulfur": {"3%", "10%"}, "tea_tree": {"5%"}, "niacinamide": {"2%", "5%", "10%"},
+	"vitamin_c": {"10%", "15%", "20%"}, "ethyl_ascorbic": {"10%", "15%"}, "ascorbyl_glucoside": {"2%", "5%"}, "sap": {"5%"},
+	"ferulic_acid": {"0.5%"}, "vitamin_e": {"1%"}, "tranexamic_acid": {"2%", "3%", "5%"}, "alpha_arbutin": {"1%", "2%"},
+	"kojic_acid": {"1%", "2%"}, "hydroquinone": {"2%", "4%"}, "panthenol": {"5%"}, "zinc_pca": {"1%"}, "hyaluronic_acid": {"1%", "2%"},
+	"urea": {"5%", "10%"}, "copper_peptides": {"1%"}, "peptides": {"5%", "10%"},
+}
+
+func init() {
+	for i := range CommonActives {
+		CommonActives[i].Strengths = commonStrengths[CommonActives[i].Key]
+	}
+}
+
+var strengthQueryRe = regexp.MustCompile(`\s*(\d+(?:[.,]\d*)?)\s*%?\s*$`)
 
 // CommonActives is the curated list behind GET /skincare/actives. English names; aliases cover common spellings,
 // abbreviations and Indonesian brand-agnostic names.
@@ -72,15 +98,22 @@ var CommonActives = []Active{
 }
 
 // SearchActives ranks actives for a query: name prefix, alias prefix, then substring matches.
+// With an empty query it lists the base actives (dropdown browsing). When the query names an active,
+// its common strengths follow it as separate suggestions ("Niacinamide 10%"); a trailing number in the
+// query ("niacinamide 10") narrows them to matching strengths.
 func SearchActives(q string, limit int) []Active {
 	q = strings.ToLower(strings.TrimSpace(q))
 	if q == "" {
-		// Browsing (dropdown opened without typing): the whole curated list in its natural order.
 		out := append([]Active(nil), CommonActives...)
 		if len(out) > limit {
 			out = out[:limit]
 		}
 		return out
+	}
+	num := ""
+	if m := strengthQueryRe.FindStringSubmatch(q); m != nil && strings.TrimSpace(q[:len(q)-len(m[0])]) != "" {
+		num = strings.ReplaceAll(m[1], ",", ".")
+		q = strings.TrimSpace(q[:len(q)-len(m[0])])
 	}
 	type scored struct {
 		a     Active
@@ -112,12 +145,27 @@ func SearchActives(q string, limit int) []Active {
 		}
 	}
 	sort.SliceStable(hits, func(i, j int) bool { return hits[i].score < hits[j].score })
-	if len(hits) > limit {
-		hits = hits[:limit]
+	var out []Active
+	for _, h := range hits {
+		if num == "" {
+			out = append(out, h.a)
+		}
+		for _, st := range h.a.Strengths {
+			if num != "" && !strings.HasPrefix(st, num) {
+				continue
+			}
+			v := h.a
+			v.Name = h.a.Name + " " + st
+			v.Strength = st
+			v.Strengths = nil
+			out = append(out, v)
+		}
+		if len(out) >= limit {
+			break
+		}
 	}
-	out := make([]Active, len(hits))
-	for i, h := range hits {
-		out[i] = h.a
+	if len(out) > limit {
+		out = out[:limit]
 	}
 	return out
 }

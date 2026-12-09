@@ -5,7 +5,7 @@
 	import { t, tOr } from '#lib/i18n/i18n.svelte.js';
 	import { debounce } from '#lib/util/haptics.js';
 
-	export type ActiveSuggestion = { key: string; name: string; category: string; slot: string; prescription?: boolean; kind: string };
+	export type ActiveSuggestion = { key: string; name: string; category: string; slot: string; prescription?: boolean; kind: string; strength?: string };
 	export type ProductSuggestion = { id: string; name: string; brand: string; category: string };
 	export type Picked = { name: string; category: string; product_id: string | null };
 
@@ -106,7 +106,7 @@
 	</button>
 	{#if open && options.length > 0}
 		<ul id="{id}-list" role="listbox" class="absolute inset-x-0 top-[calc(100%+6px)] z-30 max-h-72 overflow-y-auto rounded-2xl bg-surface-3 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.45)] ring-1 ring-border">
-			{#each options as o, i (o.type === 'active' ? `a-${o.a.key}` : `p-${o.p.id}`)}
+			{#each options as o, i (o.type === 'active' ? `a-${o.a.key}-${o.a.strength ?? ''}` : `p-${o.p.id}`)}
 				<!-- Keyboard selection is handled by the combobox input (arrows + Enter), as in the ARIA combobox pattern. -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<li
