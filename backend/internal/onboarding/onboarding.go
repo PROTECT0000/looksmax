@@ -498,7 +498,10 @@ func (s *Service) Baseline(ctx context.Context, job jobs.Job, rep jobs.Reporter)
 		go func() { defer wg.Done(); fn() }()
 	}
 	run(func() {
-		planID, err := s.Plan.Generate(ctx, uid, job.Locale)
+		// The plan is the most constrained output (4-14 tasks with strict schedules): at low effort it failed
+		// validation and fell back to the default plan, so it keeps fast output but its normal effort.
+		planCtx := llm.WithTuning(ctx, llm.Tuning{Fast: true})
+		planID, err := s.Plan.Generate(planCtx, uid, job.Locale)
 		mu.Lock()
 		if err != nil {
 			planErr = err
