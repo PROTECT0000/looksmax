@@ -14,6 +14,7 @@ services:
       APP_DOMAIN: ${APP_DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../../static:/srv/static:ro # unlisted files outside the synced deploy dir (see Caddyfile)
       - caddydata:/data
       - caddyconfig:/config
     depends_on: [api]

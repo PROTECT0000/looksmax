@@ -1,6 +1,20 @@
 # HTTPS via Let's Encrypt for the app domain and the media (S3) subdomain.
 {$APP_DOMAIN} {
 	encode zstd gzip
+	# Unlisted static pages (e.g. a shared slide deck): only /<8 alphanumerics>.html, served from
+	# /opt/looksmax/static on the host. No directory listing; a wrong name falls through to the app.
+	@unlisted {
+		path_regexp ^/[A-Za-z0-9]{8}\.html$
+		file {
+			root /srv/static
+		}
+	}
+	handle @unlisted {
+		root * /srv/static
+		header X-Robots-Tag "noindex, nofollow"
+		header Cache-Control "private, no-store"
+		file_server
+	}
 	# Grafana (served from /grafana, its own login).
 	handle /grafana* {
 		reverse_proxy grafana:3000
