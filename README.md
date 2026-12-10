@@ -3,7 +3,7 @@
 **An AI self-improvement coach for the face, skin, hair, nutrition and training.**
 Users upload a front and side photo, answer a short onboarding, and get a face analysis, a daily plan, a skincare routine, hairstyle suggestions, calorie targets with photo-based food logging, a training program, and a coach they can chat with. The coach searches the user's own history with vector search and changes their plan only after they approve.
 
-Live: **https://<your-domain>** · Mobile-first web app (installable PWA), UI in Indonesian and English.
+Mobile-first web app (installable PWA), UI in Indonesian and English.
 
 <p align="center">
   <img src="docs/screenshots/landing.png" width="220" alt="Landing page">
@@ -84,24 +84,9 @@ Safety rules are built into every prompt: no bone smashing, steroids/SARMs, DIY 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  B["Browser<br/>SvelteKit SPA"] -- HTTPS --> C["Caddy<br/>TLS + reverse proxy"]
-  subgraph VM["AWS EC2 t4g.micro (Jakarta) · Docker Compose"]
-    C --> A["Go API (chi)<br/>auth · modules · jobs · agent"]
-    C -- "/grafana" --> G[Grafana]
-    C -- "s3 subdomain (GET only)" --> S[(RustFS<br/>S3 photos)]
-    A --> P[("PostgreSQL 17<br/>pgvector · RLS")]
-    A --> S
-    PR[Prometheus] -- scrape /metrics --> A
-    PR --> NE[node exporter]
-    PR --> PE[postgres exporter]
-    G --> PR
-    G -- analytics views --> P
-  end
-  A -- HTTPS --> L["Anthropic API<br/>Claude Opus 5.5"]
-  A -- HTTPS --> O["OpenRouter<br/>embeddings · image model"]
-```
+![Looksmax architecture: users reach Caddy on an AWS EC2 t4g.micro in Jakarta through Cloudflare DNS; Docker Compose runs Caddy, the Go API, PostgreSQL 17 with pgvector and row-level security, RustFS for photos, and Prometheus, Grafana and exporters; the API calls the Anthropic API and OpenRouter; the developer deploys over SSH.](docs/architecture.png)
+
+Solid lines carry traffic or data; dashed lines are DNS lookups, metric scraping and deployment.
 
 - The Go binary embeds the compiled SPA and serves it next to the JSON API under `/api`.
 - Long AI work (analysis, plans, routines, programs, try-on) runs as **jobs** in a Postgres-backed queue; the client polls `GET /api/jobs/{id}` and shows progress stages.
@@ -156,7 +141,7 @@ HTTP metrics are labelled with the chi route pattern, never the raw path. Produc
 
 ## Infrastructure and deployment
 
-Production runs on one **AWS EC2 t4g.micro** (2 Arm vCPUs, 1 GiB RAM, 2 GiB swap) in `ap-southeast-3` (Jakarta) with an Elastic IP. Cloudflare DNS points `<your-domain>` and `s3.<your-domain>` at it (DNS only), and Caddy obtains Let's Encrypt certificates.
+Production runs on one **AWS EC2 t4g.micro** (2 Arm vCPUs, 1 GiB RAM, 2 GiB swap) in `ap-southeast-3` (Jakarta) with an Elastic IP. Cloudflare DNS points the app domain and its `s3.` subdomain at it (DNS only), and Caddy obtains Let's Encrypt certificates.
 
 `deploy/prod/docker-compose.yml` runs Caddy, the API, PostgreSQL, RustFS, Prometheus, Grafana, the node exporter and the postgres exporter, each with a memory limit sized for the small instance.
 
