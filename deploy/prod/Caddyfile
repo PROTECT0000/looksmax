@@ -26,3 +26,8 @@ s3.{$APP_DOMAIN} {
 	}
 	respond 405
 }
+
+# The first deployment used an sslip.io name for the Elastic IP; keep old links working.
+15-232-237-145.sslip.io {
+	redir https://{$APP_DOMAIN}{uri} permanent
+}
