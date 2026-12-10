@@ -1,6 +1,7 @@
 package plan
 
 import (
+	"fmt"
 	"testing"
 	"time"
 )
@@ -99,5 +100,59 @@ func TestValidatePlan(t *testing.T) {
 func TestDefaultWeekdays(t *testing.T) {
 	if got := DefaultWeekdays(3); len(got) != 3 || got[0] != 1 || got[2] != 5 {
 		t.Fatalf("%v", got)
+	}
+}
+
+func TestScheduleNormalized(t *testing.T) {
+	cases := []struct {
+		in   Schedule
+		want Schedule
+		ok   bool
+	}{
+		{Schedule{Type: "daily"}, Schedule{Type: "daily"}, true},
+		{Schedule{Type: "Daily "}, Schedule{Type: "daily"}, true},
+		{Schedule{Type: "weekly", Days: []int{5, 2, 2}}, Schedule{Type: "weekly", Days: []int{2, 5}}, true},
+		{Schedule{Type: "weekly", Days: []int{0, 3}}, Schedule{Type: "weekly", Days: []int{3, 7}}, true},
+		{Schedule{Days: []int{2, 4}}, Schedule{Type: "weekly", Days: []int{2, 4}}, true},
+		{Schedule{Type: "weekly", Days: []int{1, 2, 3, 4, 5, 6, 7}}, Schedule{Type: "daily"}, true},
+		{Schedule{Type: "weekly"}, Schedule{}, false},
+		{Schedule{Type: "weekly", Days: []int{8, 9}}, Schedule{}, false},
+		{Schedule{Type: "monthly"}, Schedule{}, false},
+	}
+	for _, c := range cases {
+		got, ok := c.in.Normalized()
+		if ok != c.ok {
+			t.Errorf("%+v: ok=%v, want %v", c.in, ok, c.ok)
+			continue
+		}
+		if ok && (got.Type != c.want.Type || fmt.Sprint(got.Days) != fmt.Sprint(c.want.Days)) {
+			t.Errorf("%+v: got %+v, want %+v", c.in, got, c.want)
+		}
+		if ok && !got.Valid() {
+			t.Errorf("%+v: normalized schedule %+v is not valid", c.in, got)
+		}
+	}
+}
+
+func TestNormalizePlanDropsUnrecoverableTasks(t *testing.T) {
+	task := func(title string, s Schedule) TaskSpec {
+		return TaskSpec{Module: "skin", Title: title, Slot: "pm", Schedule: s, XP: 10}
+	}
+	g := &genPlan{Summary: Summary{Headline: "Plan"}, Tasks: []TaskSpec{
+		task("Cleanse", Schedule{Type: "daily"}),
+		task("Moisturise", Schedule{Type: "daily"}),
+		task("Sunscreen", Schedule{Type: "daily"}),
+		task("Exfoliate", Schedule{Type: "weekly", Days: []int{0, 3}}),
+		task("Broken", Schedule{Type: "weekly"}),
+	}}
+	NormalizePlan(g)
+	if len(g.Tasks) != 4 {
+		t.Fatalf("tasks = %d, want 4 (unrecoverable one dropped)", len(g.Tasks))
+	}
+	if fmt.Sprint(g.Tasks[3].Schedule.Days) != "[3 7]" {
+		t.Fatalf("exfoliate days = %v, want [3 7]", g.Tasks[3].Schedule.Days)
+	}
+	if err := ValidatePlan(g, 20); err != nil {
+		t.Fatalf("normalized plan should validate: %v", err)
 	}
 }

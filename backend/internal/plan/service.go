@@ -516,6 +516,21 @@ type genPlan struct {
 	Tasks   []TaskSpec `json:"tasks"`
 }
 
+// NormalizePlan fixes recoverable schedule slips in place and drops the tasks whose schedule cannot be recovered,
+// so one malformed task does not throw away an otherwise valid personal plan. ValidatePlan still enforces 4-14 tasks.
+func NormalizePlan(g *genPlan) {
+	kept := g.Tasks[:0]
+	for _, t := range g.Tasks {
+		sch, ok := t.Schedule.Normalized()
+		if !ok {
+			continue
+		}
+		t.Schedule = sch
+		kept = append(kept, t)
+	}
+	g.Tasks = kept
+}
+
 // ValidatePlan checks the generated plan: 4-14 tasks, valid specs, daily load within the user's minutes budget.
 func ValidatePlan(g *genPlan, dailyMinutes int) error {
 	if strings.TrimSpace(g.Summary.Headline) == "" {
@@ -620,7 +635,7 @@ func (s *Service) Generate(ctx context.Context, uid uuid.UUID, locale string) (u
 		User: llm.UserText(fmt.Sprintf("Latest face analysis: %s\nSkincare routine: %s\nWorkout program days: %s\n\nBuild the 4-week plan.",
 			report, orNone(strings.Join(routine, "; ")), orNone(strings.Join(program, ", ")))),
 		MaxTokens: 6000, Effort: llm.EffortMedium,
-	}, &out, func(g *genPlan) error { return ValidatePlan(g, p.DailyMinutes) })
+	}, &out, func(g *genPlan) error { NormalizePlan(g); return ValidatePlan(g, p.DailyMinutes) })
 	version := res.PromptVersion
 	if err != nil {
 		if errors.Is(err, llm.ErrQuotaExceeded) {

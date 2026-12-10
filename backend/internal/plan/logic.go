@@ -4,6 +4,8 @@ package plan
 
 import (
 	"math"
+	"sort"
+	"strings"
 	"time"
 
 	"looksmax/internal/app/kit"
@@ -32,6 +34,37 @@ func (s Schedule) Due(date time.Time) bool {
 }
 
 // Valid reports whether the schedule is well formed.
+// Normalized repairs common model slips in a schedule: a missing or differently cased type when days are given,
+// Sunday written as 0, duplicates and order. ok is false when no valid schedule can be recovered.
+func (s Schedule) Normalized() (Schedule, bool) {
+	t := strings.ToLower(strings.TrimSpace(s.Type))
+	if t == "daily" {
+		return Schedule{Type: "daily"}, true
+	}
+	if len(s.Days) == 0 { // weekly (or an unknown type) needs days
+		return s, false
+	}
+	seen := map[int]bool{}
+	var days []int
+	for _, d := range s.Days {
+		if d == 0 {
+			d = 7
+		}
+		if d >= 1 && d <= 7 && !seen[d] {
+			seen[d] = true
+			days = append(days, d)
+		}
+	}
+	if len(days) == 0 {
+		return s, false
+	}
+	if len(days) == 7 {
+		return Schedule{Type: "daily"}, true
+	}
+	sort.Ints(days)
+	return Schedule{Type: "weekly", Days: days}, true
+}
+
 func (s Schedule) Valid() bool {
 	switch s.Type {
 	case "daily":
