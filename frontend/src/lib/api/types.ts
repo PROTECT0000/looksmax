@@ -583,6 +583,13 @@ export interface Memory {
 	source: string;
 	created_at: string;
 }
+export interface Note {
+	id: string;
+	title: string;
+	body: string;
+	created_at: string;
+	updated_at: string;
+}
 export interface SearchHit {
 	kind: string;
 	source_id: string;

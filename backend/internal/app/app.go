@@ -28,6 +28,7 @@ import (
 	"looksmax/internal/llm"
 	"looksmax/internal/media"
 	"looksmax/internal/memory"
+	"looksmax/internal/notes"
 	"looksmax/internal/nutrition"
 	"looksmax/internal/onboarding"
 	"looksmax/internal/plan"
@@ -71,6 +72,7 @@ type Services struct {
 	Plan       *plan.Service
 	Dashboard  *dashboard.Service
 	Memory     *memory.Service
+	Notes      *notes.Service
 	Search2    *search.Service
 	Progress   *progress.Service
 	Onboarding *onboarding.Service
@@ -109,6 +111,7 @@ func (d *Deps) Services() *Services {
 		s.Plan = &plan.Service{DB: d.DB, LLM: d.LLM, Jobs: s.Jobs, Tracker: d.Tracker, Log: log.With("module", "plan")}
 		s.Dashboard = &dashboard.Service{DB: d.DB}
 		s.Memory = &memory.Service{DB: d.DB, LLM: d.LLM, Search: s.Search, Log: log.With("module", "memory")}
+		s.Notes = &notes.Service{DB: d.DB, Search: s.Search, Log: log.With("module", "notes")}
 		s.Search2 = &search.Service{DB: d.DB, Search: s.Search, Tracker: d.Tracker}
 		s.Progress = &progress.Service{DB: d.DB, Media: s.Media, Analysis: s.Analysis}
 		s.Onboarding = &onboarding.Service{DB: d.DB, Jobs: s.Jobs, Tracker: d.Tracker, Log: log.With("module", "onboarding"), Analysis: s.Analysis,
@@ -200,6 +203,7 @@ func Mount(r chi.Router, d *Deps) {
 	s.Progress.Routes(r)
 	s.Coach.Routes(r)
 	s.Memory.Routes(r)
+	s.Notes.Routes(r)
 	s.Search2.Routes(r)
 }
 

@@ -128,6 +128,7 @@ var rlsTables = []tableCase{
 	{name: "food_logs", insert: "INSERT INTO food_logs (user_id, meal, source) VALUES ($1, 'lunch', 'manual')"},
 	{name: "food_log_items", parent: "food_log", insert: "INSERT INTO food_log_items (user_id, food_log_id, name, grams, kcal, protein_g, carbs_g, fat_g) VALUES ($1, $2, 'rice', 100, 130, 2.7, 28, 0.3)"},
 	{name: "workout_sessions", insert: "INSERT INTO workout_sessions (user_id) VALUES ($1)"},
+	{name: "notes", insert: "INSERT INTO notes (user_id, title, body) VALUES ($1, 'private', 'my private note')"},
 	{name: "user_memories", insert: "INSERT INTO user_memories (user_id, kind, content) VALUES ($1, 'preference', 'prefers morning workouts')"},
 	{name: "conversations", insert: "INSERT INTO conversations (user_id) VALUES ($1)"},
 	{name: "messages", parent: "conversation", insert: "INSERT INTO messages (user_id, conversation_id, seq, role, content) VALUES ($1, $2, (SELECT coalesce(max(seq), 0) + 1 FROM messages WHERE conversation_id = $2), 'user', '[]')"},

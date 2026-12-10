@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Brain, ChartLine, Droplets, Flame, ScanFace, Scissors, Search, Settings } from '@lucide/svelte';
+	import { Brain, ChartLine, Droplets, Flame, NotebookPen, ScanFace, Scissors, Search, Settings } from '@lucide/svelte';
 	import Header from '#lib/components/ui/Header.svelte';
 	import IconButton from '#lib/components/ui/IconButton.svelte';
 	import ListGroup from '#lib/components/ui/ListGroup.svelte';
@@ -38,6 +38,7 @@
 		{ href: '/me/progress', key: 'progress', icon: ChartLine },
 		{ href: '/me/skin', key: 'skin', icon: Droplets },
 		{ href: '/me/hair', key: 'hair', icon: Scissors },
+		{ href: '/me/notes', key: 'notes', icon: NotebookPen },
 		{ href: '/me/memory', key: 'memory', icon: Brain },
 		{ href: '/me/search', key: 'search', icon: Search }
 	];
