@@ -1,7 +1,6 @@
 <script lang="ts">
 	// Landing page: the only full-width, responsive page. Mocks use AI-generated photos and placeholder data.
 	import { Check, CircleCheck, Flame, ShieldCheck, Sigma, Lock, Wrench } from '@lucide/svelte';
-	import Logo from '#lib/components/brand/Logo.svelte';
 	import Button from '#lib/components/ui/Button.svelte';
 	import TrendChart from '#lib/components/charts/TrendChart.svelte';
 	import Ring from '#lib/components/charts/Ring.svelte';

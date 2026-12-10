@@ -39,7 +39,7 @@
 
 <div class="flex min-h-[calc(100dvh-48px)] flex-col">
 	<div class="flex h-14 items-center justify-between">
-		<a href="/" aria-label="Looksmax"><Logo size={28} /></a>
+		<a href="/"><Logo size={22} /></a>
 		<SegmentedControl
 			size="sm"
 			class="w-[96px]"
