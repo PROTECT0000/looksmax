@@ -210,3 +210,7 @@ deploy/              Prometheus, Grafana provisioning, production compose, Caddy
 scripts/             rls-proof.sh
 docs/                API contract and screenshots
 ```
+
+## License
+
+[MIT](LICENSE)
