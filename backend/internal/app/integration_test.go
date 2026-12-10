@@ -225,12 +225,12 @@ func fakeHandler(req llm.Request) (*llm.Response, error) {
 					"reason": "More steps."})), nil
 			}
 			if b.Type == llm.BlockToolResult && b.ToolResult.ToolUseID == "t-plan" {
-				return llmtest.Text("Logged your meal and proposed an evening walk."), nil
+				return llmtest.Text("Your meal is ready to review and I proposed an evening walk."), nil
 			}
 		}
 		return llmtest.ToolCall(
 			llmtest.Use("t-tasks", "get_today_tasks", map[string]any{}),
-			llmtest.Use("t-log", "log_food", map[string]any{"meal": "lunch", "items": []any{map[string]any{"name": "nasi goreng", "grams": 200}}}),
+			llmtest.Use("t-log", "prepare_food_log", map[string]any{"meal": "lunch", "items": []any{map[string]any{"name": "nasi goreng", "grams": 200}}}),
 		), nil
 	}
 	return nil, fmt.Errorf("unexpected task %q", req.Task)
@@ -682,12 +682,17 @@ func TestDomainFlow(t *testing.T) {
 	if convs[0].(map[string]any)["title"] != "I had nasi goreng for lunch" {
 		t.Fatalf("title %v", convs[0])
 	}
-	// Undo the coach food log.
-	var logID string
+	// The coach only prepares a meal draft: nothing is logged until the user saves it in Nutrition.
+	var coachLogs int
 	_ = database.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
-		return tx.QueryRow(ctx, `SELECT id FROM food_logs WHERE source = 'coach' AND deleted_at IS NULL`).Scan(&logID)
+		return tx.QueryRow(ctx, `SELECT count(*) FROM food_logs WHERE source = 'coach'`).Scan(&coachLogs)
 	})
-	c.must("POST", "/coach/undo", map[string]any{"kind": "food_log", "target_id": logID}, 204)
+	if coachLogs != 0 {
+		t.Fatalf("coach wrote %d food logs; it must only prepare a draft", coachLogs)
+	}
+	if raw, _ := json.Marshal(msgs[1]); !bytes.Contains(raw, []byte(`"food_draft"`)) {
+		t.Fatalf("assistant message has no food_draft card: %s", raw)
+	}
 
 	// Memory
 	mem := d.Services().Memory

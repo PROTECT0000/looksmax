@@ -436,6 +436,13 @@ export interface FoodScan {
 	totals: Macros;
 	day: { target_kcal: number; consumed_kcal: number; remaining_kcal: number };
 }
+/** A meal the coach prepared but did not save (card kind "food_draft"); the user reviews and saves it in Nutrition. */
+export interface FoodDraft {
+	meal: Meal;
+	date: string;
+	items: { food_id: string | null; name: string; grams: number; nutrition: Macros; estimated: boolean }[];
+	totals: Macros;
+}
 export interface FoodLensEdit {
 	id: string;
 	name: string;

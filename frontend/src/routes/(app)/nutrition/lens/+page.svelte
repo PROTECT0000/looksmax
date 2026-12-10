@@ -11,6 +11,7 @@
 	import ChoiceChips from '#lib/components/ui/ChoiceChips.svelte';
 	import PhotoCapture from '#lib/components/ui/PhotoCapture.svelte';
 	import ErrorState from '#lib/components/ui/ErrorState.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
 	import Ring from '#lib/components/charts/Ring.svelte';
 	import MacroBar from '#lib/components/charts/MacroBar.svelte';
 	import VisionOverlay from '#lib/components/vision/VisionOverlay.svelte';
@@ -29,8 +30,10 @@
 	import { isoDate } from '#lib/util/date.js';
 	import type { Annotation, Box, Food, FoodLensEdit, FoodLensItem, FoodLog, FoodScan, Meal, Photo } from '#lib/api/types.js';
 
-	type Phase = 'capture' | 'scanning' | 'review' | 'error';
-	let phase = $state<Phase>('capture');
+	type Phase = 'loading' | 'capture' | 'scanning' | 'review' | 'error';
+	// ?scan=<id> opens a scan made elsewhere (e.g. a Food Lens card in the coach) for review before saving.
+	const openScanId = new URL(location.href).searchParams.get('scan');
+	let phase = $state<Phase>(openScanId ? 'loading' : 'capture');
 	let photo = $state<Photo | null>(null);
 	let stage = $state('detecting');
 	let stageMsg = $state('');
@@ -56,6 +59,24 @@
 	let editVersion = 0;
 
 	track('feature_opened', { feature: 'foodlens' });
+
+	if (openScanId) {
+		api
+			.get<FoodScan>(`/foodlens/scans/${openScanId}`)
+			.then(async (s) => {
+				if (s.status === 'logged') {
+					toast.show(t('lens.already_saved'));
+					await goto('/nutrition', { replaceState: true });
+					return;
+				}
+				applyScan(s);
+				phase = 'review';
+			})
+			.catch((e) => {
+				scanError = e;
+				phase = 'error';
+			});
+	}
 	onDestroy(() => {
 		ctrl?.abort();
 		recalc.cancel();
@@ -243,7 +264,10 @@
 
 <Header title={t('capture.foodlens')} back="/nutrition" subtitle={phase === 'capture' ? t('lens.subtitle') : undefined} />
 
-{#if phase === 'capture'}
+{#if phase === 'loading'}
+	<Skeleton class="aspect-[4/5] w-full" rounded="rounded-[var(--radius-card)]" />
+	<Skeleton class="mt-4 h-24 w-full" rounded="rounded-2xl" />
+{:else if phase === 'capture'}
 	<PhotoCapture kind="food" facing="environment" aspect="4 / 5" label={t('lens.capture_label')} hint={t('lens.capture_hint')} onuploaded={startScan} />
 	<ul class="mt-5 flex flex-col gap-2 px-1 text-[13px] text-muted">
 		<li>{t('lens.tip_1')}</li>

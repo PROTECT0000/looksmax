@@ -178,6 +178,7 @@ export const core: Record<keyof typeof en, string> = {
 	'tool.check_ingredient_conflicts': 'Mengecek bentrokan bahan…',
 	'tool.analyze_food_photo': 'Menganalisis foto makananmu…',
 	'tool.log_food': 'Mencatat makananmu…',
+	'tool.prepare_food_log': 'Menyiapkan makananmu…',
 	'tool.propose_plan_change': 'Menyusun usulan perubahan rencana…',
 	'tool.propose_routine_change': 'Menyusun usulan perubahan rutinitas…',
 	'tool.generic': 'Sedang memproses…'

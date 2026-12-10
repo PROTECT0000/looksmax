@@ -6,10 +6,11 @@
 	import ToolChips from './ToolChips.svelte';
 	import ActionCard from './ActionCard.svelte';
 	import FoodScanCard from './FoodScanCard.svelte';
+	import FoodDraftCard from './FoodDraftCard.svelte';
 	import SafetyNotice from './SafetyNotice.svelte';
 	import UndoChip from './UndoChip.svelte';
 	import type { Block, Chat, ToolBlock, UIMessage } from './chat.svelte.js';
-	import type { FoodScan } from '#lib/api/types.js';
+	import type { FoodDraft, FoodScan } from '#lib/api/types.js';
 	import { t } from '#lib/i18n/i18n.svelte.js';
 
 	let { msg, chat }: { msg: UIMessage; chat: Chat } = $props();
@@ -59,6 +60,8 @@
 			{:else if g.block.type === 'card'}
 				{#if g.block.kind === 'food_scan' && g.block.data && typeof g.block.data === 'object'}
 					<FoodScanCard scan={g.block.data as FoodScan} />
+				{:else if g.block.kind === 'food_draft' && g.block.data && typeof g.block.data === 'object'}
+					<FoodDraftCard draft={g.block.data as FoodDraft} />
 				{/if}
 			{:else if g.block.type === 'sources'}
 				<Sources items={g.block.items} cited={g.block.cited} />

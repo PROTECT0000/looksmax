@@ -9,7 +9,6 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"looksmax/internal/agent"
-	"looksmax/internal/analytics"
 	"looksmax/internal/app/kit"
 	"looksmax/internal/onboarding/profile"
 )
@@ -91,8 +90,8 @@ func (s *Service) Tools() []agent.Tool {
 				})
 				return agent.ToolResult{Content: out}, err
 			}),
-		agent.NewTool(agent.Spec{Name: "log_food", Label: "Logging your meal", Kind: agent.KindWrite, Approval: agent.ApprovalAuto,
-			Description: "Log a meal to the user's food diary. Items are matched to the catalog and nutrition is computed by the app. If an item does not match, nothing is logged and suggestions are returned: call again with food_id from the suggestions or search_foods. The user can undo."},
+		agent.NewTool(agent.Spec{Name: "prepare_food_log", Label: "Preparing your meal", Kind: agent.KindCompute,
+			Description: "Prepare a meal entry from what the user said they ate. Items are matched to the catalog and nutrition is computed by the app. It does NOT save anything: the reply shows a card that opens the Nutrition screen, where the user reviews portions and saves. If an item does not match, nothing is prepared and suggestions are returned: call again with food_id from the suggestions or search_foods."},
 			func(ctx context.Context, env agent.ToolEnv, in logFoodIn) (agent.ToolResult, error) {
 				if !kit.OneOf(in.Meal, Meals...) || len(in.Items) == 0 || len(in.Items) > 20 {
 					return agent.ToolResult{}, fmt.Errorf("%w: meal and 1-20 items are required", agent.ErrInvalidInput)
@@ -109,10 +108,7 @@ func (s *Service) Tools() []agent.Tool {
 					}
 					refs = append(refs, ref)
 				}
-				var (
-					res agent.ToolResult
-					log FoodLog
-				)
+				var res agent.ToolResult
 				err := env.Tx(ctx, func(tx pgx.Tx) error {
 					tz := profile.Timezone(ctx, tx)
 					date, err := kit.DateOr(in.Date, kit.LocalToday(s.now(), tz))
@@ -132,41 +128,51 @@ func (s *Service) Tools() []agent.Tool {
 							}
 							sugg = append(sugg, map[string]any{"name": u.Name, "options": opts})
 						}
-						res.Content = map[string]any{"logged": false, "reason": "some items did not match the catalog", "unmatched": sugg}
+						res.Content = map[string]any{"prepared": false, "reason": "some items did not match the catalog", "unmatched": sugg}
 						return nil
 					}
-					id, err := s.CreateLogTx(ctx, tx, env.UserID, tz, CreateLogInput{Meal: in.Meal, Date: date, Source: "coach", Items: items})
-					if err != nil {
-						return err
+					draft := FoodDraft{Meal: in.Meal, Date: date.Format(kit.DateLayout), Items: make([]DraftItem, 0, len(items))}
+					for _, it := range items {
+						draft.Items = append(draft.Items, DraftItem{FoodID: it.FoodID, Name: it.Name, Grams: it.Grams, Nutrition: it.Nutrition.Round(), Estimated: it.Estimated})
+						draft.Totals = draft.Totals.Add(it.Nutrition)
 					}
-					logs, err := LoadLogsTx(ctx, tx, "l.id = $1", id)
-					if err != nil || len(logs) == 0 {
-						return err
-					}
-					log = logs[0]
+					draft.Totals = draft.Totals.Round()
 					dayTotals, err := DayTotalsTx(ctx, tx, date)
 					if err != nil {
 						return err
 					}
-					tgt, _ := LatestTargets(ctx, tx)
-					content := map[string]any{"logged": true, "food_log_id": id, "meal": in.Meal, "date": date.Format(kit.DateLayout),
-						"items": log.Items, "totals": log.Totals, "day_totals": dayTotals}
-					if tgt != nil {
-						content["day_remaining_kcal"] = kit.Round1(float64(tgt.Calories) - dayTotals.Kcal)
+					content := map[string]any{"saved": false, "meal": draft.Meal, "date": draft.Date, "items": draft.Items, "totals": draft.Totals,
+						"day_totals_before": dayTotals,
+						"note": "Not saved yet. The card opens the Nutrition screen, where the user checks the portions and saves the meal. Do not say it was logged."}
+					if tgt, _ := LatestTargets(ctx, tx); tgt != nil {
+						content["day_remaining_kcal_if_saved"] = kit.Round1(float64(tgt.Calories) - dayTotals.Kcal - draft.Totals.Kcal)
 					}
-					res = agent.ToolResult{Content: content, Undo: &agent.UndoRef{Kind: UndoFoodLog, TargetID: id},
-						Display: agent.Card{Kind: "food_log", Data: log}}
+					res = agent.ToolResult{Content: content, Display: agent.Card{Kind: "food_draft", Data: draft}}
 					return nil
 				})
-				if err == nil && log.ID != uuid.Nil {
-					s.Tracker.Track(ctx, &env.UserID, analytics.EventFoodLogged, map[string]any{"source": "coach", "items": len(log.Items)})
-				}
 				return res, err
 			}),
 	}
 }
 
-// Register adds tools and undo executors.
+// FoodDraft is a meal the coach prepared but did not save; the user reviews and saves it in Nutrition.
+type FoodDraft struct {
+	Meal   string      `json:"meal"`
+	Date   string      `json:"date"`
+	Items  []DraftItem `json:"items"`
+	Totals Macros      `json:"totals"`
+}
+
+// DraftItem is one catalog-matched item of a FoodDraft.
+type DraftItem struct {
+	FoodID    *uuid.UUID `json:"food_id"`
+	Name      string     `json:"name"`
+	Grams     float64    `json:"grams"`
+	Nutrition Macros     `json:"nutrition"`
+	Estimated bool       `json:"estimated"`
+}
+
+// Register adds tools and undo executors. The food-log undo stays registered for undo chips in older chats.
 func (s *Service) Register(reg *agent.Registry) {
 	reg.Register(s.Tools()...)
 	reg.RegisterUndo(UndoFoodLog, func(ctx context.Context, env agent.ToolEnv, id uuid.UUID) error {

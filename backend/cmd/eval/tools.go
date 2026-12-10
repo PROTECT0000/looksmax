@@ -34,7 +34,7 @@ var toolDescriptions = map[string]string{
 	"compute_nutrition_targets":  "Compute daily calorie and macro targets from the user's profile and goal, with safety floors applied.",
 	"check_ingredient_conflicts": "Check skincare ingredients or products for conflicts and irritation risks when used together.",
 	"analyze_food_photo":         "Analyze a food photo the user sent: detect items, portions and nutrition.",
-	"log_food":                   "Log foods the user ate (items with portions) to a meal. Applied immediately; the user can undo.",
+	"prepare_food_log":           "Prepare foods the user ate (items with portions) as a meal draft. Not saved: the user reviews and saves it in Nutrition.",
 	"propose_plan_change":        "Propose a change to the user's improvement plan (add, remove or reschedule tasks). The user must approve it.",
 	"propose_routine_change":     "Propose a change to the user's AM/PM skincare routine. The user must approve it.",
 }

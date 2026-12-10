@@ -19,15 +19,24 @@
 	import NutrientRows from '#lib/components/nutrition/NutrientRows.svelte';
 	import TextLogSheet from '#lib/components/nutrition/TextLogSheet.svelte';
 	import FoodSearchSheet from '#lib/components/nutrition/FoodSearchSheet.svelte';
+	import DraftLogSheet from '#lib/components/nutrition/DraftLogSheet.svelte';
+	import { takeDraft } from '#lib/components/nutrition/draft.js';
+	import { goto } from '$app/navigation';
 	import { MEALS, mealForNow, sumMacros } from '#lib/components/nutrition/util.js';
 	import { api } from '#lib/api/client.js';
 	import { resource, errorMessage } from '#lib/api/resource.svelte.js';
 	import { toast } from '#lib/components/ui/toast.svelte.js';
 	import { fmt, fmtDate, fmtTime, t, tOr } from '#lib/i18n/i18n.svelte.js';
 	import { isoDate } from '#lib/util/date.js';
-	import type { FoodLog, Meal, NutritionDay, NutritionHistory } from '#lib/api/types.js';
+	import type { FoodDraft, FoodLog, Meal, NutritionDay, NutritionHistory } from '#lib/api/types.js';
 
-	let date = $state(isoDate());
+	// ?review=draft: a meal prepared by the coach waits in sessionStorage; open it for review on its date.
+	const reviewing = new URL(location.href).searchParams.get('review') === 'draft';
+	const initialDraft = reviewing ? takeDraft() : null;
+	let date = $state(initialDraft?.date || isoDate());
+	let draft = $state<FoodDraft | null>(initialDraft);
+	let draftOpen = $state(initialDraft !== null);
+	if (reviewing) goto('/nutrition', { replaceState: true });
 	let range = $state<'7' | '30' | '90'>('30');
 
 	const day = resource(() => api.get<NutritionDay>('/nutrition/day', { query: { date } }));
@@ -308,6 +317,7 @@
 
 <TextLogSheet bind:open={textOpen} {date} bind:meal {onlogged} />
 <FoodSearchSheet bind:open={searchOpen} {date} bind:meal {onlogged} />
+<DraftLogSheet bind:open={draftOpen} {draft} {onlogged} />
 
 <BottomSheet bind:open={deleteOpen} title={t('nutrition.delete_title')} description={t('nutrition.delete_body')}>
 	<div class="flex flex-col gap-2 pt-2">

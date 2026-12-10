@@ -177,6 +177,7 @@ export const core = {
 	'tool.check_ingredient_conflicts': 'Checking ingredient conflicts…',
 	'tool.analyze_food_photo': 'Analyzing your meal photo…',
 	'tool.log_food': 'Logging your food…',
+	'tool.prepare_food_log': 'Preparing your meal…',
 	'tool.propose_plan_change': 'Drafting a plan change…',
 	'tool.propose_routine_change': 'Drafting a routine change…',
 	'tool.generic': 'Working…'

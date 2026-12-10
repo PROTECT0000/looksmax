@@ -146,7 +146,7 @@ func RegisterTools(reg *agent.Registry, d *Deps) {
 	reg.Register(s.Progress.Tools()...)   // get_recent_logs
 	reg.Register(s.Search2.Tools()...)    // search_my_history
 	s.Memory.Register(reg)                // recall_memories, save_memory, forget_memory + memory undo
-	s.Nutrition.Register(reg)             // search_foods, compute_nutrition_targets, log_food + food_log undo
+	s.Nutrition.Register(reg)             // search_foods, compute_nutrition_targets, prepare_food_log + food_log undo (older chats)
 	reg.Register(s.FoodLens.Tools()...)   // analyze_food_photo
 	reg.Register(s.Hair.Tools()...)       // search_hairstyles
 	s.Skincare.Register(reg)              // search_products, find_product_dupes, check_ingredient_conflicts, propose_routine_change + routine_change
@@ -159,7 +159,7 @@ var CoachTools = []string{
 	"recall_memories", "save_memory", "forget_memory",
 	"search_foods", "search_hairstyles", "search_products", "find_product_dupes", "search_exercises", "find_exercise_alternatives",
 	"get_workout_program", "get_workout_history", "suggest_next_loads", "log_workout_set", "propose_workout_change",
-	"compute_nutrition_targets", "check_ingredient_conflicts", "analyze_food_photo", "log_food",
+	"compute_nutrition_targets", "check_ingredient_conflicts", "analyze_food_photo", "prepare_food_log",
 	"propose_plan_change", "propose_routine_change",
 }
 
@@ -181,7 +181,7 @@ func Profiles() map[string]agent.Profile {
 		"analysis_reviewer": {Name: "analysis_reviewer", Prompt: "analysis_reviewer_agent", Task: "face_review", Effort: llm.EffortMedium, MaxSteps: 4, MaxTokens: 6000,
 			Tools: []string{"search_hairstyles", "search_products", "check_ingredient_conflicts"}},
 		"food_logger": {Name: "food_logger", Prompt: "food_logger_agent", Task: "food_parse_text", Effort: llm.EffortLow, MaxSteps: 5, MaxTokens: 2000,
-			Tools: []string{"search_foods", "log_food", "analyze_food_photo", "compute_nutrition_targets"}},
+			Tools: []string{"search_foods", "prepare_food_log", "analyze_food_photo", "compute_nutrition_targets"}},
 	}
 }
 
