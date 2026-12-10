@@ -77,17 +77,18 @@ if [ -n "$HOST" ]; then
 SELECT relname AS table, relrowsecurity AS rls_enabled, relforcerowsecurity AS rls_forced FROM pg_class WHERE relname = 'notes';
 SELECT policyname, cmd, roles, qual AS using_expr, with_check FROM pg_policies WHERE tablename = 'notes' ORDER BY policyname;
 SELECT rolname, rolbypassrls FROM pg_roles WHERE rolname = 'looksmax_app';
+SELECT id AS user_b_id FROM users WHERE email = '$B_EMAIL' \\gset
 BEGIN;
 SET LOCAL ROLE looksmax_app;
-SELECT set_config('app.user_id', (SELECT id::text FROM users WHERE email = '$B_EMAIL'), true) AS acting_as_user_b;
-\echo 'As B: SELECT A''s note'
+SELECT current_user AS db_role, set_config('app.user_id', :'user_b_id', true) AS acting_as_user_b;
+\\echo 'As B: SELECT A''s note'
 SELECT count(*) AS rows_visible FROM notes WHERE id = '$NA';
-\echo 'As B: UPDATE A''s note'
-UPDATE notes SET body = 'diretas oleh B' WHERE id = '$NA';
-\echo 'As B: DELETE A''s note'
-DELETE FROM notes WHERE id = '$NA';
-\echo 'As B: own notes'
-SELECT title FROM notes;
+\\echo 'As B: UPDATE A''s note'
+WITH u AS (UPDATE notes SET body = 'diretas oleh B' WHERE id = '$NA' RETURNING 1) SELECT count(*) AS rows_updated FROM u;
+\\echo 'As B: DELETE A''s note'
+WITH d AS (DELETE FROM notes WHERE id = '$NA' RETURNING 1) SELECT count(*) AS rows_deleted FROM d;
+\\echo 'As B: notes B can see (its own only)'
+SELECT id, title FROM notes;
 ROLLBACK;
 SQL
 fi
