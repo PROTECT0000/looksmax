@@ -151,6 +151,15 @@ body {
 	overscroll-behavior-y: none;
 }
 
+/* App-like taps: no double-tap zoom anywhere (pinch zoom stays). Utilities such as touch-none still override. */
+@layer base {
+	*,
+	::before,
+	::after {
+		touch-action: manipulation;
+	}
+}
+
 /*
  * Keyboard focus ring for controls. Lives in the base layer so utilities (outline-none, ring-*) can override it,
  * and skips text inputs, which show focus through their own field styling.
