@@ -55,6 +55,7 @@ func (c *openAIClient) withTimeout(ctx context.Context) (context.Context, contex
 }
 
 func (c *openAIClient) Generate(ctx context.Context, req Request) (*Response, error) {
+	req = applyTuning(ctx, req)
 	params, model, err := c.buildParams(req)
 	if err != nil {
 		return nil, err
@@ -81,6 +82,7 @@ func (c *openAIClient) Generate(ctx context.Context, req Request) (*Response, er
 }
 
 func (c *openAIClient) Stream(ctx context.Context, req Request, onEvent func(StreamEvent)) (*Response, error) {
+	req = applyTuning(ctx, req)
 	params, model, err := c.buildParams(req)
 	if err != nil {
 		return nil, err

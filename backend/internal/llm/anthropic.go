@@ -4,7 +4,9 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"net/http"
 	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
@@ -28,6 +30,7 @@ type anthropicClient struct {
 	client       anthropic.Client
 	fallbacks    bool
 	dropMismatch bool
+	official     bool // talking to api.anthropic.com (fast mode is offered there)
 }
 
 const opaqueAnthropic = ProviderAnthropic
@@ -51,6 +54,7 @@ func newAnthropic(cfg config.LLMConfig) (Client, error) {
 		// system prompt legitimately changes between turns (Instant/Standard, safety mode, prompt versions), so
 		// ask the API to drop mismatched thinking blocks instead of failing the request with a 400.
 		dropMismatch: isOfficialAnthropic(cfg.BaseURL),
+		official:     isOfficialAnthropic(cfg.BaseURL),
 	}, nil
 }
 
@@ -58,8 +62,12 @@ func (a *anthropicClient) Provider() string { return ProviderAnthropic }
 
 // callOpts switches to the beta messages endpoint with server-side fallbacks when enabled.
 // The beta endpoint is POST /v1/messages?beta=true with the beta header; the response shape is the same.
-func (a *anthropicClient) callOpts(model string) []option.RequestOption {
+func (a *anthropicClient) callOpts(model string, speed anthropic.MessageNewParamsSpeed) []option.RequestOption {
 	var opts []option.RequestOption
+	if speed == anthropic.MessageNewParamsSpeedFast {
+		// No SDK retries at fast speed: a 429 or 5xx falls back to standard speed right away (see fastFallback).
+		opts = append(opts, option.WithMaxRetries(0))
+	}
 	var betas []string
 	if a.fallbacks {
 		betas = append(betas, string(anthropic.AnthropicBetaServerSideFallback2026_07_01))
@@ -96,18 +104,43 @@ func supportsBlockBinding(model string) bool {
 }
 
 func (a *anthropicClient) Generate(ctx context.Context, req Request) (*Response, error) {
+	req = applyTuning(ctx, req)
 	params, err := a.buildParams(req)
 	if err != nil {
 		return nil, err
 	}
-	msg, err := a.client.Messages.New(ctx, params, a.callOpts(string(params.Model))...)
+	msg, err := a.client.Messages.New(ctx, params, a.callOpts(string(params.Model), params.Speed)...)
+	if err != nil && params.Speed == anthropic.MessageNewParamsSpeedFast && fastFallback(ctx, err) {
+		// Fast mode has its own rate limit and capacity: fall back to standard speed instead of waiting.
+		params.Speed = ""
+		msg, err = a.client.Messages.New(ctx, params, a.callOpts(string(params.Model), params.Speed)...)
+	}
 	if err != nil {
 		return nil, err
 	}
 	return a.toResponse(msg, string(params.Model))
 }
 
+// supportsFast reports whether a model accepts speed "fast" on the Claude API without a beta flag.
+func supportsFast(model string) bool {
+	return strings.HasPrefix(strings.ToLower(model), "claude-opus-5-5")
+}
+
+// fastFallback reports whether a failed fast-speed call should be retried at standard speed: rate limits,
+// server errors and connection failures, but not client errors that would fail again or a cancelled context.
+func fastFallback(ctx context.Context, err error) bool {
+	if ctx.Err() != nil {
+		return false
+	}
+	var ae *anthropic.Error
+	if errors.As(err, &ae) {
+		return ae.StatusCode == http.StatusTooManyRequests || ae.StatusCode >= 500
+	}
+	return true
+}
+
 func (a *anthropicClient) Stream(ctx context.Context, req Request, onEvent func(StreamEvent)) (*Response, error) {
+	req = applyTuning(ctx, req)
 	params, err := a.buildParams(req)
 	if err != nil {
 		return nil, err
@@ -115,7 +148,17 @@ func (a *anthropicClient) Stream(ctx context.Context, req Request, onEvent func(
 	if onEvent == nil {
 		onEvent = func(StreamEvent) {}
 	}
-	stream := a.client.Messages.NewStreaming(ctx, params, a.callOpts(string(params.Model))...)
+	resp, err := a.streamOnce(ctx, params, onEvent)
+	if err != nil && params.Speed == anthropic.MessageNewParamsSpeedFast && fastFallback(ctx, err) {
+		// These errors arrive before any event, so retrying at standard speed cannot duplicate output.
+		params.Speed = ""
+		resp, err = a.streamOnce(ctx, params, onEvent)
+	}
+	return resp, err
+}
+
+func (a *anthropicClient) streamOnce(ctx context.Context, params anthropic.MessageNewParams, onEvent func(StreamEvent)) (*Response, error) {
+	stream := a.client.Messages.NewStreaming(ctx, params, a.callOpts(string(params.Model), params.Speed)...)
 	defer stream.Close()
 
 	var msg anthropic.Message
@@ -193,6 +236,9 @@ func (a *anthropicClient) buildParams(req Request) (anthropic.MessageNewParams, 
 	}
 	if req.Effort != "" {
 		p.OutputConfig.Effort = anthropic.OutputConfigEffort(req.Effort)
+	}
+	if req.Fast && a.official && supportsFast(string(p.Model)) {
+		p.Speed = anthropic.MessageNewParamsSpeedFast
 	}
 	if system != "" {
 		blk := anthropic.TextBlockParam{Text: system}

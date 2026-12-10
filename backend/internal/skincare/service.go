@@ -427,7 +427,7 @@ func (s *Service) GenerateRoutine(ctx context.Context, job jobs.Job, rep jobs.Re
 				}
 			}
 		}
-		owned, err = collectProducts(tx.Query(ctx, `SELECT p.id, p.name, p.brand, p.category, p.price_tier, p.ingredients, p.actives, p.description
+		owned, err = collectProducts(tx.Query(ctx, `SELECT p.id, p.name, p.brand, p.category, p.price_tier, p.ingredients, p.actives, p.description, p.rx
 			FROM user_products up JOIN skincare_products p ON p.id = up.product_id WHERE up.status IN ('using', 'scanned') ORDER BY up.created_at DESC LIMIT 15`))
 		return err
 	})

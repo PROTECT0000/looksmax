@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/go-chi/chi/v5"
@@ -22,6 +23,7 @@ import (
 	"looksmax/internal/hair"
 	"looksmax/internal/httpx"
 	"looksmax/internal/jobs"
+	"looksmax/internal/llm"
 	"looksmax/internal/media"
 	"looksmax/internal/metrics"
 	"looksmax/internal/nutrition"
@@ -409,6 +411,8 @@ func (quietReporter) Progress(context.Context, jobs.Progress) {}
 // step is logged and the job continues.
 func (s *Service) Baseline(ctx context.Context, job jobs.Job, rep jobs.Reporter) (any, error) {
 	uid := job.UserID
+	// The user waits on a progress screen: ask for fast output and low effort on every model call of this job.
+	ctx = llm.WithTuning(ctx, llm.Tuning{Fast: true, MaxEffort: llm.EffortLow})
 	log := s.Log.With("job_id", job.ID, "user_id", uid)
 	var p profile.Profile
 	if err := s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error { var err error; p, err = profile.Load(ctx, tx, uid); return err }); err != nil {
@@ -442,38 +446,91 @@ func (s *Service) Baseline(ctx context.Context, job jobs.Job, rep jobs.Reporter)
 		failed = append(failed, "targets")
 	}
 
-	sub := job
+	// The remaining steps only depend on the analysis and the targets, so they run concurrently: plan, then the
+	// workout program (its sessions are synced into the plan, so it needs the plan first); hair; skincare.
 	stage("building_plan", 45)
-	planID, err := s.Plan.Generate(ctx, uid, job.Locale)
-	if err != nil {
-		return nil, fmt.Errorf("baseline plan: %w", err)
-	}
-	result["plan_id"] = planID
-
-	stage("hair", 60)
+	var (
+		mu      sync.Mutex
+		wg      sync.WaitGroup
+		planErr error
+		done    int
+	)
+	steps := 2
 	if p.Hair.Texture != "" {
-		if _, err := s.Hair.Recommend(ctx, sub, quietReporter{}); err != nil {
-			log.Warn("baseline hair failed", "err", err)
-			failed = append(failed, "hair")
+		steps++
+	}
+	wantWorkout := p.HasFocus("body") || p.Fitness.Level != ""
+	if wantWorkout {
+		steps++
+	}
+	// The progress screen names a step that is still running (stage keys match the onboarding i18n keys).
+	pending := []string{"building_plan", "skincare"}
+	if p.Hair.Texture != "" {
+		pending = append(pending, "hair")
+	}
+	if wantWorkout {
+		pending = append(pending, "workout")
+	}
+	finish := func(name string, err error) {
+		mu.Lock()
+		defer mu.Unlock()
+		done++
+		key := name
+		if name == "plan" {
+			key = "building_plan"
+		}
+		for i, k := range pending {
+			if k == key {
+				pending = append(pending[:i], pending[i+1:]...)
+				break
+			}
+		}
+		if err != nil && name != "plan" { // a plan failure fails the whole job below
+			log.Warn("baseline step failed", "step", name, "err", err)
+			failed = append(failed, name)
+		}
+		if len(pending) > 0 {
+			stage(pending[0], 45+50*done/steps)
 		}
 	}
-
-	stage("skincare", 72)
-	if _, err := s.Skincare.GenerateRoutine(ctx, sub, quietReporter{}); err != nil {
-		log.Warn("baseline skincare failed", "err", err)
-		failed = append(failed, "skincare")
+	run := func(fn func()) {
+		wg.Add(1)
+		go func() { defer wg.Done(); fn() }()
 	}
-
-	stage("workout", 85)
-	if p.HasFocus("body") || p.Fitness.Level != "" {
+	run(func() {
+		planID, err := s.Plan.Generate(ctx, uid, job.Locale)
+		mu.Lock()
+		if err != nil {
+			planErr = err
+		} else {
+			result["plan_id"] = planID
+		}
+		mu.Unlock()
+		finish("plan", err)
+		if err != nil || !wantWorkout {
+			return
+		}
+		sub := job
 		sub.Payload = json.RawMessage(`{}`)
-		if _, err := s.Workout.GenerateProgram(ctx, sub, quietReporter{}); err != nil {
-			log.Warn("baseline workout failed", "err", err)
-			failed = append(failed, "workout")
-		}
+		_, err = s.Workout.GenerateProgram(ctx, sub, quietReporter{})
+		finish("workout", err)
+	})
+	if p.Hair.Texture != "" {
+		run(func() {
+			_, err := s.Hair.Recommend(ctx, job, quietReporter{})
+			finish("hair", err)
+		})
+	}
+	run(func() {
+		_, err := s.Skincare.GenerateRoutine(ctx, job, quietReporter{})
+		finish("skincare", err)
+	})
+	wg.Wait()
+	if planErr != nil {
+		return nil, fmt.Errorf("baseline plan: %w", planErr)
 	}
 
-	err = s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
+	err := s.DB.WithUserTx(ctx, uid, func(tx pgx.Tx) error {
 		_, err := tx.Exec(ctx, `UPDATE profiles SET onboarding_completed_at = coalesce(onboarding_completed_at, now()), updated_at = now()`)
 		return err
 	})

@@ -141,6 +141,8 @@ type Request struct {
 	Tools     []ToolDef
 	MaxTokens int
 	Effort    Effort
+	// Fast requests faster output (Anthropic speed "fast" on supported models); others ignore it.
+	Fast bool
 	// ResponseSchema requests structured output (see GenerateJSON).
 	ResponseSchema *Schema
 	// CacheSystem marks the system prompt + tools as a stable, cacheable prefix (Anthropic prompt caching).

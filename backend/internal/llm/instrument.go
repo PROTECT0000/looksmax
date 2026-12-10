@@ -62,10 +62,12 @@ type instrumented struct {
 func (i *instrumented) Provider() string { return i.next.Provider() }
 
 func (i *instrumented) Generate(ctx context.Context, req Request) (*Response, error) {
+	req = applyTuning(ctx, req)
 	return i.do(ctx, req, false, func(ctx context.Context) (*Response, error) { return i.next.Generate(ctx, req) })
 }
 
 func (i *instrumented) Stream(ctx context.Context, req Request, onEvent func(StreamEvent)) (*Response, error) {
+	req = applyTuning(ctx, req)
 	return i.do(ctx, req, true, func(ctx context.Context) (*Response, error) {
 		start := time.Now()
 		var once sync.Once
